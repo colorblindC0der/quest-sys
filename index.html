@@ -378,11 +378,8 @@ function createLink(fromId, toId, branch) {
     return;
   }
 
-  const allowed = { 'event>event': 1, 'event>flag': 1, 'flag>quest': 1, 'flag>event': 1, 'quest>event': 1 };
-  if (!allowed[a.kind + '>' + b.kind]) {
-    if (a.kind === 'event' && b.kind === 'quest') return setStatus('Route through a flag: event → flag → quest.');
-    return setStatus(`${a.kind} cannot link to ${b.kind}.`);
-  }
+  const allowed = { 'event>event': 1, 'event>flag': 1, 'event>quest': 1, 'flag>quest': 1, 'flag>event': 1, 'quest>event': 1 };
+  if (!allowed[a.kind + '>' + b.kind]) return setStatus(`${a.kind} cannot link to ${b.kind}.`);
 
   if (a.kind === 'event' && b.kind === 'event') {
     if (!a.ref.effects.some(f => f.type === 'trigger_event' && f.text === b.ref.id))
@@ -391,6 +388,14 @@ function createLink(fromId, toId, branch) {
     const name = b.ref.name;
     if (!a.ref.effects.some(f => f.type === 'set_world_flag' && f.text === name))
       a.ref.effects.push({ type: 'set_world_flag', text: name, amount: 1, op: '' });
+  } else if (a.kind === 'event' && b.kind === 'quest') {
+    // Creates the flag that links them, so the arrow runs event → flag → quest
+    const name = flagName(a.ref.id, b.ref.id);
+    ensureFlag(name);
+    if (!a.ref.effects.some(f => f.type === 'set_world_flag' && f.text === name))
+      a.ref.effects.push({ type: 'set_world_flag', text: name, amount: 1, op: '' });
+    if (!b.ref.conditions.some(c => c.type === 'flag' && c.name === name))
+      b.ref.conditions.push({ type: 'flag', name, expected: true, op: '', value: 0 });
   } else if (a.kind === 'flag' && b.kind === 'quest') {
     const name = a.ref.name;
     if (!b.ref.conditions.some(c => c.type === 'flag' && c.name === name))
