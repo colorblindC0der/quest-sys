@@ -55,7 +55,7 @@ textarea{min-height:60px;resize:vertical}
 .dlgTop{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
 .dlgTop select{width:auto}
 .dlgMini{font-size:11px;color:#7f9bb8}
-#canvas,#mapSvg,#dlgSvg{touch-action:none}
+#canvas,#mapSvg,#dlgSvg{touch-action:none;user-select:none;-webkit-user-select:none}
 .node{cursor:move}
 .node .body{fill:#0f2238;stroke:#2a4a6a;stroke-width:1.5}
 .node.quest .body{stroke:#7ee08a}
@@ -1539,7 +1539,7 @@ $('#btnAddPlanet').onclick = addPlanet;
 
 // ── Dialogue editor ───────────────────────────────
 // Reads and writes the same text format as DialogueParser.cs, so saved scripts run unchanged.
-const DLG_TYPES = [['line', 'Line'], ['ch', 'Speaker'], ['ev', 'Event'], ['set', 'Set'], ['queue', 'Queue'],
+const DLG_TYPES = [['line', 'Line'], ['ev', 'Event'], ['set', 'Set'], ['queue', 'Queue'],
                    ['goto', 'Goto'], ['cond', 'Condition'], ['choice', 'Choice'], ['end', 'End']];
 
 function pushLine(block, raw) {
@@ -1799,7 +1799,7 @@ function itemRow(block, it, i) {
   };
   const del = () => { block.items.splice(i, 1); dlgCommit(); renderAll(); };
   const head = h('div', { class: 'row' },
-    select(DLG_TYPES, it.type, v => {
+    select(it.type === 'ch' ? [...DLG_TYPES, ['ch', 'Speaker (legacy)']] : DLG_TYPES, it.type, v => {
       if (DLG_FLOW.includes(v) && !canAddFlow(block, it)) { renderAll(); return; }
       const fresh = DLG_DEFAULTS[v]();
       Object.keys(it).forEach(k => delete it[k]);
@@ -1813,7 +1813,7 @@ function itemRow(block, it, i) {
   let body = null;
   if (it.type === 'line') {
     body = h('div', { class: 'condBody' },
-      field('Speaker (blank = narration)', select([['', '(none)'], ...characterOptions()], it.speaker, v => { it.speaker = v; dlgCommit(); })),
+      field('Speaker (blank = narration)', speakerPicker(it)),
       field('Text', textareaInput(it.text, v => { it.text = v; dlgCommit(); })));
   } else if (it.type === 'ch') {
     body = field('Speaker switches to', select(characterOptions(), it.id, v => { it.id = v; dlgCommit(); }));
@@ -1849,6 +1849,22 @@ function itemRow(block, it, i) {
 
   const cls = it.type === 'line' ? 'dlgItem' : it.type === 'choice' ? 'dlgItem choice' : 'dlgItem cmd';
   return h('div', { class: cls }, head, body);
+}
+
+// Speaker list for a line, with a way to create a new speaker in place
+function speakerPicker(it) {
+  return select([['', '(none)'], ...characterOptions(), ['__new__', '+ New speaker…']], it.speaker, v => {
+    if (v === '__new__') {
+      const id = (prompt('Speaker id (used in the script):') ?? '').trim();
+      if (!id) { renderAll(); return; }
+      if (!/^[A-Za-z0-9_]+$/.test(id)) { setStatus('Speaker ids use letters, digits, and underscores.'); renderAll(); return; }
+      if (!dlgModel.characters.some(c => c.id === id)) dlgModel.characters.push({ id, name: id, portrait: '' });
+      it.speaker = id;
+    } else {
+      it.speaker = v;
+    }
+    dlgCommit(); renderAll();
+  });
 }
 
 function blockCard(b, bi) {
