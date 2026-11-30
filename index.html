@@ -246,6 +246,16 @@ function select(options, value, onChange, structural = false) {
   return s;
 }
 
+function isFlagName(name) {
+  const v = data.worldVariables.find(x => x.name === name);
+  return !!v && v.type === 'flag';
+}
+
+// Flags show set / not set rather than a number. onChange receives 1 or 0.
+function flagStateSelect(current, onChange) {
+  return select([['1', 'set'], ['0', 'not set']], Number(current) >= 0.5 ? '1' : '0', v => onChange(Number(v)));
+}
+
 function worldSelect(current, onChange) {
   return select(data.worldVariables.map(v => [v.name, v.name]), current, onChange);
 }
@@ -643,7 +653,9 @@ function renderWorld() {
 
     const body = h('div', { class: 'row' },
       select(WORLD_TYPES.map(t => [t, t]), v.type, val => { v.type = val; }, true),
-      numberInput(v.defaultValue, val => { v.defaultValue = val; })
+      v.type === 'flag'
+        ? flagStateSelect(v.defaultValue, val => { v.defaultValue = val; })
+        : numberInput(v.defaultValue, val => { v.defaultValue = val; })
     );
 
     box.append(h('div', { class: 'worldItem' }, header, isCollapsed ? null : body));
@@ -1007,6 +1019,14 @@ function conditionRow(owner, c, i) {
 function effectRow(ev, f, i, list = ev.effects) {
   const typeSel = select(EFFECT_TYPES.map(t => [t, t]), f.type, v => { f.type = v; }, true);
   const del = h('button', { class: 'x', onclick: () => { list.splice(i, 1); afterStructure(); } }, '×');
+
+  if (f.type === 'change_world_value' && isFlagName(f.text)) {
+    f.op = 'set';
+    return h('div', { class: 'row' }, typeSel,
+      worldSelect(f.text, v => { f.text = v; }),
+      flagStateSelect(f.amount, v => { f.amount = v; }),
+      del);
+  }
 
   if (f.type === 'change_world_value') {
     return h('div', { class: 'row' }, typeSel,
@@ -1731,6 +1751,15 @@ function dlgProblems() {
   return out;
 }
 
+// Picks a world value for a dialogue item. Choosing a flag switches the item to set / not set.
+function dlgWorldPicker(it) {
+  return worldSelect(it.name, v => {
+    it.name = v;
+    if (isFlagName(v)) { it.op = '='; it.value = Number(it.value) >= 0.5 ? 1 : 0; }
+    dlgCommit(); renderAll();
+  });
+}
+
 function renameLabelRefs(oldName, newName) {
   for (const b of dlgModel.blocks)
     for (const it of b.items) {
@@ -1783,16 +1812,20 @@ function itemRow(block, it, i) {
     body = field('Run event', eventSelect(it.id, v => { it.id = v; dlgCommit(); }));
   } else if (it.type === 'set') {
     body = h('div', { class: 'row' },
-      field('World value', worldSelect(it.name, v => { it.name = v; dlgCommit(); })),
-      field('Set to', numberInput(it.value, v => { it.value = v; dlgCommit(); })));
+      field('World value', dlgWorldPicker(it)),
+      field('Set to', isFlagName(it.name)
+        ? flagStateSelect(it.value, v => { it.value = v; dlgCommit(); })
+        : numberInput(it.value, v => { it.value = v; dlgCommit(); })));
   } else if (it.type === 'queue' || it.type === 'goto') {
     body = field(it.type === 'queue' ? 'Queue label' : 'Jump to label', labelSelect(it.label, v => { it.label = v; dlgCommit(); }));
   } else if (it.type === 'cond') {
     body = h('div', { class: 'condBody' },
-      field('World value', worldSelect(it.name, v => { it.name = v; dlgCommit(); })),
-      h('div', { class: 'row' },
-        field('Operator', select(OPS.map(o => [o, o]), it.op, v => { it.op = v; dlgCommit(); })),
-        field('Value', numberInput(it.value, v => { it.value = v; dlgCommit(); }))),
+      field('World value', dlgWorldPicker(it)),
+      isFlagName(it.name)
+        ? field('State', flagStateSelect(it.value, v => { it.value = v; dlgCommit(); }))
+        : h('div', { class: 'row' },
+            field('Operator', select(OPS.map(o => [o, o]), it.op, v => { it.op = v; dlgCommit(); })),
+            field('Value', numberInput(it.value, v => { it.value = v; dlgCommit(); }))),
       h('div', { class: 'row' },
         field('If true, go to', labelSelect(it.t, v => { it.t = v; dlgCommit(); })),
         field('If false, go to', labelSelect(it.f, v => { it.f = v; dlgCommit(); }))));
