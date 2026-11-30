@@ -1,0 +1,1943 @@
+{
+  "version": 3,
+  "factions": [
+    {
+      "name": "Agricultural"
+    },
+    {
+      "name": "GasGiantMining"
+    },
+    {
+      "name": "UFF"
+    },
+    {
+      "name": "OuterUnion"
+    },
+    {
+      "name": "PirateZone"
+    },
+    {
+      "name": "Neutral"
+    }
+  ],
+  "regions": [
+    {
+      "name": "alosha",
+      "faction": "UFF"
+    },
+    {
+      "name": "Alreaon",
+      "faction": "PirateZone"
+    },
+    {
+      "name": "Taldon",
+      "faction": "OuterUnion"
+    },
+    {
+      "name": "talosh",
+      "faction": "Agricultural"
+    },
+    {
+      "name": "zetrea",
+      "faction": "GasGiantMining"
+    }
+  ],
+  "planets": [
+    {
+      "name": "Askern",
+      "region": "Alreaon",
+      "description": "",
+      "x": 346.0,
+      "y": -251.0
+    },
+    {
+      "name": "Barleat",
+      "region": "talosh",
+      "description": "",
+      "x": -140.0,
+      "y": 329.5
+    },
+    {
+      "name": "Bragg Drift",
+      "region": "Alreaon",
+      "description": "",
+      "x": 261.5,
+      "y": -138.0
+    },
+    {
+      "name": "Brask",
+      "region": "alosha",
+      "description": "",
+      "x": -140.5,
+      "y": -292.0
+    },
+    {
+      "name": "Corstad",
+      "region": "zetrea",
+      "description": "",
+      "x": 325.0,
+      "y": 11.0
+    },
+    {
+      "name": "Cotren",
+      "region": "Alreaon",
+      "description": "",
+      "x": 244.32772827148438,
+      "y": -184.20806884765625
+    },
+    {
+      "name": "Diosten",
+      "region": "alosha",
+      "description": "",
+      "x": 102.0,
+      "y": -277.0
+    },
+    {
+      "name": "Dorrow",
+      "region": "alosha",
+      "description": "",
+      "x": -35.0,
+      "y": -355.0
+    },
+    {
+      "name": "Dunosh",
+      "region": "talosh",
+      "description": "",
+      "x": -217.70657348632812,
+      "y": -21.921337127685547
+    },
+    {
+      "name": "Furrow",
+      "region": "talosh",
+      "description": "",
+      "x": -298.8533935546875,
+      "y": 177.3825225830078
+    },
+    {
+      "name": "Galasker",
+      "region": "alosha",
+      "description": "",
+      "x": -235.5,
+      "y": -155.5
+    },
+    {
+      "name": "Home for the Forgotten",
+      "region": "alosha",
+      "description": "",
+      "x": -315.5,
+      "y": -278.0
+    },
+    {
+      "name": "Irona",
+      "region": "alosha",
+      "description": "",
+      "x": -351.0,
+      "y": -190.0
+    },
+    {
+      "name": "Marrick",
+      "region": "talosh",
+      "description": "",
+      "x": -199.32037353515625,
+      "y": 281.1812744140625
+    },
+    {
+      "name": "Mirren",
+      "region": "alosha",
+      "description": "",
+      "x": 21.613746643066406,
+      "y": -201.1104736328125
+    },
+    {
+      "name": "moopiter",
+      "region": "zetrea",
+      "description": "",
+      "x": 394.68536376953125,
+      "y": 194.89675903320312
+    },
+    {
+      "name": "Moren",
+      "region": "Taldon",
+      "description": "",
+      "x": 47.920413970947266,
+      "y": 131.35987854003906
+    },
+    {
+      "name": "Onato",
+      "region": "talosh",
+      "description": "",
+      "x": -340.0,
+      "y": 250.5
+    },
+    {
+      "name": "Osk",
+      "region": "alosha",
+      "description": "",
+      "x": -87.39254760742188,
+      "y": -180.8052978515625
+    },
+    {
+      "name": "Oxtor",
+      "region": "talosh",
+      "description": "",
+      "x": -350.16265869140625,
+      "y": -33.19384765625
+    },
+    {
+      "name": "Patraen",
+      "region": "Taldon",
+      "description": "",
+      "x": -112.0161361694336,
+      "y": 89.29141235351562
+    },
+    {
+      "name": "Potarion",
+      "region": "talosh",
+      "description": "",
+      "x": -345.301025390625,
+      "y": 99.66116333007812
+    },
+    {
+      "name": "Prosk",
+      "region": "zetrea",
+      "description": "",
+      "x": 381.50653076171875,
+      "y": 59.912052154541016
+    },
+    {
+      "name": "Quillon",
+      "region": "Taldon",
+      "description": "",
+      "x": 116.19706726074219,
+      "y": 58.856353759765625
+    },
+    {
+      "name": "Ravell",
+      "region": "zetrea",
+      "description": "",
+      "x": 335.2461242675781,
+      "y": 337.1457214355469
+    },
+    {
+      "name": "Rosh",
+      "region": "",
+      "description": "",
+      "x": 93.5,
+      "y": -20.0
+    },
+    {
+      "name": "Sabelen",
+      "region": "Taldon",
+      "description": "",
+      "x": 67.3079605102539,
+      "y": -75.4963150024414
+    },
+    {
+      "name": "Sal Zeta",
+      "region": "alosha",
+      "description": "",
+      "x": -150.05276489257812,
+      "y": -149.3302459716797
+    },
+    {
+      "name": "Sedd Basin",
+      "region": "zetrea",
+      "description": "",
+      "x": 446.0,
+      "y": -53.0
+    },
+    {
+      "name": "Taldon Prime",
+      "region": "Taldon",
+      "description": "",
+      "x": 14.0,
+      "y": 31.0
+    },
+    {
+      "name": "Tolemere",
+      "region": "Taldon",
+      "description": "",
+      "x": -71.49653625488281,
+      "y": -46.69947052001953
+    },
+    {
+      "name": "Tucket Fjord",
+      "region": "Alreaon",
+      "description": "",
+      "x": 207.0,
+      "y": -230.5
+    },
+    {
+      "name": "Veldt Seven",
+      "region": "zetrea",
+      "description": "",
+      "x": 193.66461181640625,
+      "y": 253.64720153808594
+    }
+  ],
+  "worldVariables": [
+    {
+      "name": "rep_talosh",
+      "type": "int",
+      "defaultValue": 0
+    },
+    {
+      "name": "rep_alreaon",
+      "type": "int",
+      "defaultValue": 0
+    },
+    {
+      "name": "rep_alosha",
+      "type": "int",
+      "defaultValue": 0
+    },
+    {
+      "name": "rep_zetrea",
+      "type": "int",
+      "defaultValue": 0
+    },
+    {
+      "name": "contracts_done",
+      "type": "int",
+      "defaultValue": 0
+    },
+    {
+      "name": "total_earned",
+      "type": "float",
+      "defaultValue": 0
+    },
+    {
+      "name": "freelancer_license",
+      "type": "flag",
+      "defaultValue": 0
+    },
+    {
+      "name": "smuggler_unlocked",
+      "type": "flag",
+      "defaultValue": 0
+    },
+    {
+      "name": "escort_complete",
+      "type": "flag",
+      "defaultValue": 0
+    },
+    {
+      "name": "corridor_open",
+      "type": "flag",
+      "defaultValue": 0
+    },
+    {
+      "name": "audit_passed",
+      "type": "flag",
+      "defaultValue": 0
+    },
+    {
+      "name": "campaign_complete",
+      "type": "flag",
+      "defaultValue": 0
+    },
+    {
+      "name": "completed_freelancer_license",
+      "type": "flag",
+      "defaultValue": 0
+    },
+    {
+      "name": "completed_first_delivery",
+      "type": "flag",
+      "defaultValue": 0
+    },
+    {
+      "name": "completed_toll_road",
+      "type": "flag",
+      "defaultValue": 0
+    },
+    {
+      "name": "completed_escort_job",
+      "type": "flag",
+      "defaultValue": 0
+    },
+    {
+      "name": "completed_smugglers_run",
+      "type": "flag",
+      "defaultValue": 0
+    },
+    {
+      "name": "completed_grain_corridor",
+      "type": "flag",
+      "defaultValue": 0
+    },
+    {
+      "name": "completed_auditor",
+      "type": "flag",
+      "defaultValue": 0
+    },
+    {
+      "name": "completed_final_contract",
+      "type": "flag",
+      "defaultValue": 0
+    },
+    {
+      "name": "completed_talosh_seed_bank",
+      "type": "flag",
+      "defaultValue": 0
+    },
+    {
+      "name": "completed_talosh_harvest_watch",
+      "type": "flag",
+      "defaultValue": 0
+    },
+    {
+      "name": "completed_alreaon_back_door",
+      "type": "flag",
+      "defaultValue": 0
+    },
+    {
+      "name": "completed_alreaon_contraband",
+      "type": "flag",
+      "defaultValue": 0
+    },
+    {
+      "name": "completed_alosha_dockyard",
+      "type": "flag",
+      "defaultValue": 0
+    },
+    {
+      "name": "completed_alosha_frontier_supply",
+      "type": "flag",
+      "defaultValue": 0
+    },
+    {
+      "name": "completed_zetrea_gas_survey",
+      "type": "flag",
+      "defaultValue": 0
+    },
+    {
+      "name": "completed_zetrea_refinery_survey",
+      "type": "flag",
+      "defaultValue": 0
+    },
+    {
+      "name": "completed_zetrea_pipeline_crew",
+      "type": "flag",
+      "defaultValue": 0
+    },
+    {
+      "name": "honored_talosh",
+      "type": "flag",
+      "defaultValue": 0
+    },
+    {
+      "name": "completed_honored_talosh",
+      "type": "flag",
+      "defaultValue": 0
+    },
+    {
+      "name": "honored_alreaon",
+      "type": "flag",
+      "defaultValue": 0
+    },
+    {
+      "name": "completed_honored_alreaon",
+      "type": "flag",
+      "defaultValue": 0
+    },
+    {
+      "name": "honored_alosha",
+      "type": "flag",
+      "defaultValue": 0
+    },
+    {
+      "name": "completed_honored_alosha",
+      "type": "flag",
+      "defaultValue": 0
+    },
+    {
+      "name": "honored_zetrea",
+      "type": "flag",
+      "defaultValue": 0
+    },
+    {
+      "name": "completed_honored_zetrea",
+      "type": "flag",
+      "defaultValue": 0
+    }
+  ],
+  "quests": [
+    {
+      "id": "freelancer_license",
+      "title": "Freelancer License",
+      "description": "The outer union issues licenses to independent haulers. Register at any administrative office and prove you can be trusted with a hold.",
+      "planets": [
+        "Taldon Prime",
+        "Patraen",
+        "Tolemere",
+        "Quillon"
+      ],
+      "completionEvents": [
+        "grant_license"
+      ],
+      "conditions": [],
+      "objectives": [
+        {
+          "type": "reach_planet",
+          "planet": "Taldon Prime"
+        }
+      ]
+    },
+    {
+      "id": "first_delivery",
+      "title": "First Delivery",
+      "description": "A courier needs a steady hand. Carry a parcel between the Taldon hubs and collect your first fee.",
+      "planets": [
+        "Moren",
+        "Sabelen",
+        "Taldon Prime"
+      ],
+      "completionEvents": [
+        "intro_pay"
+      ],
+      "conditions": [
+        {
+          "type": "flag",
+          "name": "completed_freelancer_license",
+          "op": "",
+          "value": 0,
+          "expected": true
+        }
+      ],
+      "objectives": [
+        {
+          "type": "deliver_cargo",
+          "planet": "Moren",
+          "cargo": "Wheat",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "toll_road",
+      "title": "The Toll Road",
+      "description": "Pirates have blocked the border road. Pay their toll and they will let you through, and talk about you in the right places.",
+      "planets": [
+        "Askern",
+        "Bragg Drift",
+        "Tucket Fjord"
+      ],
+      "completionEvents": [
+        "toll_road_done"
+      ],
+      "conditions": [
+        {
+          "type": "flag",
+          "name": "completed_first_delivery",
+          "op": "",
+          "value": 0,
+          "expected": true
+        }
+      ],
+      "objectives": [
+        {
+          "type": "reach_planet",
+          "planet": "Askern"
+        }
+      ]
+    },
+    {
+      "id": "escort_job",
+      "title": "Escort Job",
+      "description": "A mining convoy needs an escort through pirate space. The captains only trust haulers the pirates already respect.",
+      "planets": [
+        "Cotren",
+        "Bragg Drift",
+        "Askern"
+      ],
+      "completionEvents": [
+        "escort_done"
+      ],
+      "conditions": [
+        {
+          "type": "flag",
+          "name": "completed_toll_road",
+          "op": "",
+          "value": 0,
+          "expected": true
+        },
+        {
+          "type": "world_value",
+          "name": "rep_alreaon",
+          "op": ">=",
+          "value": 2,
+          "expected": false
+        }
+      ],
+      "objectives": [
+        {
+          "type": "reach_planet",
+          "planet": "Cotren"
+        },
+        {
+          "type": "compare_value",
+          "variable": "rep_alreaon",
+          "op": ">=",
+          "value": 2
+        }
+      ]
+    },
+    {
+      "id": "smugglers_run",
+      "title": "Smuggler's Run",
+      "description": "The pirates have a job that never touches a customs desk. Fast ship, quiet cargo, no questions.",
+      "planets": [
+        "Cotren",
+        "Tucket Fjord",
+        "Askern",
+        "Bragg Drift"
+      ],
+      "completionEvents": [
+        "smugglers_done"
+      ],
+      "conditions": [
+        {
+          "type": "flag",
+          "name": "smuggler_unlocked",
+          "op": "",
+          "value": 0,
+          "expected": true
+        }
+      ],
+      "objectives": [
+        {
+          "type": "deliver_cargo",
+          "planet": "Cotren",
+          "cargo": "Drugs",
+          "quantity": 4
+        }
+      ]
+    },
+    {
+      "id": "grain_corridor",
+      "title": "Grain Corridor",
+      "description": "The talosh farms need a clear route to market. Keep the corridor open and the farmers will remember your name.",
+      "planets": [
+        "Barleat",
+        "Furrow",
+        "Marrick",
+        "Patraen"
+      ],
+      "completionEvents": [
+        "corridor_done"
+      ],
+      "conditions": [
+        {
+          "type": "flag",
+          "name": "completed_escort_job",
+          "op": "",
+          "value": 0,
+          "expected": true
+        }
+      ],
+      "objectives": [
+        {
+          "type": "reach_planet",
+          "planet": "Furrow"
+        }
+      ]
+    },
+    {
+      "id": "auditor",
+      "title": "The Auditor",
+      "description": "An audit officer is combing through every manifest on the trade lanes. Stand up to the inspection and keep your books clean.",
+      "planets": [
+        "Taldon Prime",
+        "Tolemere",
+        "Moren",
+        "Quillon"
+      ],
+      "completionEvents": [
+        "audit_done"
+      ],
+      "conditions": [
+        {
+          "type": "flag",
+          "name": "completed_grain_corridor",
+          "op": "",
+          "value": 0,
+          "expected": true
+        }
+      ],
+      "objectives": [
+        {
+          "type": "compare_value",
+          "variable": "total_earned",
+          "op": ">=",
+          "value": 500
+        }
+      ]
+    },
+    {
+      "id": "final_contract",
+      "title": "Final Contract",
+      "description": "Two very different powers want the same thing from you. Deliver for both and the outer union will have no choice but to notice.",
+      "planets": [
+        "Irona",
+        "Osk",
+        "Taldon Prime",
+        "Cotren"
+      ],
+      "completionEvents": [
+        "endgame"
+      ],
+      "conditions": [
+        {
+          "type": "flag",
+          "name": "completed_auditor",
+          "op": "",
+          "value": 0,
+          "expected": true
+        },
+        {
+          "type": "flag",
+          "name": "completed_smugglers_run",
+          "op": "",
+          "value": 0,
+          "expected": true
+        },
+        {
+          "type": "world_value",
+          "name": "rep_alosha",
+          "op": ">=",
+          "value": 3,
+          "expected": false
+        }
+      ],
+      "objectives": [
+        {
+          "type": "deliver_cargo",
+          "planet": "Osk",
+          "cargo": "Weaponry",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "talosh_seed_bank",
+      "title": "Seed Bank",
+      "description": "The talosh farmers are short of seed grain after a bad season. Carry it to the storehouses and they will remember who helped.",
+      "planets": [
+        "Barleat",
+        "Onato",
+        "Furrow"
+      ],
+      "completionEvents": [
+        "talosh_seed_bank_done"
+      ],
+      "conditions": [
+        {
+          "type": "flag",
+          "name": "freelancer_license",
+          "op": "",
+          "value": 0,
+          "expected": true
+        },
+        {
+          "type": "world_value",
+          "name": "rep_talosh",
+          "op": ">=",
+          "value": 1,
+          "expected": false
+        }
+      ],
+      "objectives": [
+        {
+          "type": "deliver_cargo",
+          "planet": "Onato",
+          "cargo": "Wheat",
+          "quantity": 3
+        }
+      ]
+    },
+    {
+      "id": "talosh_harvest_watch",
+      "title": "Harvest Watch",
+      "description": "Stand guard over the harvest convoy as it crosses the fields. The farm council wants someone it can trust with the whole crop.",
+      "planets": [
+        "Barleat",
+        "Marrick",
+        "Dunosh"
+      ],
+      "completionEvents": [
+        "talosh_harvest_watch_done"
+      ],
+      "conditions": [
+        {
+          "type": "flag",
+          "name": "freelancer_license",
+          "op": "",
+          "value": 0,
+          "expected": true
+        },
+        {
+          "type": "flag",
+          "name": "completed_talosh_seed_bank",
+          "op": "",
+          "value": 0,
+          "expected": true
+        },
+        {
+          "type": "world_value",
+          "name": "rep_talosh",
+          "op": ">=",
+          "value": 3,
+          "expected": false
+        }
+      ],
+      "objectives": [
+        {
+          "type": "reach_planet",
+          "planet": "Marrick"
+        },
+        {
+          "type": "deliver_cargo",
+          "planet": "Barleat",
+          "cargo": "Wheat",
+          "quantity": 4
+        }
+      ]
+    },
+    {
+      "id": "alreaon_back_door",
+      "title": "The Back Door",
+      "description": "The pirate quartermasters have a quiet route through the pirate ports. Nobody checks what goes through the back door.",
+      "planets": [
+        "Cotren",
+        "Askern",
+        "Tucket Fjord"
+      ],
+      "completionEvents": [
+        "alreaon_back_door_done"
+      ],
+      "conditions": [
+        {
+          "type": "flag",
+          "name": "freelancer_license",
+          "op": "",
+          "value": 0,
+          "expected": true
+        },
+        {
+          "type": "world_value",
+          "name": "rep_alreaon",
+          "op": ">=",
+          "value": 2,
+          "expected": false
+        }
+      ],
+      "objectives": [
+        {
+          "type": "deliver_cargo",
+          "planet": "Askern",
+          "cargo": "Drugs",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "alreaon_contraband",
+      "title": "Contraband Ring",
+      "description": "The ring wants a courier who can move a full hold without spilling a crate. Prove you can, and the good cargo starts coming your way.",
+      "planets": [
+        "Cotren",
+        "Bragg Drift",
+        "Tucket Fjord"
+      ],
+      "completionEvents": [
+        "alreaon_contraband_done"
+      ],
+      "conditions": [
+        {
+          "type": "flag",
+          "name": "freelancer_license",
+          "op": "",
+          "value": 0,
+          "expected": true
+        },
+        {
+          "type": "flag",
+          "name": "completed_alreaon_back_door",
+          "op": "",
+          "value": 0,
+          "expected": true
+        },
+        {
+          "type": "world_value",
+          "name": "rep_alreaon",
+          "op": ">=",
+          "value": 4,
+          "expected": false
+        }
+      ],
+      "objectives": [
+        {
+          "type": "deliver_cargo",
+          "planet": "Cotren",
+          "cargo": "Drugs",
+          "quantity": 4
+        }
+      ]
+    },
+    {
+      "id": "alosha_dockyard",
+      "title": "Dockyard Commission",
+      "description": "The United Foundation is refitting its dockyards for a long campaign. Deliver the weapons and the foundation will have a job for you.",
+      "planets": [
+        "Irona",
+        "Osk",
+        "Brask",
+        "Dorrow"
+      ],
+      "completionEvents": [
+        "alosha_dockyard_done"
+      ],
+      "conditions": [
+        {
+          "type": "flag",
+          "name": "freelancer_license",
+          "op": "",
+          "value": 0,
+          "expected": true
+        },
+        {
+          "type": "world_value",
+          "name": "rep_alosha",
+          "op": ">=",
+          "value": 3,
+          "expected": false
+        }
+      ],
+      "objectives": [
+        {
+          "type": "deliver_cargo",
+          "planet": "Irona",
+          "cargo": "Weaponry",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "alosha_frontier_supply",
+      "title": "Frontier Supply",
+      "description": "The outposts past the foundation's reach are running short on everything. Bring them weapons and they will keep your name on their gates.",
+      "planets": [
+        "Diosten",
+        "Mirren",
+        "Galasker"
+      ],
+      "completionEvents": [
+        "alosha_frontier_supply_done"
+      ],
+      "conditions": [
+        {
+          "type": "flag",
+          "name": "freelancer_license",
+          "op": "",
+          "value": 0,
+          "expected": true
+        },
+        {
+          "type": "flag",
+          "name": "completed_alosha_dockyard",
+          "op": "",
+          "value": 0,
+          "expected": true
+        },
+        {
+          "type": "world_value",
+          "name": "rep_alosha",
+          "op": ">=",
+          "value": 5,
+          "expected": false
+        }
+      ],
+      "objectives": [
+        {
+          "type": "deliver_cargo",
+          "planet": "Diosten",
+          "cargo": "Weaponry",
+          "quantity": 3
+        }
+      ]
+    },
+    {
+      "id": "zetrea_gas_survey",
+      "title": "Gas Survey",
+      "description": "The mining corporation is looking for new gas fields. Walk the survey route and report what you find.",
+      "planets": [
+        "Corstad",
+        "moopiter",
+        "Prosk",
+        "Ravell"
+      ],
+      "completionEvents": [
+        "zetrea_gas_survey_done"
+      ],
+      "conditions": [
+        {
+          "type": "flag",
+          "name": "freelancer_license",
+          "op": "",
+          "value": 0,
+          "expected": true
+        }
+      ],
+      "objectives": [
+        {
+          "type": "reach_planet",
+          "planet": "Corstad"
+        }
+      ]
+    },
+    {
+      "id": "zetrea_refinery_survey",
+      "title": "Refinery Survey",
+      "description": "The corporation wants its refineries inspected before the next shipment. Deliver the first load and sign off on the flow.",
+      "planets": [
+        "Prosk",
+        "Veldt Seven",
+        "Sedd Basin"
+      ],
+      "completionEvents": [
+        "zetrea_refinery_survey_done"
+      ],
+      "conditions": [
+        {
+          "type": "flag",
+          "name": "freelancer_license",
+          "op": "",
+          "value": 0,
+          "expected": true
+        },
+        {
+          "type": "flag",
+          "name": "completed_zetrea_gas_survey",
+          "op": "",
+          "value": 0,
+          "expected": true
+        },
+        {
+          "type": "world_value",
+          "name": "rep_zetrea",
+          "op": ">=",
+          "value": 2,
+          "expected": false
+        }
+      ],
+      "objectives": [
+        {
+          "type": "deliver_cargo",
+          "planet": "Prosk",
+          "cargo": "Natural Gas",
+          "quantity": 3
+        }
+      ]
+    },
+    {
+      "id": "zetrea_pipeline_crew",
+      "title": "Pipeline Crew",
+      "description": "A pipeline crew needs a hauler who knows the gas routes. Keep them supplied and they will pay top rate for the rest of the season.",
+      "planets": [
+        "Ravell",
+        "Sedd Basin",
+        "Veldt Seven"
+      ],
+      "completionEvents": [
+        "zetrea_pipeline_crew_done"
+      ],
+      "conditions": [
+        {
+          "type": "flag",
+          "name": "freelancer_license",
+          "op": "",
+          "value": 0,
+          "expected": true
+        },
+        {
+          "type": "flag",
+          "name": "completed_zetrea_refinery_survey",
+          "op": "",
+          "value": 0,
+          "expected": true
+        },
+        {
+          "type": "world_value",
+          "name": "rep_zetrea",
+          "op": ">=",
+          "value": 4,
+          "expected": false
+        }
+      ],
+      "objectives": [
+        {
+          "type": "deliver_cargo",
+          "planet": "Ravell",
+          "cargo": "Natural Gas",
+          "quantity": 4
+        }
+      ]
+    },
+    {
+      "id": "honored_talosh",
+      "title": "Honored by the Farm Council",
+      "description": "The talosh farm council has seen enough of your work. Their highest honour is a seat at the harvest table, and a standing order for the best grain on the lanes.",
+      "planets": [
+        "Barleat",
+        "Onato",
+        "Furrow"
+      ],
+      "completionEvents": [
+        "honored_talosh_done"
+      ],
+      "conditions": [
+        {
+          "type": "flag",
+          "name": "freelancer_license",
+          "op": "",
+          "value": 0,
+          "expected": true
+        },
+        {
+          "type": "world_value",
+          "name": "rep_talosh",
+          "op": ">=",
+          "value": 5,
+          "expected": false
+        }
+      ],
+      "objectives": [
+        {
+          "type": "reach_planet",
+          "planet": "Furrow"
+        },
+        {
+          "type": "deliver_cargo",
+          "planet": "Onato",
+          "cargo": "Wheat",
+          "quantity": 6
+        }
+      ]
+    },
+    {
+      "id": "honored_alreaon",
+      "title": "Honored by the Pirate Court",
+      "description": "The pirate court keeps its trusted couriers close. Word has gone out that you are one of them, and the best jobs will come looking for you now.",
+      "planets": [
+        "Cotren",
+        "Askern",
+        "Bragg Drift"
+      ],
+      "completionEvents": [
+        "honored_alreaon_done"
+      ],
+      "conditions": [
+        {
+          "type": "flag",
+          "name": "freelancer_license",
+          "op": "",
+          "value": 0,
+          "expected": true
+        },
+        {
+          "type": "world_value",
+          "name": "rep_alreaon",
+          "op": ">=",
+          "value": 6,
+          "expected": false
+        }
+      ],
+      "objectives": [
+        {
+          "type": "reach_planet",
+          "planet": "Askern"
+        },
+        {
+          "type": "deliver_cargo",
+          "planet": "Cotren",
+          "cargo": "Drugs",
+          "quantity": 6
+        }
+      ]
+    },
+    {
+      "id": "honored_alosha",
+      "title": "Honored by the Foundation",
+      "description": "The United Foundation rarely thanks anyone outside its own ranks. This time it has sent a commendation, a dockside berth, and a request for your next supply run.",
+      "planets": [
+        "Irona",
+        "Osk",
+        "Diosten"
+      ],
+      "completionEvents": [
+        "honored_alosha_done"
+      ],
+      "conditions": [
+        {
+          "type": "flag",
+          "name": "freelancer_license",
+          "op": "",
+          "value": 0,
+          "expected": true
+        },
+        {
+          "type": "world_value",
+          "name": "rep_alosha",
+          "op": ">=",
+          "value": 6,
+          "expected": false
+        }
+      ],
+      "objectives": [
+        {
+          "type": "reach_planet",
+          "planet": "Osk"
+        },
+        {
+          "type": "deliver_cargo",
+          "planet": "Irona",
+          "cargo": "Weaponry",
+          "quantity": 6
+        }
+      ]
+    },
+    {
+      "id": "honored_zetrea",
+      "title": "Honored by the Mining Corporation",
+      "description": "The mining corporation has added your name to its preferred contractors list. Every refinery on the survey route will now give you priority berthing.",
+      "planets": [
+        "Corstad",
+        "Prosk",
+        "Ravell"
+      ],
+      "completionEvents": [
+        "honored_zetrea_done"
+      ],
+      "conditions": [
+        {
+          "type": "flag",
+          "name": "freelancer_license",
+          "op": "",
+          "value": 0,
+          "expected": true
+        },
+        {
+          "type": "world_value",
+          "name": "rep_zetrea",
+          "op": ">=",
+          "value": 6,
+          "expected": false
+        }
+      ],
+      "objectives": [
+        {
+          "type": "reach_planet",
+          "planet": "Prosk"
+        },
+        {
+          "type": "deliver_cargo",
+          "planet": "Ravell",
+          "cargo": "Natural Gas",
+          "quantity": 6
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "grant_license",
+      "title": "License Granted",
+      "effects": [
+        {
+          "type": "set_world_flag",
+          "text": "completed_freelancer_license",
+          "amount": 1,
+          "op": ""
+        },
+        {
+          "type": "set_world_flag",
+          "text": "freelancer_license",
+          "amount": 1,
+          "op": ""
+        },
+        {
+          "type": "give_money",
+          "text": "",
+          "amount": 50,
+          "op": ""
+        }
+      ]
+    },
+    {
+      "id": "intro_pay",
+      "title": "First Fee Paid",
+      "effects": [
+        {
+          "type": "set_world_flag",
+          "text": "completed_first_delivery",
+          "amount": 1,
+          "op": ""
+        },
+        {
+          "type": "change_world_value",
+          "text": "contracts_done",
+          "amount": 1,
+          "op": "add"
+        },
+        {
+          "type": "give_money",
+          "text": "",
+          "amount": 100,
+          "op": ""
+        }
+      ]
+    },
+    {
+      "id": "toll_road_done",
+      "title": "Toll Paid",
+      "effects": [
+        {
+          "type": "set_world_flag",
+          "text": "completed_toll_road",
+          "amount": 1,
+          "op": ""
+        },
+        {
+          "type": "set_world_flag",
+          "text": "smuggler_unlocked",
+          "amount": 1,
+          "op": ""
+        },
+        {
+          "type": "change_world_value",
+          "text": "rep_alreaon",
+          "amount": 2,
+          "op": "add"
+        },
+        {
+          "type": "give_money",
+          "text": "",
+          "amount": -40,
+          "op": ""
+        }
+      ]
+    },
+    {
+      "id": "escort_done",
+      "title": "Convoy Delivered",
+      "effects": [
+        {
+          "type": "set_world_flag",
+          "text": "completed_escort_job",
+          "amount": 1,
+          "op": ""
+        },
+        {
+          "type": "set_world_flag",
+          "text": "escort_complete",
+          "amount": 1,
+          "op": ""
+        },
+        {
+          "type": "change_world_value",
+          "text": "rep_alosha",
+          "amount": 1,
+          "op": "add"
+        },
+        {
+          "type": "give_money",
+          "text": "",
+          "amount": 150,
+          "op": ""
+        }
+      ]
+    },
+    {
+      "id": "smugglers_done",
+      "title": "Smuggling Job Done",
+      "effects": [
+        {
+          "type": "set_world_flag",
+          "text": "completed_smugglers_run",
+          "amount": 1,
+          "op": ""
+        },
+        {
+          "type": "change_world_value",
+          "text": "rep_alosha",
+          "amount": 2,
+          "op": "add"
+        },
+        {
+          "type": "change_world_value",
+          "text": "total_earned",
+          "amount": 300,
+          "op": "add"
+        },
+        {
+          "type": "give_money",
+          "text": "",
+          "amount": 300,
+          "op": ""
+        }
+      ]
+    },
+    {
+      "id": "corridor_done",
+      "title": "Corridor Open",
+      "effects": [
+        {
+          "type": "set_world_flag",
+          "text": "completed_grain_corridor",
+          "amount": 1,
+          "op": ""
+        },
+        {
+          "type": "set_world_flag",
+          "text": "corridor_open",
+          "amount": 1,
+          "op": ""
+        },
+        {
+          "type": "change_world_value",
+          "text": "rep_talosh",
+          "amount": 1,
+          "op": "add"
+        },
+        {
+          "type": "give_money",
+          "text": "",
+          "amount": 200,
+          "op": ""
+        }
+      ]
+    },
+    {
+      "id": "audit_done",
+      "title": "Audit Passed",
+      "effects": [
+        {
+          "type": "set_world_flag",
+          "text": "completed_auditor",
+          "amount": 1,
+          "op": ""
+        },
+        {
+          "type": "set_world_flag",
+          "text": "audit_passed",
+          "amount": 1,
+          "op": ""
+        },
+        {
+          "type": "change_world_value",
+          "text": "total_earned",
+          "amount": 0.9,
+          "op": "multiply"
+        },
+        {
+          "type": "give_money",
+          "text": "",
+          "amount": -100,
+          "op": ""
+        }
+      ]
+    },
+    {
+      "id": "endgame",
+      "title": "The Union Notices",
+      "effects": [
+        {
+          "type": "set_world_flag",
+          "text": "completed_final_contract",
+          "amount": 1,
+          "op": ""
+        },
+        {
+          "type": "set_world_flag",
+          "text": "campaign_complete",
+          "amount": 1,
+          "op": ""
+        },
+        {
+          "type": "give_money",
+          "text": "",
+          "amount": 500,
+          "op": ""
+        }
+      ]
+    },
+    {
+      "id": "talosh_seed_bank_done",
+      "title": "Seed Bank Complete",
+      "effects": [
+        {
+          "type": "change_world_value",
+          "text": "rep_talosh",
+          "amount": 2,
+          "op": "add"
+        },
+        {
+          "type": "give_money",
+          "text": "",
+          "amount": 150,
+          "op": ""
+        }
+      ]
+    },
+    {
+      "id": "talosh_harvest_watch_done",
+      "title": "Harvest Watch Complete",
+      "effects": [
+        {
+          "type": "change_world_value",
+          "text": "rep_talosh",
+          "amount": 2,
+          "op": "add"
+        },
+        {
+          "type": "give_money",
+          "text": "",
+          "amount": 300,
+          "op": ""
+        }
+      ]
+    },
+    {
+      "id": "alreaon_back_door_done",
+      "title": "The Back Door Complete",
+      "effects": [
+        {
+          "type": "change_world_value",
+          "text": "rep_alreaon",
+          "amount": 2,
+          "op": "add"
+        },
+        {
+          "type": "give_money",
+          "text": "",
+          "amount": 120,
+          "op": ""
+        }
+      ]
+    },
+    {
+      "id": "alreaon_contraband_done",
+      "title": "Contraband Ring Complete",
+      "effects": [
+        {
+          "type": "change_world_value",
+          "text": "rep_alreaon",
+          "amount": 2,
+          "op": "add"
+        },
+        {
+          "type": "give_money",
+          "text": "",
+          "amount": 260,
+          "op": ""
+        }
+      ]
+    },
+    {
+      "id": "alosha_dockyard_done",
+      "title": "Dockyard Commission Complete",
+      "effects": [
+        {
+          "type": "change_world_value",
+          "text": "rep_alosha",
+          "amount": 2,
+          "op": "add"
+        },
+        {
+          "type": "give_money",
+          "text": "",
+          "amount": 200,
+          "op": ""
+        }
+      ]
+    },
+    {
+      "id": "alosha_frontier_supply_done",
+      "title": "Frontier Supply Complete",
+      "effects": [
+        {
+          "type": "change_world_value",
+          "text": "rep_alosha",
+          "amount": 2,
+          "op": "add"
+        },
+        {
+          "type": "give_money",
+          "text": "",
+          "amount": 340,
+          "op": ""
+        }
+      ]
+    },
+    {
+      "id": "zetrea_gas_survey_done",
+      "title": "Gas Survey Complete",
+      "effects": [
+        {
+          "type": "change_world_value",
+          "text": "rep_zetrea",
+          "amount": 2,
+          "op": "add"
+        },
+        {
+          "type": "give_money",
+          "text": "",
+          "amount": 100,
+          "op": ""
+        }
+      ]
+    },
+    {
+      "id": "zetrea_refinery_survey_done",
+      "title": "Refinery Survey Complete",
+      "effects": [
+        {
+          "type": "change_world_value",
+          "text": "rep_zetrea",
+          "amount": 2,
+          "op": "add"
+        },
+        {
+          "type": "give_money",
+          "text": "",
+          "amount": 220,
+          "op": ""
+        }
+      ]
+    },
+    {
+      "id": "zetrea_pipeline_crew_done",
+      "title": "Pipeline Crew Complete",
+      "effects": [
+        {
+          "type": "change_world_value",
+          "text": "rep_zetrea",
+          "amount": 2,
+          "op": "add"
+        },
+        {
+          "type": "give_money",
+          "text": "",
+          "amount": 380,
+          "op": ""
+        }
+      ]
+    },
+    {
+      "id": "honored_talosh_done",
+      "title": "Honored by the Farm Council Complete",
+      "effects": [
+        {
+          "type": "set_world_flag",
+          "text": "honored_talosh",
+          "amount": 1,
+          "op": ""
+        },
+        {
+          "type": "give_money",
+          "text": "",
+          "amount": 600,
+          "op": ""
+        }
+      ]
+    },
+    {
+      "id": "honored_alreaon_done",
+      "title": "Honored by the Pirate Court Complete",
+      "effects": [
+        {
+          "type": "set_world_flag",
+          "text": "honored_alreaon",
+          "amount": 1,
+          "op": ""
+        },
+        {
+          "type": "give_money",
+          "text": "",
+          "amount": 600,
+          "op": ""
+        }
+      ]
+    },
+    {
+      "id": "honored_alosha_done",
+      "title": "Honored by the Foundation Complete",
+      "effects": [
+        {
+          "type": "set_world_flag",
+          "text": "honored_alosha",
+          "amount": 1,
+          "op": ""
+        },
+        {
+          "type": "give_money",
+          "text": "",
+          "amount": 600,
+          "op": ""
+        }
+      ]
+    },
+    {
+      "id": "honored_zetrea_done",
+      "title": "Honored by the Mining Corporation Complete",
+      "effects": [
+        {
+          "type": "set_world_flag",
+          "text": "honored_zetrea",
+          "amount": 1,
+          "op": ""
+        },
+        {
+          "type": "give_money",
+          "text": "",
+          "amount": 600,
+          "op": ""
+        }
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "name": "Yay",
+      "source": "# Comments start with #\r\n\r\n[characters]\r\nCaptain = Captain Hale, portrait:captain\r\nEngineer = Dana Voss, portrait:engineer\r\n\r\n[sequences]\r\n:start\r\n<Ch=Captain>\r\nCaptain: You're not supposed to be here, pilot.\r\n<Choice>\r\n  \"We're just passing through.\" -> pass\r\n  \"Make it worth my while.\" -> bribe\r\n<End>\r\n\r\n:pass\r\nCaptain: Then keep moving.\r\n<End>\r\n\r\n:bribe\r\n<Cond=rep.ufs>=3,good,bad\r\n<Ev=pirate_toll>\r\n<End>\r\n\r\n:good\r\nCaptain: Fine, but I'll remember this.\r\n<Queue=followup>\r\n<End>\r\n\r\n:bad\r\nCaptain: Wrong answer.\r\n<End>\r\n\r\n:followup\r\n<Ch=Engineer>\r\nEngineer: Your fuel lines are a mess.\r\n<End>"
+    }
+  ],
+  "functions": [
+    {
+      "name": "characters",
+      "syntax": "[characters]\nId = Name, portrait:id",
+      "description": "Section that defines speakers. Used by <Ch=Id>.",
+      "parameters": [
+        {
+          "name": "Id",
+          "type": "string",
+          "description": "Id used in <Ch=...>"
+        },
+        {
+          "name": "Name",
+          "type": "string",
+          "description": "Name shown as the speaker"
+        },
+        {
+          "name": "portrait",
+          "type": "string",
+          "description": "Portrait id, optional"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "syntax": ":name",
+      "description": "Starts a named sequence. Other commands jump to it by name.",
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Label name, unique in the script"
+        }
+      ]
+    },
+    {
+      "name": "line",
+      "syntax": "Speaker: text",
+      "description": "A line of dialogue. The speaker is optional and is the text before the first colon.",
+      "parameters": [
+        {
+          "name": "speaker",
+          "type": "string",
+          "description": "Optional speaker name"
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "description": "What is said"
+        }
+      ]
+    },
+    {
+      "name": "ch",
+      "syntax": "<Ch=Id>",
+      "description": "Switches the speaker to a character from [characters].",
+      "parameters": [
+        {
+          "name": "Id",
+          "type": "string",
+          "description": "Character id"
+        }
+      ]
+    },
+    {
+      "name": "ev",
+      "syntax": "<Ev=eventId>",
+      "description": "Runs a registered event by id.",
+      "parameters": [
+        {
+          "name": "eventId",
+          "type": "string",
+          "description": "Event id"
+        }
+      ]
+    },
+    {
+      "name": "set",
+      "syntax": "<Set=var,value>",
+      "description": "Sets a dialogue variable. Unset variables read as 0.",
+      "parameters": [
+        {
+          "name": "var",
+          "type": "string",
+          "description": "Variable name, e.g. rep.ufs"
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "description": "Value to set"
+        }
+      ]
+    },
+    {
+      "name": "queue",
+      "syntax": "<Queue=label>",
+      "description": "Adds a sequence to the queue. The most recently queued runs first.",
+      "parameters": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Label to queue"
+        }
+      ]
+    },
+    {
+      "name": "goto",
+      "syntax": "<Goto=label>",
+      "description": "Jumps to a label and continues from there.",
+      "parameters": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Target label"
+        }
+      ]
+    },
+    {
+      "name": "cond",
+      "syntax": "<Cond=var,op,value>,trueLabel,falseLabel",
+      "description": "Branches on a variable. Operators: = != > < >= <=",
+      "parameters": [
+        {
+          "name": "var",
+          "type": "string",
+          "description": "Variable name"
+        },
+        {
+          "name": "op",
+          "type": "string",
+          "description": "One of = != > < >= <="
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "description": "Number to compare against"
+        },
+        {
+          "name": "trueLabel",
+          "type": "string",
+          "description": "Label if the test passes"
+        },
+        {
+          "name": "falseLabel",
+          "type": "string",
+          "description": "Label if the test fails"
+        }
+      ]
+    },
+    {
+      "name": "choice",
+      "syntax": "<Choice>\n\"text\" -> label",
+      "description": "Shows options. Each option is a quoted line with an arrow to its label.",
+      "parameters": [
+        {
+          "name": "text",
+          "type": "string",
+          "description": "Option text shown to the player"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Label to jump to when chosen"
+        }
+      ]
+    },
+    {
+      "name": "end",
+      "syntax": "<End>",
+      "description": "Ends the current sequence and starts the next queued one.",
+      "parameters": []
+    }
+  ],
+  "conditionTypes": [
+    {
+      "name": "world_value",
+      "syntax": "name op value",
+      "description": "Passes when a world variable (float or int) compares true with the value.",
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "description": "World variable name"
+        },
+        {
+          "name": "op",
+          "type": "string",
+          "description": "One of = != > < >= <="
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "description": "Number to compare against"
+        }
+      ]
+    },
+    {
+      "name": "flag",
+      "syntax": "name expected",
+      "description": "Passes when a flag is set (expected true) or unset (expected false).",
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Flag name"
+        },
+        {
+          "name": "expected",
+          "type": "bool",
+          "description": "true or false"
+        }
+      ]
+    },
+    {
+      "name": "min_credits",
+      "syntax": "value",
+      "description": "Passes when the ship has at least this many credits.",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "number",
+          "description": "Minimum credits"
+        }
+      ]
+    }
+  ],
+  "effectTypes": []
+}

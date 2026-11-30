@@ -1,0 +1,833 @@
+{
+  "version": 3,
+  "factions": [
+    {
+      "name": "Agricultural"
+    },
+    {
+      "name": "GasGiantMining"
+    },
+    {
+      "name": "UFF"
+    },
+    {
+      "name": "OuterUnion"
+    },
+    {
+      "name": "PirateZone"
+    },
+    {
+      "name": "Neutral"
+    }
+  ],
+  "regions": [
+    {
+      "name": "alosha",
+      "faction": "UFF"
+    },
+    {
+      "name": "Alreaon",
+      "faction": "PirateZone"
+    },
+    {
+      "name": "Taldon",
+      "faction": "OuterUnion"
+    },
+    {
+      "name": "talosh",
+      "faction": "Agricultural"
+    },
+    {
+      "name": "zetrea",
+      "faction": "GasGiantMining"
+    }
+  ],
+  "planets": [
+    {
+      "name": "Askern",
+      "region": "Alreaon",
+      "description": "",
+      "x": 346.0,
+      "y": -251.0
+    },
+    {
+      "name": "Barleat",
+      "region": "talosh",
+      "description": "",
+      "x": -140.0,
+      "y": 329.5
+    },
+    {
+      "name": "Bragg Drift",
+      "region": "Alreaon",
+      "description": "",
+      "x": 261.5,
+      "y": -138.0
+    },
+    {
+      "name": "Brask",
+      "region": "alosha",
+      "description": "",
+      "x": -140.5,
+      "y": -292.0
+    },
+    {
+      "name": "Corstad",
+      "region": "zetrea",
+      "description": "",
+      "x": 325.0,
+      "y": 11.0
+    },
+    {
+      "name": "Cotren",
+      "region": "Alreaon",
+      "description": "",
+      "x": 244.32772827148438,
+      "y": -184.20806884765625
+    },
+    {
+      "name": "Diosten",
+      "region": "alosha",
+      "description": "",
+      "x": 102.0,
+      "y": -277.0
+    },
+    {
+      "name": "Dorrow",
+      "region": "alosha",
+      "description": "",
+      "x": -35.0,
+      "y": -355.0
+    },
+    {
+      "name": "Dunosh",
+      "region": "talosh",
+      "description": "",
+      "x": -217.70657348632812,
+      "y": -21.921337127685547
+    },
+    {
+      "name": "Furrow",
+      "region": "talosh",
+      "description": "",
+      "x": -298.8533935546875,
+      "y": 177.3825225830078
+    },
+    {
+      "name": "Galasker",
+      "region": "alosha",
+      "description": "",
+      "x": -235.5,
+      "y": -155.5
+    },
+    {
+      "name": "Home for the Forgotten",
+      "region": "alosha",
+      "description": "",
+      "x": -315.5,
+      "y": -278.0
+    },
+    {
+      "name": "Irona",
+      "region": "alosha",
+      "description": "",
+      "x": -351.0,
+      "y": -190.0
+    },
+    {
+      "name": "Marrick",
+      "region": "talosh",
+      "description": "",
+      "x": -199.32037353515625,
+      "y": 281.1812744140625
+    },
+    {
+      "name": "Mirren",
+      "region": "alosha",
+      "description": "",
+      "x": 21.613746643066406,
+      "y": -201.1104736328125
+    },
+    {
+      "name": "moopiter",
+      "region": "zetrea",
+      "description": "",
+      "x": 394.68536376953125,
+      "y": 194.89675903320312
+    },
+    {
+      "name": "Moren",
+      "region": "Taldon",
+      "description": "",
+      "x": 47.920413970947266,
+      "y": 131.35987854003906
+    },
+    {
+      "name": "Onato",
+      "region": "talosh",
+      "description": "",
+      "x": -340.0,
+      "y": 250.5
+    },
+    {
+      "name": "Osk",
+      "region": "alosha",
+      "description": "",
+      "x": -87.39254760742188,
+      "y": -180.8052978515625
+    },
+    {
+      "name": "Oxtor",
+      "region": "talosh",
+      "description": "",
+      "x": -350.16265869140625,
+      "y": -33.19384765625
+    },
+    {
+      "name": "Patraen",
+      "region": "Taldon",
+      "description": "",
+      "x": -112.0161361694336,
+      "y": 89.29141235351562
+    },
+    {
+      "name": "Potarion",
+      "region": "talosh",
+      "description": "",
+      "x": -345.301025390625,
+      "y": 99.66116333007812
+    },
+    {
+      "name": "Prosk",
+      "region": "zetrea",
+      "description": "",
+      "x": 381.50653076171875,
+      "y": 59.912052154541016
+    },
+    {
+      "name": "Quillon",
+      "region": "Taldon",
+      "description": "",
+      "x": 116.19706726074219,
+      "y": 58.856353759765625
+    },
+    {
+      "name": "Ravell",
+      "region": "zetrea",
+      "description": "",
+      "x": 335.2461242675781,
+      "y": 337.1457214355469
+    },
+    {
+      "name": "Rosh",
+      "region": "",
+      "description": "",
+      "x": 93.5,
+      "y": -20.0
+    },
+    {
+      "name": "Sabelen",
+      "region": "Taldon",
+      "description": "",
+      "x": 67.3079605102539,
+      "y": -75.4963150024414
+    },
+    {
+      "name": "Sal Zeta",
+      "region": "alosha",
+      "description": "",
+      "x": -150.05276489257812,
+      "y": -149.3302459716797
+    },
+    {
+      "name": "Sedd Basin",
+      "region": "zetrea",
+      "description": "",
+      "x": 446.0,
+      "y": -53.0
+    },
+    {
+      "name": "Taldon Prime",
+      "region": "Taldon",
+      "description": "",
+      "x": 14.0,
+      "y": 31.0
+    },
+    {
+      "name": "Tolemere",
+      "region": "Taldon",
+      "description": "",
+      "x": -71.49653625488281,
+      "y": -46.69947052001953
+    },
+    {
+      "name": "Tucket Fjord",
+      "region": "Alreaon",
+      "description": "",
+      "x": 207.0,
+      "y": -230.5
+    },
+    {
+      "name": "Veldt Seven",
+      "region": "zetrea",
+      "description": "",
+      "x": 193.66461181640625,
+      "y": 253.64720153808594
+    }
+  ],
+  "worldVariables": [
+    {
+      "name": "rep_talosh",
+      "type": "int",
+      "defaultValue": 0
+    },
+    {
+      "name": "rep_alreaon",
+      "type": "int",
+      "defaultValue": 0
+    },
+    {
+      "name": "rep_alosha",
+      "type": "int",
+      "defaultValue": 0
+    },
+    {
+      "name": "rep_zetrea",
+      "type": "int",
+      "defaultValue": 0
+    },
+    {
+      "name": "freelancer_license",
+      "type": "flag",
+      "defaultValue": 0
+    },
+    {
+      "name": "ledger_seen",
+      "type": "flag",
+      "defaultValue": 0
+    },
+    {
+      "name": "pirate_trusted",
+      "type": "flag",
+      "defaultValue": 0
+    },
+    {
+      "name": "pirate_snubbed",
+      "type": "flag",
+      "defaultValue": 0
+    },
+    {
+      "name": "pirate_offer_open",
+      "type": "flag",
+      "defaultValue": 0
+    },
+    {
+      "name": "completed_pirate_ledger",
+      "type": "flag",
+      "defaultValue": 0
+    },
+    {
+      "name": "completed_trusted_courier",
+      "type": "flag",
+      "defaultValue": 0
+    },
+    {
+      "name": "completed_win_back_the_court",
+      "type": "flag",
+      "defaultValue": 0
+    }
+  ],
+  "quests": [
+    {
+      "id": "pirate_ledger",
+      "title": "The Pirate Ledger",
+      "description": "The pirates keep their accounts in a ledger no one has managed to read. Carry it between their ports and show you can be trusted with it.",
+      "planets": [
+        "Cotren",
+        "Askern"
+      ],
+      "conditions": [
+        {
+          "type": "flag",
+          "name": "freelancer_license",
+          "op": "",
+          "value": 0,
+          "expected": true
+        }
+      ],
+      "completionEvents": [
+        "ledger_checked"
+      ],
+      "objectives": [
+        {
+          "type": "reach_planet",
+          "planet": "Askern"
+        },
+        {
+          "type": "deliver_cargo",
+          "planet": "Cotren",
+          "cargo": "Drugs",
+          "quantity": 2
+        }
+      ]
+    },
+    {
+      "id": "trusted_courier",
+      "title": "Trusted Courier",
+      "description": "The court has an offer for the courier it trusts. Take the job before someone else does.",
+      "planets": [
+        "Bragg Drift",
+        "Cotren",
+        "Tucket Fjord"
+      ],
+      "conditions": [
+        {
+          "type": "flag",
+          "name": "freelancer_license",
+          "op": "",
+          "value": 0,
+          "expected": true
+        },
+        {
+          "type": "flag",
+          "name": "pirate_offer_open",
+          "op": "",
+          "value": 0,
+          "expected": true
+        }
+      ],
+      "completionEvents": [
+        "courier_done"
+      ],
+      "objectives": [
+        {
+          "type": "deliver_cargo",
+          "planet": "Bragg Drift",
+          "cargo": "Drugs",
+          "quantity": 4
+        }
+      ]
+    },
+    {
+      "id": "win_back_the_court",
+      "title": "Win Back the Court",
+      "description": "The court has noticed you turned it down, and it does not forgive easily. Show it you still mean well.",
+      "planets": [
+        "Bragg Drift",
+        "Tucket Fjord",
+        "Askern"
+      ],
+      "conditions": [
+        {
+          "type": "flag",
+          "name": "freelancer_license",
+          "op": "",
+          "value": 0,
+          "expected": true
+        },
+        {
+          "type": "flag",
+          "name": "pirate_snubbed",
+          "op": "",
+          "value": 0,
+          "expected": true
+        }
+      ],
+      "completionEvents": [
+        "court_restored"
+      ],
+      "objectives": [
+        {
+          "type": "reach_planet",
+          "planet": "Tucket Fjord"
+        },
+        {
+          "type": "deliver_cargo",
+          "planet": "Askern",
+          "cargo": "Drugs",
+          "quantity": 3
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "ledger_checked",
+      "title": "Ledger Checked",
+      "effects": [
+        {
+          "type": "set_world_flag",
+          "text": "completed_pirate_ledger",
+          "amount": 1,
+          "op": ""
+        },
+        {
+          "type": "set_world_flag",
+          "text": "ledger_seen",
+          "amount": 1,
+          "op": ""
+        },
+        {
+          "type": "trigger_event",
+          "text": "pirate_gate",
+          "amount": 0,
+          "op": ""
+        }
+      ],
+      "elseEffects": [],
+      "conditions": []
+    },
+    {
+      "id": "pirate_gate",
+      "title": "Court Gate",
+      "conditions": [
+        {
+          "type": "world_value",
+          "name": "rep_alreaon",
+          "op": ">=",
+          "value": 2,
+          "expected": false
+        }
+      ],
+      "effects": [
+        {
+          "type": "set_world_flag",
+          "text": "pirate_trusted",
+          "amount": 1,
+          "op": ""
+        },
+        {
+          "type": "trigger_event",
+          "text": "pirate_offer",
+          "amount": 0,
+          "op": ""
+        }
+      ],
+      "elseEffects": [
+        {
+          "type": "set_world_flag",
+          "text": "pirate_snubbed",
+          "amount": 1,
+          "op": ""
+        },
+        {
+          "type": "give_money",
+          "text": "",
+          "amount": -20,
+          "op": ""
+        }
+      ]
+    },
+    {
+      "id": "pirate_offer",
+      "title": "Court Offer",
+      "effects": [
+        {
+          "type": "set_world_flag",
+          "text": "pirate_offer_open",
+          "amount": 1,
+          "op": ""
+        }
+      ],
+      "elseEffects": [],
+      "conditions": []
+    },
+    {
+      "id": "courier_done",
+      "title": "Courier Delivered",
+      "effects": [
+        {
+          "type": "set_world_flag",
+          "text": "completed_trusted_courier",
+          "amount": 1,
+          "op": ""
+        },
+        {
+          "type": "change_world_value",
+          "text": "rep_alreaon",
+          "amount": 2,
+          "op": "add"
+        },
+        {
+          "type": "give_money",
+          "text": "",
+          "amount": 200,
+          "op": ""
+        },
+        {
+          "type": "set_world_flag",
+          "text": "pirate_offer_open",
+          "amount": 0,
+          "op": ""
+        }
+      ],
+      "elseEffects": [],
+      "conditions": []
+    },
+    {
+      "id": "court_restored",
+      "title": "Court Restored",
+      "effects": [
+        {
+          "type": "set_world_flag",
+          "text": "completed_win_back_the_court",
+          "amount": 1,
+          "op": ""
+        },
+        {
+          "type": "change_world_value",
+          "text": "rep_alreaon",
+          "amount": 2,
+          "op": "add"
+        },
+        {
+          "type": "set_world_flag",
+          "text": "pirate_snubbed",
+          "amount": 0,
+          "op": ""
+        },
+        {
+          "type": "give_money",
+          "text": "",
+          "amount": 150,
+          "op": ""
+        }
+      ],
+      "elseEffects": [],
+      "conditions": []
+    }
+  ],
+  "dialogues": [
+    {
+      "name": "Yay",
+      "source": "# Comments start with #\r\n\r\n[characters]\r\nCaptain = Captain Hale, portrait:captain\r\nEngineer = Dana Voss, portrait:engineer\r\n\r\n[sequences]\r\n:start\r\n<Ch=Captain>\r\nCaptain: You're not supposed to be here, pilot.\r\n<Choice>\r\n  \"We're just passing through.\" -> pass\r\n  \"Make it worth my while.\" -> bribe\r\n<End>\r\n\r\n:pass\r\nCaptain: Then keep moving.\r\n<End>\r\n\r\n:bribe\r\n<Cond=rep.ufs>=3,good,bad\r\n<Ev=pirate_toll>\r\n<End>\r\n\r\n:good\r\nCaptain: Fine, but I'll remember this.\r\n<Queue=followup>\r\n<End>\r\n\r\n:bad\r\nCaptain: Wrong answer.\r\n<End>\r\n\r\n:followup\r\n<Ch=Engineer>\r\nEngineer: Your fuel lines are a mess.\r\n<End>"
+    }
+  ],
+  "functions": [
+    {
+      "name": "characters",
+      "syntax": "[characters]\nId = Name, portrait:id",
+      "description": "Section that defines speakers. Used by <Ch=Id>.",
+      "parameters": [
+        {
+          "name": "Id",
+          "type": "string",
+          "description": "Id used in <Ch=...>"
+        },
+        {
+          "name": "Name",
+          "type": "string",
+          "description": "Name shown as the speaker"
+        },
+        {
+          "name": "portrait",
+          "type": "string",
+          "description": "Portrait id, optional"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "syntax": ":name",
+      "description": "Starts a named sequence. Other commands jump to it by name.",
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Label name, unique in the script"
+        }
+      ]
+    },
+    {
+      "name": "line",
+      "syntax": "Speaker: text",
+      "description": "A line of dialogue. The speaker is optional and is the text before the first colon.",
+      "parameters": [
+        {
+          "name": "speaker",
+          "type": "string",
+          "description": "Optional speaker name"
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "description": "What is said"
+        }
+      ]
+    },
+    {
+      "name": "ch",
+      "syntax": "<Ch=Id>",
+      "description": "Switches the speaker to a character from [characters].",
+      "parameters": [
+        {
+          "name": "Id",
+          "type": "string",
+          "description": "Character id"
+        }
+      ]
+    },
+    {
+      "name": "ev",
+      "syntax": "<Ev=eventId>",
+      "description": "Runs a registered event by id.",
+      "parameters": [
+        {
+          "name": "eventId",
+          "type": "string",
+          "description": "Event id"
+        }
+      ]
+    },
+    {
+      "name": "set",
+      "syntax": "<Set=var,value>",
+      "description": "Sets a dialogue variable. Unset variables read as 0.",
+      "parameters": [
+        {
+          "name": "var",
+          "type": "string",
+          "description": "Variable name, e.g. rep.ufs"
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "description": "Value to set"
+        }
+      ]
+    },
+    {
+      "name": "queue",
+      "syntax": "<Queue=label>",
+      "description": "Adds a sequence to the queue. The most recently queued runs first.",
+      "parameters": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Label to queue"
+        }
+      ]
+    },
+    {
+      "name": "goto",
+      "syntax": "<Goto=label>",
+      "description": "Jumps to a label and continues from there.",
+      "parameters": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Target label"
+        }
+      ]
+    },
+    {
+      "name": "cond",
+      "syntax": "<Cond=var,op,value>,trueLabel,falseLabel",
+      "description": "Branches on a variable. Operators: = != > < >= <=",
+      "parameters": [
+        {
+          "name": "var",
+          "type": "string",
+          "description": "Variable name"
+        },
+        {
+          "name": "op",
+          "type": "string",
+          "description": "One of = != > < >= <="
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "description": "Number to compare against"
+        },
+        {
+          "name": "trueLabel",
+          "type": "string",
+          "description": "Label if the test passes"
+        },
+        {
+          "name": "falseLabel",
+          "type": "string",
+          "description": "Label if the test fails"
+        }
+      ]
+    },
+    {
+      "name": "choice",
+      "syntax": "<Choice>\n\"text\" -> label",
+      "description": "Shows options. Each option is a quoted line with an arrow to its label.",
+      "parameters": [
+        {
+          "name": "text",
+          "type": "string",
+          "description": "Option text shown to the player"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Label to jump to when chosen"
+        }
+      ]
+    },
+    {
+      "name": "end",
+      "syntax": "<End>",
+      "description": "Ends the current sequence and starts the next queued one.",
+      "parameters": []
+    }
+  ],
+  "conditionTypes": [
+    {
+      "name": "world_value",
+      "syntax": "name op value",
+      "description": "Passes when a world variable (float or int) compares true with the value.",
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "description": "World variable name"
+        },
+        {
+          "name": "op",
+          "type": "string",
+          "description": "One of = != > < >= <="
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "description": "Number to compare against"
+        }
+      ]
+    },
+    {
+      "name": "flag",
+      "syntax": "name expected",
+      "description": "Passes when a flag is set (expected true) or unset (expected false).",
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Flag name"
+        },
+        {
+          "name": "expected",
+          "type": "bool",
+          "description": "true or false"
+        }
+      ]
+    },
+    {
+      "name": "min_credits",
+      "syntax": "value",
+      "description": "Passes when the ship has at least this many credits.",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "number",
+          "description": "Minimum credits"
+        }
+      ]
+    }
+  ],
+  "effectTypes": []
+}

@@ -1,0 +1,962 @@
+{
+  "version": 3,
+  "factions": [
+    {
+      "name": "Agricultural"
+    },
+    {
+      "name": "GasGiantMining"
+    },
+    {
+      "name": "UFF"
+    },
+    {
+      "name": "OuterUnion"
+    },
+    {
+      "name": "PirateZone"
+    },
+    {
+      "name": "Neutral"
+    }
+  ],
+  "regions": [
+    {
+      "name": "alosha",
+      "faction": "UFF"
+    },
+    {
+      "name": "Alreaon",
+      "faction": "PirateZone"
+    },
+    {
+      "name": "Taldon",
+      "faction": "OuterUnion"
+    },
+    {
+      "name": "talosh",
+      "faction": "Agricultural"
+    },
+    {
+      "name": "zetrea",
+      "faction": "GasGiantMining"
+    }
+  ],
+  "planets": [
+    {
+      "name": "Askern",
+      "region": "Alreaon",
+      "description": "",
+      "x": 346.0,
+      "y": -251.0
+    },
+    {
+      "name": "Barleat",
+      "region": "talosh",
+      "description": "",
+      "x": -140.0,
+      "y": 329.5
+    },
+    {
+      "name": "Bragg Drift",
+      "region": "Alreaon",
+      "description": "",
+      "x": 261.5,
+      "y": -138.0
+    },
+    {
+      "name": "Brask",
+      "region": "alosha",
+      "description": "",
+      "x": -140.5,
+      "y": -292.0
+    },
+    {
+      "name": "Corstad",
+      "region": "zetrea",
+      "description": "",
+      "x": 325.0,
+      "y": 11.0
+    },
+    {
+      "name": "Cotren",
+      "region": "Alreaon",
+      "description": "",
+      "x": 244.32772827148438,
+      "y": -184.20806884765625
+    },
+    {
+      "name": "Diosten",
+      "region": "alosha",
+      "description": "",
+      "x": 102.0,
+      "y": -277.0
+    },
+    {
+      "name": "Dorrow",
+      "region": "alosha",
+      "description": "",
+      "x": -35.0,
+      "y": -355.0
+    },
+    {
+      "name": "Dunosh",
+      "region": "talosh",
+      "description": "",
+      "x": -217.70657348632812,
+      "y": -21.921337127685547
+    },
+    {
+      "name": "Furrow",
+      "region": "talosh",
+      "description": "",
+      "x": -298.8533935546875,
+      "y": 177.3825225830078
+    },
+    {
+      "name": "Galasker",
+      "region": "alosha",
+      "description": "",
+      "x": -235.5,
+      "y": -155.5
+    },
+    {
+      "name": "Home for the Forgotten",
+      "region": "alosha",
+      "description": "",
+      "x": -315.5,
+      "y": -278.0
+    },
+    {
+      "name": "Irona",
+      "region": "alosha",
+      "description": "",
+      "x": -351.0,
+      "y": -190.0
+    },
+    {
+      "name": "Marrick",
+      "region": "talosh",
+      "description": "",
+      "x": -199.32037353515625,
+      "y": 281.1812744140625
+    },
+    {
+      "name": "Mirren",
+      "region": "alosha",
+      "description": "",
+      "x": 21.613746643066406,
+      "y": -201.1104736328125
+    },
+    {
+      "name": "moopiter",
+      "region": "zetrea",
+      "description": "",
+      "x": 394.68536376953125,
+      "y": 194.89675903320312
+    },
+    {
+      "name": "Moren",
+      "region": "Taldon",
+      "description": "",
+      "x": 47.920413970947266,
+      "y": 131.35987854003906
+    },
+    {
+      "name": "Onato",
+      "region": "talosh",
+      "description": "",
+      "x": -340.0,
+      "y": 250.5
+    },
+    {
+      "name": "Osk",
+      "region": "alosha",
+      "description": "",
+      "x": -87.39254760742188,
+      "y": -180.8052978515625
+    },
+    {
+      "name": "Oxtor",
+      "region": "talosh",
+      "description": "",
+      "x": -350.16265869140625,
+      "y": -33.19384765625
+    },
+    {
+      "name": "Patraen",
+      "region": "Taldon",
+      "description": "",
+      "x": -112.0161361694336,
+      "y": 89.29141235351562
+    },
+    {
+      "name": "Potarion",
+      "region": "talosh",
+      "description": "",
+      "x": -345.301025390625,
+      "y": 99.66116333007812
+    },
+    {
+      "name": "Prosk",
+      "region": "zetrea",
+      "description": "",
+      "x": 381.50653076171875,
+      "y": 59.912052154541016
+    },
+    {
+      "name": "Quillon",
+      "region": "Taldon",
+      "description": "",
+      "x": 116.19706726074219,
+      "y": 58.856353759765625
+    },
+    {
+      "name": "Ravell",
+      "region": "zetrea",
+      "description": "",
+      "x": 335.2461242675781,
+      "y": 337.1457214355469
+    },
+    {
+      "name": "Rosh",
+      "region": "",
+      "description": "",
+      "x": 93.5,
+      "y": -20.0
+    },
+    {
+      "name": "Sabelen",
+      "region": "Taldon",
+      "description": "",
+      "x": 67.3079605102539,
+      "y": -75.4963150024414
+    },
+    {
+      "name": "Sal Zeta",
+      "region": "alosha",
+      "description": "",
+      "x": -150.05276489257812,
+      "y": -149.3302459716797
+    },
+    {
+      "name": "Sedd Basin",
+      "region": "zetrea",
+      "description": "",
+      "x": 446.0,
+      "y": -53.0
+    },
+    {
+      "name": "Taldon Prime",
+      "region": "Taldon",
+      "description": "",
+      "x": 14.0,
+      "y": 31.0
+    },
+    {
+      "name": "Tolemere",
+      "region": "Taldon",
+      "description": "",
+      "x": -71.49653625488281,
+      "y": -46.69947052001953
+    },
+    {
+      "name": "Tucket Fjord",
+      "region": "Alreaon",
+      "description": "",
+      "x": 207.0,
+      "y": -230.5
+    },
+    {
+      "name": "Veldt Seven",
+      "region": "zetrea",
+      "description": "",
+      "x": 193.66461181640625,
+      "y": 253.64720153808594
+    }
+  ],
+  "worldVariables": [
+    {
+      "name": "rep_talosh",
+      "type": "int",
+      "defaultValue": 0
+    },
+    {
+      "name": "rep_alreaon",
+      "type": "int",
+      "defaultValue": 0
+    },
+    {
+      "name": "rep_alosha",
+      "type": "int",
+      "defaultValue": 0
+    },
+    {
+      "name": "rep_zetrea",
+      "type": "int",
+      "defaultValue": 0
+    },
+    {
+      "name": "contracts_done",
+      "type": "int",
+      "defaultValue": 0
+    },
+    {
+      "name": "total_earned",
+      "type": "float",
+      "defaultValue": 0
+    },
+    {
+      "name": "freelancer_license",
+      "type": "flag",
+      "defaultValue": 0
+    },
+    {
+      "name": "smuggler_unlocked",
+      "type": "flag",
+      "defaultValue": 0
+    },
+    {
+      "name": "escort_complete",
+      "type": "flag",
+      "defaultValue": 0
+    },
+    {
+      "name": "corridor_open",
+      "type": "flag",
+      "defaultValue": 0
+    },
+    {
+      "name": "audit_passed",
+      "type": "flag",
+      "defaultValue": 0
+    },
+    {
+      "name": "campaign_complete",
+      "type": "flag",
+      "defaultValue": 0
+    }
+  ],
+  "quests": [
+    {
+      "id": "freelancer_license",
+      "title": "Freelancer License",
+      "description": "The outer union issues licenses to independent haulers. Register at any administrative office and prove you can be trusted with a hold.",
+      "planets": [
+        "Taldon Prime",
+        "Patraen",
+        "Tolemere",
+        "Quillon"
+      ],
+      "completionEvents": [
+        "grant_license"
+      ],
+      "conditions": []
+    },
+    {
+      "id": "first_delivery",
+      "title": "First Delivery",
+      "description": "A courier needs a steady hand. Carry a parcel between the Taldon hubs and collect your first fee.",
+      "planets": [
+        "Moren",
+        "Sabelen",
+        "Taldon Prime"
+      ],
+      "completionEvents": [
+        "intro_pay"
+      ],
+      "conditions": [
+        {
+          "type": "quest_completed",
+          "name": "freelancer_license",
+          "op": "",
+          "value": 0,
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "toll_road",
+      "title": "The Toll Road",
+      "description": "Pirates have blocked the border road. Pay their toll and they will let you through, and talk about you in the right places.",
+      "planets": [
+        "Askern",
+        "Bragg Drift",
+        "Tucket Fjord"
+      ],
+      "completionEvents": [
+        "toll_road_done"
+      ],
+      "conditions": [
+        {
+          "type": "quest_completed",
+          "name": "first_delivery",
+          "op": "",
+          "value": 0,
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "escort_job",
+      "title": "Escort Job",
+      "description": "A mining convoy needs an escort through pirate space. The captains only trust haulers the pirates already respect.",
+      "planets": [
+        "Cotren",
+        "Bragg Drift",
+        "Askern"
+      ],
+      "completionEvents": [
+        "escort_done"
+      ],
+      "conditions": [
+        {
+          "type": "quest_completed",
+          "name": "toll_road",
+          "op": "",
+          "value": 0,
+          "expected": true
+        },
+        {
+          "type": "world_value",
+          "name": "rep_alreaon",
+          "op": ">=",
+          "value": 2,
+          "expected": false
+        }
+      ]
+    },
+    {
+      "id": "smugglers_run",
+      "title": "Smuggler's Run",
+      "description": "The pirates have a job that never touches a customs desk. Fast ship, quiet cargo, no questions.",
+      "planets": [
+        "Cotren",
+        "Tucket Fjord",
+        "Askern",
+        "Bragg Drift"
+      ],
+      "completionEvents": [
+        "smugglers_done"
+      ],
+      "conditions": [
+        {
+          "type": "flag",
+          "name": "smuggler_unlocked",
+          "op": "",
+          "value": 0,
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "grain_corridor",
+      "title": "Grain Corridor",
+      "description": "The talosh farms need a clear route to market. Keep the corridor open and the farmers will remember your name.",
+      "planets": [
+        "Barleat",
+        "Furrow",
+        "Marrick",
+        "Patraen"
+      ],
+      "completionEvents": [
+        "corridor_done"
+      ],
+      "conditions": [
+        {
+          "type": "quest_completed",
+          "name": "escort_job",
+          "op": "",
+          "value": 0,
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "auditor",
+      "title": "The Auditor",
+      "description": "An audit officer is combing through every manifest on the trade lanes. Stand up to the inspection and keep your books clean.",
+      "planets": [
+        "Taldon Prime",
+        "Tolemere",
+        "Moren",
+        "Quillon"
+      ],
+      "completionEvents": [
+        "audit_done"
+      ],
+      "conditions": [
+        {
+          "type": "quest_completed",
+          "name": "grain_corridor",
+          "op": "",
+          "value": 0,
+          "expected": true
+        }
+      ]
+    },
+    {
+      "id": "final_contract",
+      "title": "Final Contract",
+      "description": "Two very different powers want the same thing from you. Deliver for both and the outer union will have no choice but to notice.",
+      "planets": [
+        "Irona",
+        "Osk",
+        "Taldon Prime",
+        "Cotren"
+      ],
+      "completionEvents": [
+        "endgame"
+      ],
+      "conditions": [
+        {
+          "type": "quest_completed",
+          "name": "auditor",
+          "op": "",
+          "value": 0,
+          "expected": true
+        },
+        {
+          "type": "quest_completed",
+          "name": "smugglers_run",
+          "op": "",
+          "value": 0,
+          "expected": true
+        },
+        {
+          "type": "world_value",
+          "name": "rep_alosha",
+          "op": ">=",
+          "value": 3,
+          "expected": false
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "grant_license",
+      "title": "License Granted",
+      "effects": [
+        {
+          "type": "set_world_flag",
+          "text": "freelancer_license",
+          "amount": 1,
+          "op": ""
+        },
+        {
+          "type": "give_money",
+          "text": "",
+          "amount": 50,
+          "op": ""
+        }
+      ]
+    },
+    {
+      "id": "intro_pay",
+      "title": "First Fee Paid",
+      "effects": [
+        {
+          "type": "change_world_value",
+          "text": "contracts_done",
+          "amount": 1,
+          "op": "add"
+        },
+        {
+          "type": "give_money",
+          "text": "",
+          "amount": 100,
+          "op": ""
+        }
+      ]
+    },
+    {
+      "id": "toll_road_done",
+      "title": "Toll Paid",
+      "effects": [
+        {
+          "type": "set_world_flag",
+          "text": "smuggler_unlocked",
+          "amount": 1,
+          "op": ""
+        },
+        {
+          "type": "change_world_value",
+          "text": "rep_alreaon",
+          "amount": 2,
+          "op": "add"
+        },
+        {
+          "type": "give_money",
+          "text": "",
+          "amount": -40,
+          "op": ""
+        }
+      ]
+    },
+    {
+      "id": "escort_done",
+      "title": "Convoy Delivered",
+      "effects": [
+        {
+          "type": "set_world_flag",
+          "text": "escort_complete",
+          "amount": 1,
+          "op": ""
+        },
+        {
+          "type": "change_world_value",
+          "text": "rep_alosha",
+          "amount": 1,
+          "op": "add"
+        },
+        {
+          "type": "give_money",
+          "text": "",
+          "amount": 150,
+          "op": ""
+        }
+      ]
+    },
+    {
+      "id": "smugglers_done",
+      "title": "Smuggling Job Done",
+      "effects": [
+        {
+          "type": "change_world_value",
+          "text": "rep_alosha",
+          "amount": 2,
+          "op": "add"
+        },
+        {
+          "type": "change_world_value",
+          "text": "total_earned",
+          "amount": 300,
+          "op": "add"
+        },
+        {
+          "type": "give_money",
+          "text": "",
+          "amount": 300,
+          "op": ""
+        }
+      ]
+    },
+    {
+      "id": "corridor_done",
+      "title": "Corridor Open",
+      "effects": [
+        {
+          "type": "set_world_flag",
+          "text": "corridor_open",
+          "amount": 1,
+          "op": ""
+        },
+        {
+          "type": "change_world_value",
+          "text": "rep_talosh",
+          "amount": 1,
+          "op": "add"
+        },
+        {
+          "type": "give_money",
+          "text": "",
+          "amount": 200,
+          "op": ""
+        }
+      ]
+    },
+    {
+      "id": "audit_done",
+      "title": "Audit Passed",
+      "effects": [
+        {
+          "type": "set_world_flag",
+          "text": "audit_passed",
+          "amount": 1,
+          "op": ""
+        },
+        {
+          "type": "change_world_value",
+          "text": "total_earned",
+          "amount": 0.9,
+          "op": "multiply"
+        },
+        {
+          "type": "give_money",
+          "text": "",
+          "amount": -100,
+          "op": ""
+        }
+      ]
+    },
+    {
+      "id": "endgame",
+      "title": "The Union Notices",
+      "effects": [
+        {
+          "type": "set_world_flag",
+          "text": "campaign_complete",
+          "amount": 1,
+          "op": ""
+        },
+        {
+          "type": "give_money",
+          "text": "",
+          "amount": 500,
+          "op": ""
+        }
+      ]
+    }
+  ],
+  "dialogues": [
+    {
+      "name": "Yay",
+      "source": "# Comments start with #\r\n\r\n[characters]\r\nCaptain = Captain Hale, portrait:captain\r\nEngineer = Dana Voss, portrait:engineer\r\n\r\n[sequences]\r\n:start\r\n<Ch=Captain>\r\nCaptain: You're not supposed to be here, pilot.\r\n<Choice>\r\n  \"We're just passing through.\" -> pass\r\n  \"Make it worth my while.\" -> bribe\r\n<End>\r\n\r\n:pass\r\nCaptain: Then keep moving.\r\n<End>\r\n\r\n:bribe\r\n<Cond=rep.ufs>=3,good,bad\r\n<Ev=pirate_toll>\r\n<End>\r\n\r\n:good\r\nCaptain: Fine, but I'll remember this.\r\n<Queue=followup>\r\n<End>\r\n\r\n:bad\r\nCaptain: Wrong answer.\r\n<End>\r\n\r\n:followup\r\n<Ch=Engineer>\r\nEngineer: Your fuel lines are a mess.\r\n<End>"
+    }
+  ],
+  "functions": [
+    {
+      "name": "characters",
+      "syntax": "[characters]\nId = Name, portrait:id",
+      "description": "Section that defines speakers. Used by <Ch=Id>.",
+      "parameters": [
+        {
+          "name": "Id",
+          "type": "string",
+          "description": "Id used in <Ch=...>"
+        },
+        {
+          "name": "Name",
+          "type": "string",
+          "description": "Name shown as the speaker"
+        },
+        {
+          "name": "portrait",
+          "type": "string",
+          "description": "Portrait id, optional"
+        }
+      ]
+    },
+    {
+      "name": "label",
+      "syntax": ":name",
+      "description": "Starts a named sequence. Other commands jump to it by name.",
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Label name, unique in the script"
+        }
+      ]
+    },
+    {
+      "name": "line",
+      "syntax": "Speaker: text",
+      "description": "A line of dialogue. The speaker is optional and is the text before the first colon.",
+      "parameters": [
+        {
+          "name": "speaker",
+          "type": "string",
+          "description": "Optional speaker name"
+        },
+        {
+          "name": "text",
+          "type": "string",
+          "description": "What is said"
+        }
+      ]
+    },
+    {
+      "name": "ch",
+      "syntax": "<Ch=Id>",
+      "description": "Switches the speaker to a character from [characters].",
+      "parameters": [
+        {
+          "name": "Id",
+          "type": "string",
+          "description": "Character id"
+        }
+      ]
+    },
+    {
+      "name": "ev",
+      "syntax": "<Ev=eventId>",
+      "description": "Runs a registered event by id.",
+      "parameters": [
+        {
+          "name": "eventId",
+          "type": "string",
+          "description": "Event id"
+        }
+      ]
+    },
+    {
+      "name": "set",
+      "syntax": "<Set=var,value>",
+      "description": "Sets a dialogue variable. Unset variables read as 0.",
+      "parameters": [
+        {
+          "name": "var",
+          "type": "string",
+          "description": "Variable name, e.g. rep.ufs"
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "description": "Value to set"
+        }
+      ]
+    },
+    {
+      "name": "queue",
+      "syntax": "<Queue=label>",
+      "description": "Adds a sequence to the queue. The most recently queued runs first.",
+      "parameters": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Label to queue"
+        }
+      ]
+    },
+    {
+      "name": "goto",
+      "syntax": "<Goto=label>",
+      "description": "Jumps to a label and continues from there.",
+      "parameters": [
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Target label"
+        }
+      ]
+    },
+    {
+      "name": "cond",
+      "syntax": "<Cond=var,op,value>,trueLabel,falseLabel",
+      "description": "Branches on a variable. Operators: = != > < >= <=",
+      "parameters": [
+        {
+          "name": "var",
+          "type": "string",
+          "description": "Variable name"
+        },
+        {
+          "name": "op",
+          "type": "string",
+          "description": "One of = != > < >= <="
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "description": "Number to compare against"
+        },
+        {
+          "name": "trueLabel",
+          "type": "string",
+          "description": "Label if the test passes"
+        },
+        {
+          "name": "falseLabel",
+          "type": "string",
+          "description": "Label if the test fails"
+        }
+      ]
+    },
+    {
+      "name": "choice",
+      "syntax": "<Choice>\n\"text\" -> label",
+      "description": "Shows options. Each option is a quoted line with an arrow to its label.",
+      "parameters": [
+        {
+          "name": "text",
+          "type": "string",
+          "description": "Option text shown to the player"
+        },
+        {
+          "name": "label",
+          "type": "string",
+          "description": "Label to jump to when chosen"
+        }
+      ]
+    },
+    {
+      "name": "end",
+      "syntax": "<End>",
+      "description": "Ends the current sequence and starts the next queued one.",
+      "parameters": []
+    }
+  ],
+  "conditionTypes": [
+    {
+      "name": "world_value",
+      "syntax": "name op value",
+      "description": "Passes when a world variable (float or int) compares true with the value.",
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "description": "World variable name"
+        },
+        {
+          "name": "op",
+          "type": "string",
+          "description": "One of = != > < >= <="
+        },
+        {
+          "name": "value",
+          "type": "number",
+          "description": "Number to compare against"
+        }
+      ]
+    },
+    {
+      "name": "flag",
+      "syntax": "name expected",
+      "description": "Passes when a flag is set (expected true) or unset (expected false).",
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Flag name"
+        },
+        {
+          "name": "expected",
+          "type": "bool",
+          "description": "true or false"
+        }
+      ]
+    },
+    {
+      "name": "quest_completed",
+      "syntax": "name expected",
+      "description": "Passes when another quest is completed (expected true) or not completed (expected false).",
+      "parameters": [
+        {
+          "name": "name",
+          "type": "string",
+          "description": "Quest id"
+        },
+        {
+          "name": "expected",
+          "type": "bool",
+          "description": "true or false"
+        }
+      ]
+    },
+    {
+      "name": "min_credits",
+      "syntax": "value",
+      "description": "Passes when the ship has at least this many credits.",
+      "parameters": [
+        {
+          "name": "value",
+          "type": "number",
+          "description": "Minimum credits"
+        }
+      ]
+    }
+  ],
+  "effectTypes": []
+}

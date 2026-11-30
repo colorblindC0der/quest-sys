@@ -1,0 +1,2296 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Quest Flow Editor</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;height:100%;background:#07111d;color:#c4d8ea;font:13px system-ui,sans-serif}
+body{display:flex;flex-direction:column}
+header{display:flex;gap:8px;align-items:center;padding:8px 12px;background:#0b1828;border-bottom:1px solid #1d3550}
+header strong{margin-right:12px;color:#dfeeff}
+#status{margin-left:auto;color:#7f9bb8}
+main{flex:1;display:flex;min-height:0}
+aside{background:#0b1828;overflow:auto;padding:10px}
+#left{width:300px;border-right:1px solid #1d3550}
+#right{width:340px;border-left:1px solid #1d3550}
+#canvasWrap{flex:1;position:relative;min-width:0}
+svg{width:100%;height:100%;display:block;background:radial-gradient(#11263e 1px,transparent 1px) 0 0/24px 24px #07111d}
+h2,h3{margin:8px 0 6px;color:#dfeeff}
+h2{font-size:16px}
+h3{font-size:12px;text-transform:uppercase;letter-spacing:.05em;color:#7f9bb8;margin-top:14px}
+.collapsible{cursor:pointer;user-select:none}
+.collapsible:hover{color:#fff}
+.hidden{display:none}
+.worldItem{border-bottom:1px solid #1d3550;padding:4px 0}
+button{background:#14304d;color:#dfeeff;border:1px solid #2a4a6a;border-radius:4px;padding:5px 9px;cursor:pointer;margin:2px}
+button:hover{background:#1c4066}
+button.x{padding:2px 7px;background:#2a1820;border-color:#5a2b38}
+button.danger{background:#3a1820;border-color:#7a3340;margin-top:12px}
+input,select,textarea{background:#07111d;color:#dfeeff;border:1px solid #2a4a6a;border-radius:3px;padding:4px 6px;width:100%;font:inherit}
+textarea{min-height:60px;resize:vertical}
+.field{display:block;margin:6px 0}
+.field>span{display:block;color:#7f9bb8;font-size:11px;margin-bottom:2px}
+.row{display:flex;gap:4px;align-items:center;margin:4px 0;flex-wrap:wrap}
+.row>*{flex:1 1 auto;min-width:0}
+.row>button{flex:0 0 auto}
+.muted{color:#6a86a2}
+.problem{color:#e6b44a;margin:3px 0;font-size:12px}
+.link{color:#9fc4e4;margin:3px 0;font-size:12px}
+.condBlock{border:1px solid #2a4a6a;border-left:3px solid #e6b44a;border-radius:4px;padding:6px;margin:8px 0;background:#0a1a2c}
+.condBlock.var{border-left-color:#5fd3e6}
+.condBlock.credits{border-left-color:#7ee08a}
+.condHead{display:flex;justify-content:space-between;align-items:center;color:#9fc4e4;font-size:11px;text-transform:uppercase;letter-spacing:.05em;margin-bottom:4px}
+.condBody{display:flex;flex-direction:column;gap:4px}
+.condBody>label{display:block}
+.condBody>label>span{display:block;color:#7f9bb8;font-size:11px;margin-bottom:2px}
+.linkBtn{display:block;width:100%;text-align:left;margin:3px 0;padding:5px 8px;background:#0f2238}
+#dialogueView{position:absolute;inset:0;overflow:hidden;padding:12px;background:#07111d}
+#dialogueView .dlgTop select,#dialogueView .dlgTop input{width:auto;min-width:120px}
+.dlgCard{border:1px solid #2a4a6a;border-radius:6px;padding:10px;margin:10px 0;background:#0a1a2c}
+.dlgCard h3{margin-top:0}
+.dlgItem{border-left:3px solid #5fd3e6;padding:6px 8px;margin:6px 0;background:#0c1d33;border-radius:4px}
+.dlgItem.cmd{border-left-color:#e6b44a}
+.dlgItem.choice{border-left-color:#ff8a65}
+.dlgTop{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.dlgTop select{width:auto}
+.dlgMini{font-size:11px;color:#7f9bb8}
+.node{cursor:move}
+.node .body{fill:#0f2238;stroke:#2a4a6a;stroke-width:1.5}
+.node.quest .body{stroke:#7ee08a}
+.node.event .body{fill:#13223a;stroke:#5fd3e6}
+.node.sel .body{stroke:#fff;stroke-width:3}
+.node .title{fill:#dfeeff;font-size:13px;font-weight:600}
+.node .sub{fill:#7f9bb8;font-size:10px;letter-spacing:.04em}
+.port{fill:#1b3350;stroke:#6a90b0;stroke-width:1.5}
+.port.out{cursor:crosshair}
+.edge .hit{fill:none;stroke:transparent;stroke-width:14;cursor:pointer}
+.edge .line{fill:none;stroke-width:2.5;pointer-events:none}
+.edge.ev-ev .line{stroke:#5fd3e6}
+.edge.ev-q .line{stroke:#e6b44a;stroke-dasharray:6 4}
+.edge.q-e .line{stroke:#7ee08a}
+.edge.ev-f .line{stroke:#d58cff}
+.edge.f-q .line{stroke:#ff9ad5;stroke-dasharray:6 4}
+.node.flag .body{fill:#2a1a36;stroke:#d58cff}
+.node.event.gate .body{stroke-dasharray:6 3;fill:#0c1d33}
+.edge.f-e .line{stroke:#9fe0ff;stroke-dasharray:2 4}
+.edge.sel .line{stroke-width:4}
+.edge.else .line{stroke-dasharray:8 4}
+.edge.else.ev-ev .line,.edge.else.ev-f .line{stroke:#ff8a65}
+.port.else{fill:#2a1a10;stroke:#ff8a65;cursor:crosshair}
+.temp{fill:none;stroke:#fff;stroke-width:2;stroke-dasharray:6 4;pointer-events:none}
+</style>
+</head>
+<body>
+<header>
+  <strong>Quest Flow</strong>
+  <button id="btnFit">Fit</button>
+  <button id="btnLayout">Auto-layout</button>
+  <button id="btnMapView">Map view</button>
+  <button id="btnDialogue">Dialogue view</button>
+  <button id="btnImport">Import JSON</button>
+  <button id="btnExport">Export JSON</button>
+  <input type="file" id="fileInput" accept=".json" hidden>
+  <span id="status"></span>
+</header>
+<main>
+  <aside id="left">
+    <h3 id="factionsHeader" class="collapsible">▾ Factions</h3>
+    <div id="factionsSection">
+      <div id="factionList"></div>
+      <button id="btnAddFaction">+ Faction</button>
+    </div>
+
+    <h3 id="regionsHeader" class="collapsible">▾ Regions</h3>
+    <div id="regionsSection">
+      <div id="regionList"></div>
+      <button id="btnAddRegion">+ Region</button>
+    </div>
+
+    <h3 id="planetsHeader" class="collapsible">▾ Planets</h3>
+    <div id="planetsSection">
+      <div id="planetList"></div>
+      <button id="btnAddPlanet">+ Planet</button>
+    </div>
+
+    <h3 id="worldHeader" class="collapsible">▾ World values</h3>
+    <div id="worldSection">
+      <div id="worldList"></div>
+      <button id="btnAddWorld">+ Value</button>
+    </div>
+
+    <h3>Problems</h3>
+    <div id="problems"></div>
+    <datalist id="planetNames"></datalist>
+  </aside>
+  <div id="canvasWrap">
+    <svg id="canvas">
+      <defs>
+        <marker id="m-ev-ev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5fd3e6"/></marker>
+        <marker id="m-ev-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e6b44a"/></marker>
+        <marker id="m-q-ev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7ee08a"/></marker>
+        <marker id="m-ev-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d58cff"/></marker>
+        <marker id="m-f-e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9fe0ff"/></marker>
+        <marker id="m-f-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff9ad5"/></marker>
+      </defs>
+      <g id="viewport"><g id="edges"></g><g id="nodes"></g><g id="temp"></g></g>
+    </svg>
+    <svg id="mapSvg" class="hidden"></svg>
+    <div id="dialogueView" class="hidden"></div>
+  </div>
+  <aside id="right"><div id="inspector"></div></aside>
+</main>
+
+<script>
+// ── Constants ─────────────────────────────────────
+const NW = 200, NH = 64;
+const EFFECT_TYPES = ['add_quest','give_money','trigger_map_change','trigger_dialogue','trigger_event','execute_event_id','set_world_flag','change_world_value'];
+const COND_TYPES = ['world_value','flag','min_credits'];
+const OPS = ['=','!=','>','<','>=','<='];
+const WORLD_TYPES = ['float','int','flag'];
+const WORLD_OPS = ['set','add','subtract','multiply','divide'];
+const OBJ_TYPES = ['reach_planet','deliver_cargo','set_flag','compare_value'];
+const CARGO_NAMES = ['Wheat','Drugs','Weaponry','Natural Gas'];
+
+// ── State ─────────────────────────────────────────
+let data = emptyBundle();
+let layout = {};
+let sel = null;             // { type:'node', id } or { type:'edge', key }
+let view = { x: 40, y: 40, k: 1 };
+let drag = null;
+let mapMode = false;
+let mapSel = null;      // planet name selected on the map
+let mapQuest = null;    // quest id selected on the map (through its line or arrows)
+let dialogueMode = false;
+let dlgIndex = 0;
+let dlgModel = null;    // parsed copy of the selected dialogue, or null
+let dlgError = null;    // parse error message, if the source can't be shown as blocks
+let dlgSel = null;      // selected block label in the dialogue graph
+let dlgScript = false;  // show the script text instead of the flowchart
+let dlgVB = null;       // the flowchart's visible area, in its own coordinates
+let dlgVBFor = null;    // which dialogue dlgVB belongs to
+
+// Fold state is kept by object reference, so it isn't exported
+const collapsedWorld = new WeakSet();
+const collapsedPlanets = new WeakSet();
+
+const $ = s => document.querySelector(s);
+const svgNS = 'http://www.w3.org/2000/svg';
+const svgRoot = $('#canvas'), viewportG = $('#viewport'), edgesG = $('#edges'), nodesG = $('#nodes'), tempG = $('#temp');
+
+function emptyBundle() {
+  return {
+    version: 3, factions: [], regions: [], planets: [],
+    worldVariables: [], quests: [], events: [],
+    dialogues: [], functions: [], conditionTypes: [], effectTypes: []
+  };
+}
+
+// ── DOM helpers ───────────────────────────────────
+function h(tag, attrs = {}, ...kids) {
+  const el = document.createElement(tag);
+  for (const [k, v] of Object.entries(attrs)) {
+    if (v === undefined || v === null || v === false) continue;
+    if (k === 'class') el.className = v;
+    else if (k.startsWith('on')) el.addEventListener(k.slice(2), v);
+    else if (k === 'value') el.value = v;
+    else el.setAttribute(k, v === true ? '' : v);
+  }
+  for (const kid of kids.flat()) {
+    if (kid === null || kid === undefined || kid === false) continue;
+    el.append(kid instanceof Node ? kid : document.createTextNode(String(kid)));
+  }
+  return el;
+}
+
+function svgEl(tag, attrs = {}, text) {
+  const el = document.createElementNS(svgNS, tag);
+  for (const [k, v] of Object.entries(attrs)) el.setAttribute(k, v);
+  if (text !== undefined) el.textContent = text;
+  return el;
+}
+
+function field(label, control) {
+  return h('label', { class: 'field' }, h('span', {}, label), control);
+}
+
+function textInput(value, onChange, evt = 'input') {
+  const i = h('input', { type: 'text', value: value ?? '' });
+  i.addEventListener(evt, e => { onChange(e.target.value); afterEdit(); });
+  return i;
+}
+
+function textareaInput(value, onChange) {
+  const t = h('textarea', {}, value ?? '');
+  t.addEventListener('input', e => { onChange(e.target.value); afterEdit(); });
+  return t;
+}
+
+function numberInput(value, onChange) {
+  const i = h('input', { type: 'number', step: 'any', value: value ?? 0 });
+  i.addEventListener('input', e => { onChange(Number(e.target.value) || 0); afterEdit(); });
+  return i;
+}
+
+function select(options, value, onChange, structural = false) {
+  const str = String(value ?? '');
+  if (!options.some(([v]) => String(v) === str)) options = [...options, [str, str === '' ? '(none)' : str + ' (missing)']];
+  const s = h('select', {}, options.map(([v, l]) => h('option', { value: v }, l)));
+  s.value = str;
+  s.addEventListener('change', e => {
+    onChange(e.target.value);
+    if (structural) afterStructure(); else afterEdit();
+  });
+  return s;
+}
+
+function worldSelect(current, onChange) {
+  return select(data.worldVariables.map(v => [v.name, v.name]), current, onChange);
+}
+function questSelect(current, onChange) {
+  return select(data.quests.map(q => [q.id, q.id]), current, onChange);
+}
+function eventSelect(current, onChange) {
+  return select(data.events.map(e => [e.id, e.id]), current, onChange);
+}
+function regionSelect(current, onChange) {
+  return select([['', '(none)'], ...data.regions.map(r => [r.name, r.name])], current, onChange);
+}
+function factionSelect(current, onChange) {
+  return select([['', '(none)'], ...data.factions.map(f => [f.name, f.name])], current, onChange);
+}
+
+function wireSection(headerId, sectionId, title) {
+  const header = $('#' + headerId);
+  header.onclick = () => {
+    const collapsed = $('#' + sectionId).classList.toggle('hidden');
+    header.textContent = (collapsed ? '▸ ' : '▾ ') + title;
+  };
+}
+
+// ── Lookups ───────────────────────────────────────
+function allNodes() {
+  return [
+    ...data.quests.map(q => ({ id: 'q:' + q.id, kind: 'quest', ref: q })),
+    ...data.events.map(e => ({ id: 'e:' + e.id, kind: 'event', ref: e })),
+    ...data.worldVariables.filter(v => v.type === 'flag').map(v => ({ id: 'f:' + v.name, kind: 'flag', ref: v }))
+  ];
+}
+
+function nodeById(id) { return allNodes().find(n => n.id === id); }
+function questById(id) { return data.quests.find(q => q.id === id); }
+function eventById(id) { return data.events.find(e => e.id === id); }
+function planetByName(name) { return data.planets.find(p => p.name === name); }
+function regionByName(name) { return data.regions.find(r => r.name === name); }
+
+function pos(id) {
+  if (!layout[id]) {
+    const kind = id[0] === 'q' ? 'quest' : id[0] === 'f' ? 'flag' : 'event';
+    const count = allNodes().filter(n => n.kind === kind && layout[n.id]).length;
+    const x = kind === 'event' ? 60 : kind === 'quest' ? 520 : 290;
+    layout[id] = { x, y: 60 + count * 110 };
+  }
+  return layout[id];
+}
+
+function flagName(eventId, questId) {
+  const clean = s => s.replace(/[^A-Za-z0-9_]/g, '_');
+  return `ev_${clean(eventId)}_q_${clean(questId)}`;
+}
+
+function ensureFlag(name) {
+  if (!data.worldVariables.some(v => v.name === name))
+    data.worldVariables.push({ name, type: 'flag', defaultValue: 0 });
+}
+
+// ── Edges, derived from the data ──────────────────
+// Event -> Event : trigger_event effect on the source event
+// Event -> Quest : set_world_flag effect on the event, and a flag condition on the quest with the same name
+// Quest -> Event : the event id in the quest's completionEvents
+function deriveEdges() {
+  const edges = [];
+  for (const e of data.events) {
+    for (const [list, branch] of [[e.effects || [], undefined], [e.elseEffects || [], 'else']]) {
+      for (const f of list) {
+        if (f.type === 'trigger_event' && eventById(f.text))
+          edges.push({ kind: 'ev-ev', from: 'e:' + e.id, to: 'e:' + f.text, branch });
+        if (f.type === 'set_world_flag' && nodeById('f:' + f.text))
+          edges.push({ kind: 'ev-f', from: 'e:' + e.id, to: 'f:' + f.text, branch });
+      }
+    }
+    for (const c of e.conditions || [])
+      if (c.type === 'flag' && nodeById('f:' + c.name))
+        edges.push({ kind: 'f-e', from: 'f:' + c.name, to: 'e:' + e.id });
+  }
+  for (const q of data.quests) {
+    for (const c of q.conditions || [])
+      if (c.type === 'flag' && nodeById('f:' + c.name))
+        edges.push({ kind: 'f-q', from: 'f:' + c.name, to: 'q:' + q.id });
+    for (const id of q.completionEvents || [])
+      if (eventById(id)) edges.push({ kind: 'q-e', from: 'q:' + q.id, to: 'e:' + id });
+  }
+  return edges;
+}
+
+function edgeKey(e) { return [e.kind, e.from, e.to, e.flag || '', e.branch || ''].join('|'); }
+
+function describeEdge(e) {
+  const a = e.from.slice(2), b = e.to.slice(2);
+  const prefix = e.branch === 'else' ? 'If conditions fail, ' : '';
+  if (e.kind === 'ev-ev') return `${prefix}event ${a} triggers event ${b}.`;
+  if (e.kind === 'ev-f') return `${prefix}event ${a} sets flag ${b}.`;
+  if (e.kind === 'f-e') return `Flag ${a} gates event ${b}.`;
+  if (e.kind === 'f-q') return `Flag ${a} is required by quest ${b}.`;
+  return `Quest ${a} triggers event ${b} on completion.`;
+}
+
+// ── Link creation and removal ─────────────────────
+function createLink(fromId, toId, branch) {
+  const a = nodeById(fromId), b = nodeById(toId);
+  if (!a || !b) return;
+
+  if (branch === 'else') {
+    if (a.kind !== 'event' || !(b.kind === 'event' || b.kind === 'flag'))
+      return setStatus('Else links go from a condition block to an event or flag.');
+    a.ref.elseEffects ||= [];
+    if (b.kind === 'event') {
+      if (!a.ref.elseEffects.some(f => f.type === 'trigger_event' && f.text === b.ref.id))
+        a.ref.elseEffects.push({ type: 'trigger_event', text: b.ref.id, amount: 0, op: '' });
+    } else {
+      const name = b.ref.name;
+      if (!a.ref.elseEffects.some(f => f.type === 'set_world_flag' && f.text === name))
+        a.ref.elseEffects.push({ type: 'set_world_flag', text: name, amount: 1, op: '' });
+    }
+    afterStructure();
+    return;
+  }
+
+  const allowed = { 'event>event': 1, 'event>flag': 1, 'flag>quest': 1, 'flag>event': 1, 'quest>event': 1 };
+  if (!allowed[a.kind + '>' + b.kind]) {
+    if (a.kind === 'event' && b.kind === 'quest') return setStatus('Route through a flag: event → flag → quest.');
+    return setStatus(`${a.kind} cannot link to ${b.kind}.`);
+  }
+
+  if (a.kind === 'event' && b.kind === 'event') {
+    if (!a.ref.effects.some(f => f.type === 'trigger_event' && f.text === b.ref.id))
+      a.ref.effects.push({ type: 'trigger_event', text: b.ref.id, amount: 0, op: '' });
+  } else if (a.kind === 'event' && b.kind === 'flag') {
+    const name = b.ref.name;
+    if (!a.ref.effects.some(f => f.type === 'set_world_flag' && f.text === name))
+      a.ref.effects.push({ type: 'set_world_flag', text: name, amount: 1, op: '' });
+  } else if (a.kind === 'flag' && b.kind === 'quest') {
+    const name = a.ref.name;
+    if (!b.ref.conditions.some(c => c.type === 'flag' && c.name === name))
+      b.ref.conditions.push({ type: 'flag', name, expected: true, op: '', value: 0 });
+  } else if (a.kind === 'flag' && b.kind === 'event') {
+    const name = a.ref.name;
+    b.ref.conditions ||= [];
+    if (!b.ref.conditions.some(c => c.type === 'flag' && c.name === name))
+      b.ref.conditions.push({ type: 'flag', name, expected: true, op: '', value: 0 });
+  } else {
+    if (!a.ref.completionEvents.includes(b.ref.id)) a.ref.completionEvents.push(b.ref.id);
+  }
+  afterStructure();
+}
+
+function removeLink(edge) {
+  const a = edge.from.slice(2), b = edge.to.slice(2);
+  const pick = list => (edge.branch === 'else')
+    ? { list: (list.elseEffects || []), key: 'elseEffects' }
+    : { list: list.effects, key: 'effects' };
+
+  if (edge.kind === 'ev-ev' || edge.kind === 'ev-f') {
+    const ev = eventById(a);
+    const { key } = pick(ev);
+    const type = edge.kind === 'ev-ev' ? 'trigger_event' : 'set_world_flag';
+    ev[key] = ev[key].filter(f => !(f.type === type && f.text === b));
+  } else if (edge.kind === 'f-e') {
+    const ev = eventById(b);
+    ev.conditions = ev.conditions.filter(c => !(c.type === 'flag' && c.name === a));
+  } else if (edge.kind === 'f-q') {
+    const q = questById(b);
+    q.conditions = q.conditions.filter(c => !(c.type === 'flag' && c.name === a));
+  } else {
+    const q = questById(a);
+    q.completionEvents = q.completionEvents.filter(id => id !== b);
+  }
+}
+
+// ── Node creation, removal ────────────────────────
+function createNode(kind, at = null) {
+  const id = prompt(`${kind === 'quest' ? 'Quest' : 'Event'} id (letters, digits, underscores):`);
+  if (!id) return;
+  if (!/^[A-Za-z0-9_]+$/.test(id)) return setStatus('Invalid id.');
+  if (nodeById((kind === 'quest' ? 'q:' : 'e:') + id)) return setStatus('That id already exists.');
+
+  if (kind === 'quest') data.quests.push({ id, title: id, description: '', planets: [], completionEvents: [], conditions: [] });
+  else data.events.push({ id, title: id, effects: [], elseEffects: [], conditions: [] });
+
+  if (at) layout[(kind === 'quest' ? 'q:' : 'e:') + id] = { x: at.x, y: at.y };
+  sel = { type: 'node', id: (kind === 'quest' ? 'q:' : 'e:') + id };
+  afterStructure();
+}
+
+function removeNode(n) {
+  if (n.kind === 'flag') {
+    const name = n.ref.name;
+    data.worldVariables = data.worldVariables.filter(v => v !== n.ref);
+    for (const e of data.events) {
+      e.effects = e.effects.filter(f => !(f.type === 'set_world_flag' && f.text === name));
+      e.elseEffects = (e.elseEffects || []).filter(f => !(f.type === 'set_world_flag' && f.text === name));
+      e.conditions = (e.conditions || []).filter(c => !(c.type === 'flag' && c.name === name));
+    }
+    for (const q of data.quests) q.conditions = q.conditions.filter(c => !(c.type === 'flag' && c.name === name));
+  } else if (n.kind === 'event') {
+    const id = n.ref.id;
+    data.events = data.events.filter(e => e.id !== id);
+    for (const e of data.events) {
+      e.effects = e.effects.filter(f => !(f.type === 'trigger_event' && f.text === id));
+      e.elseEffects = (e.elseEffects || []).filter(f => !(f.type === 'trigger_event' && f.text === id));
+    }
+    for (const q of data.quests) q.completionEvents = q.completionEvents.filter(x => x !== id);
+  } else {
+    const id = n.ref.id;
+    data.quests = data.quests.filter(q => q.id !== id);
+  }
+  delete layout[n.id];
+}
+
+function deleteSelection() {
+  if (!sel) return;
+  if (sel.type === 'edge') {
+    const edge = deriveEdges().find(x => edgeKey(x) === sel.key);
+    if (edge) removeLink(edge);
+    sel = null;
+    afterStructure();
+  } else {
+    const n = nodeById(sel.id);
+    const label = n.kind === 'flag' ? n.ref.name : n.ref.id;
+    if (!n || !confirm(`Delete ${n.kind} "${label}"?`)) return;
+    removeNode(n);
+    sel = null;
+    afterStructure();
+  }
+}
+
+// ── Renaming with reference updates ───────────────
+function renameWorldRefs(oldName, newName) {
+  if (!oldName || oldName === newName) return;
+  for (const q of data.quests) {
+    for (const c of q.conditions)
+      if ((c.type === 'flag' || c.type === 'world_value') && c.name === oldName) c.name = newName;
+    for (const o of q.objectives || []) {
+      if (o.type === 'set_flag' && o.flag === oldName) o.flag = newName;
+      if (o.type === 'compare_value' && o.variable === oldName) o.variable = newName;
+    }
+  }
+  for (const e of data.events) {
+    for (const f of [...e.effects, ...(e.elseEffects || [])])
+      if ((f.type === 'set_world_flag' || f.type === 'change_world_value') && f.text === oldName) f.text = newName;
+    for (const c of e.conditions || [])
+      if ((c.type === 'flag' || c.type === 'world_value') && c.name === oldName) c.name = newName;
+  }
+}
+
+function renameRegionRefs(oldName, newName) {
+  for (const p of data.planets) if (p.region === oldName) p.region = newName;
+}
+
+function renameFactionRefs(oldName, newName) {
+  for (const r of data.regions) if (r.faction === oldName) r.faction = newName;
+}
+
+function renamePlanetRefs(oldName, newName) {
+  for (const q of data.quests) {
+    q.planets = q.planets.map(p => p === oldName ? newName : p);
+    for (const o of q.objectives || []) if (o.planet === oldName) o.planet = newName;
+  }
+}
+
+function namedInUse(name) {
+  const planetRefs = data.quests.filter(q => q.planets.includes(name)).length;
+  return planetRefs;
+}
+
+// ── Adding world values, factions, regions, planets ──
+function uniqueName(list, name) { return !list.some(x => x.name === name); }
+
+function addWorldValue() {
+  const name = prompt('World value name:');
+  if (!name) return;
+  if (!/^[A-Za-z0-9_.]+$/.test(name)) return setStatus('Invalid name.');
+  if (!uniqueName(data.worldVariables, name)) return setStatus('That name already exists.');
+  data.worldVariables.push({ name, type: 'float', defaultValue: 0 });
+  afterStructure();
+}
+
+function addFaction() {
+  const name = prompt('Faction name:');
+  if (!name) return;
+  if (!uniqueName(data.factions, name)) return setStatus('That faction already exists.');
+  data.factions.push({ name });
+  afterStructure();
+}
+
+function addRegion() {
+  const name = prompt('Region name:');
+  if (!name) return;
+  if (!uniqueName(data.regions, name)) return setStatus('That region already exists.');
+  data.regions.push({ name, faction: '' });
+  afterStructure();
+}
+
+function addPlanet() {
+  const name = prompt('Planet name:');
+  if (!name) return;
+  if (!uniqueName(data.planets, name)) return setStatus('That planet already exists.');
+  data.planets.push({ name, region: '', description: '', x: 0, y: 0 });
+  afterStructure();
+}
+
+// ── Left sidebar lists ────────────────────────────
+function renderFactions() {
+  const box = $('#factionList');
+  box.innerHTML = '';
+  data.factions.forEach((f, i) => {
+    box.append(h('div', { class: 'row' },
+      textInput(f.name, v => { renameFactionRefs(f.name, v); f.name = v; }, 'change'),
+      h('button', { class: 'x', onclick: () => {
+        const used = data.regions.filter(r => r.faction === f.name).length;
+        if (used && !confirm(`${used} region(s) use this faction. Remove it anyway?`)) return;
+        data.factions.splice(i, 1);
+        renameFactionRefs(f.name, '');
+        afterStructure();
+      } }, '×')));
+  });
+}
+
+function renameFactionRefsSafe(oldName, newName) { renameFactionRefs(oldName, newName); }
+
+function renderRegions() {
+  const box = $('#regionList');
+  box.innerHTML = '';
+  data.regions.forEach((r, i) => {
+    box.append(h('div', { class: 'worldItem' },
+      h('div', { class: 'row' },
+        textInput(r.name, v => { renameRegionRefs(r.name, v); r.name = v; }, 'change'),
+        h('button', { class: 'x', onclick: () => {
+          const used = data.planets.filter(p => p.region === r.name).length;
+          if (used && !confirm(`${used} planet(s) are in this region. Remove it anyway?`)) return;
+          data.regions.splice(i, 1);
+          renameRegionRefs(r.name, '');
+          afterStructure();
+        } }, '×')),
+      h('div', { class: 'row' },
+        field('Faction', factionSelect(r.faction, v => { r.faction = v; })))));
+  });
+}
+
+function renderPlanets() {
+  const box = $('#planetList');
+  box.innerHTML = '';
+  data.planets.forEach((p, i) => {
+    const isCollapsed = collapsedPlanets.has(p);
+    const toggle = h('button', { class: 'x', onclick: () => {
+      if (collapsedPlanets.has(p)) collapsedPlanets.delete(p);
+      else collapsedPlanets.add(p);
+      renderPlanets();
+    } }, isCollapsed ? '▸' : '▾');
+
+    const header = h('div', { class: 'row' },
+      toggle,
+      textInput(p.name, v => { renamePlanetRefs(p.name, v); p.name = v; }, 'change'),
+      isCollapsed ? h('span', { class: 'muted' }, p.region || 'no region') : null,
+      h('button', { class: 'x', onclick: () => {
+        const used = namedInUse(p.name);
+        if (used && !confirm(`${used} quest(s) use this planet. Remove it anyway?`)) return;
+        data.planets.splice(i, 1);
+        renamePlanetRefs(p.name, '');
+        afterStructure();
+      } }, '×'));
+
+    const body = h('div', {},
+      field('Region', regionSelect(p.region, v => { p.region = v; })),
+      h('div', { class: 'row' },
+        field('X', numberInput(p.x, v => { p.x = v; })),
+        field('Y', numberInput(p.y, v => { p.y = v; }))),
+      field('Description', textareaInput(p.description, v => { p.description = v; })));
+
+    box.append(h('div', { class: 'worldItem' }, header, isCollapsed ? null : body));
+  });
+}
+
+function renderWorld() {
+  const box = $('#worldList');
+  box.innerHTML = '';
+  data.worldVariables.forEach((v, i) => {
+    const isCollapsed = collapsedWorld.has(v);
+
+    const toggle = h('button', { class: 'x', onclick: () => {
+      if (collapsedWorld.has(v)) collapsedWorld.delete(v);
+      else collapsedWorld.add(v);
+      renderWorld();
+    } }, isCollapsed ? '▸' : '▾');
+
+    const header = h('div', { class: 'row' },
+      toggle,
+      textInput(v.name, val => { renameWorldRefs(v.name, val); v.name = val; }, 'change'),
+      isCollapsed ? h('span', { class: 'muted' }, v.type) : null,
+      h('button', { class: 'x', onclick: () => { data.worldVariables.splice(i, 1); afterStructure(); } }, '×')
+    );
+
+    const body = h('div', { class: 'row' },
+      select(WORLD_TYPES.map(t => [t, t]), v.type, val => { v.type = val; }, true),
+      numberInput(v.defaultValue, val => { v.defaultValue = val; })
+    );
+
+    box.append(h('div', { class: 'worldItem' }, header, isCollapsed ? null : body));
+  });
+}
+
+function renameFactionRefsAll(oldName, newName) { renameFactionRefs(oldName, newName); }
+
+function updatePlanetDatalist() {
+  const list = $('#planetNames');
+  list.innerHTML = '';
+  for (const p of data.planets) list.append(h('option', { value: p.name }));
+}
+
+// ── Rendering ─────────────────────────────────────
+function renderAll() {
+  renderGraph();
+  renderMap();
+  renderDialogue();
+  renderProblems();
+  renderFactions();
+  renderRegions();
+  renderPlanets();
+  renderWorld();
+  renderInspector();
+  updatePlanetDatalist();
+  scheduleSave();
+}
+function renderGraph() { renderEdges(); renderNodes(); applyView(); }
+function afterEdit() { renderGraph(); renderProblems(); scheduleSave(); }
+function afterStructure() { renderAll(); }
+
+function applyView() {
+  viewportG.setAttribute('transform', `translate(${view.x},${view.y}) scale(${view.k})`);
+}
+
+function edgePath(a, b, fromBottom = false) {
+  // Normal links leave the right port; else links leave the bottom port of a condition block
+  const x1 = fromBottom ? a.x + NW / 2 : a.x + NW;
+  const y1 = fromBottom ? a.y + NH : a.y + NH / 2;
+  const x2 = b.x, y2 = b.y + NH / 2;
+  const dx = Math.max(60, Math.abs(x2 - x1) / 2);
+  const dy = fromBottom ? Math.max(60, Math.abs(y2 - y1) / 2) : 0;
+  return `M${x1},${y1} C${x1},${y1 + dy} ${x2 - dx},${y2} ${x2},${y2}`;
+}
+
+function renderEdges() {
+  edgesG.innerHTML = '';
+  for (const e of deriveEdges()) {
+    if (!nodeById(e.from) || !nodeById(e.to)) continue;
+    const d = edgePath(pos(e.from), pos(e.to), e.branch === 'else');
+    const key = edgeKey(e);
+    const isSel = sel && sel.type === 'edge' && sel.key === key;
+    const g = svgEl('g', { class: `edge ${e.kind}${e.branch ? ' else' : ''}${isSel ? ' sel' : ''}` });
+    g.append(svgEl('path', { d, class: 'hit', 'data-key': key }));
+    g.append(svgEl('path', { d, class: 'line', 'marker-end': `url(#m-${e.kind})` }));
+    edgesG.append(g);
+  }
+}
+
+// Quests are rounded rectangles. Events are hexagons.
+function nodeBody(kind, gate = false) {
+  if (kind === 'event' && gate) {
+    const c = 12;
+    const pts = [[c, 0], [NW - c, 0], [NW, c], [NW, NH - c], [NW - c, NH], [c, NH], [0, NH - c], [0, c]]
+      .map(p => p.join(',')).join(' ');
+    return svgEl('polygon', { points: pts, class: 'body' });
+  }
+  if (kind === 'event') {
+    const pts = [[16, 0], [NW - 16, 0], [NW, NH / 2], [NW - 16, NH], [16, NH], [0, NH / 2]]
+      .map(p => p.join(',')).join(' ');
+    return svgEl('polygon', { points: pts, class: 'body' });
+  }
+  if (kind === 'flag') {
+    const pts = [[NW / 2, 0], [NW, NH / 2], [NW / 2, NH], [0, NH / 2]].map(p => p.join(',')).join(' ');
+    return svgEl('polygon', { points: pts, class: 'body' });
+  }
+  return svgEl('rect', { width: NW, height: NH, rx: 8, class: 'body' });
+}
+
+function renderNodes() {
+  nodesG.innerHTML = '';
+  for (const n of allNodes()) {
+    const p = pos(n.id);
+    const isSel = sel && sel.type === 'node' && sel.id === n.id;
+    const isFlag = n.kind === 'flag';
+    const title = isFlag ? n.ref.name : (n.ref.title || n.ref.id);
+    const sub = isFlag ? 'FLAG' : (n.kind === 'quest' ? 'QUEST · ' : 'EVENT · ') + n.ref.id;
+    const ox = isFlag ? NW / 2 : (n.kind === 'event' ? 22 : 12);
+    const anchor = isFlag ? 'middle' : 'start';
+    const g = svgEl('g', {
+      class: `node ${n.kind}${isSel ? ' sel' : ''}`,
+      transform: `translate(${p.x},${p.y})`,
+      'data-id': n.id
+    });
+    g.append(nodeBody(n.kind, n.kind === 'event' && (n.ref.conditions || []).length > 0));
+    g.append(svgEl('text', { x: ox, y: isFlag ? 26 : 24, class: 'title', 'text-anchor': anchor }, trunc(title, isFlag ? 18 : 24)));
+    g.append(svgEl('text', { x: ox, y: isFlag ? 44 : 46, class: 'sub', 'text-anchor': anchor }, sub));
+    g.append(svgEl('circle', { cx: 0, cy: NH / 2, r: 7, class: 'port in' }));
+    g.append(svgEl('circle', { cx: NW, cy: NH / 2, r: 7, class: 'port out', 'data-port': n.id }));
+    if (n.kind === 'event' && (n.ref.conditions || []).length)
+      g.append(svgEl('circle', { cx: NW / 2, cy: NH, r: 7, class: 'port else', 'data-else-port': n.id }));
+    nodesG.append(g);
+  }
+}
+
+function trunc(s, n) { return s.length > n ? s.slice(0, n - 1) + '…' : s; }
+
+function problems() {
+  const out = [];
+  const worldNames = new Set(data.worldVariables.map(v => v.name));
+  const qIds = new Set(data.quests.map(q => q.id));
+  const eIds = new Set(data.events.map(e => e.id));
+  const pNames = new Set(data.planets.map(p => p.name));
+  const rNames = new Set(data.regions.map(r => r.name));
+  const fNames = new Set(data.factions.map(f => f.name));
+
+  const dupes = (list, kind) => {
+    const seen = new Set();
+    for (const x of list) {
+      if (seen.has(x)) out.push(`Duplicate ${kind} "${x}".`);
+      seen.add(x);
+    }
+  };
+  dupes(data.factions.map(f => f.name), 'faction');
+  dupes(data.regions.map(r => r.name), 'region');
+  dupes(data.planets.map(p => p.name), 'planet');
+
+  for (const r of data.regions)
+    if (r.faction && !fNames.has(r.faction)) out.push(`Region ${r.name}: unknown faction "${r.faction}".`);
+  for (const p of data.planets)
+    if (p.region && !rNames.has(p.region)) out.push(`Planet ${p.name}: unknown region "${p.region}".`);
+
+  const seenQ = new Set();
+  for (const q of data.quests) {
+    if (!q.id) out.push('A quest has no id.');
+    if (seenQ.has(q.id)) out.push(`Duplicate quest id "${q.id}".`);
+    seenQ.add(q.id);
+    for (const p of q.planets) if (!pNames.has(p)) out.push(`Quest ${q.id}: unknown planet "${p}".`);
+    for (const c of q.conditions) {
+      if ((c.type === 'flag' || c.type === 'world_value') && !worldNames.has(c.name))
+        out.push(`Quest ${q.id}: unknown world value "${c.name}".`);
+      }
+    for (const id of q.completionEvents) if (!eIds.has(id)) out.push(`Quest ${q.id}: completion triggers unknown event "${id}".`);
+    for (const o of q.objectives || []) {
+      if (o.planet !== undefined && o.planet && !pNames.has(o.planet)) out.push(`Quest ${q.id}: objective uses unknown planet "${o.planet}".`);
+      if (o.type === 'set_flag' && !worldNames.has(o.flag)) out.push(`Quest ${q.id}: objective uses unknown flag "${o.flag}".`);
+      if (o.type === 'compare_value' && !worldNames.has(o.variable)) out.push(`Quest ${q.id}: objective uses unknown variable "${o.variable}".`);
+    }
+  }
+
+  const seenE = new Set();
+  for (const e of data.events) {
+    if (!e.id) out.push('An event has no id.');
+    if (seenE.has(e.id)) out.push(`Duplicate event id "${e.id}".`);
+    seenE.add(e.id);
+    for (const f of e.effects) {
+      if (f.type === 'trigger_event' && !eIds.has(f.text)) out.push(`Event ${e.id}: triggers unknown event "${f.text}".`);
+      if (f.type === 'set_world_flag' && !worldNames.has(f.text)) out.push(`Event ${e.id}: sets unknown world value "${f.text}".`);
+      if (f.type === 'add_quest' && !qIds.has(f.text)) out.push(`Event ${e.id}: adds unknown quest "${f.text}".`);
+      for (const c of e.conditions || []) if ((c.type === 'flag' || c.type === 'world_value') && !worldNames.has(c.name)) out.push(`Event ${e.id}: condition uses unknown world value "${c.name}".`);
+      if (f.type === 'change_world_value' && !worldNames.has(f.text)) out.push(`Event ${e.id}: changes unknown world value "${f.text}".`);
+    }
+  }
+  return out;
+}
+
+function renderProblems() {
+  const box = $('#problems');
+  box.innerHTML = '';
+  const list = problems();
+  if (!list.length) box.append(h('div', { class: 'muted' }, 'No problems.'));
+  for (const p of list) box.append(h('div', { class: 'problem' }, p));
+}
+
+// ── Inspector ─────────────────────────────────────
+function renderInspector() {
+  const box = $('#inspector');
+  box.innerHTML = '';
+
+  if (dialogueMode) { renderDlgInspector(); return; }
+
+  if (mapMode && mapQuest) {
+    const q = questById(mapQuest);
+    if (q) { box.append(questInspector(q)); return; }
+  }
+
+  if (mapMode) {
+    const p = mapSel ? planetByName(mapSel) : null;
+    box.append(p ? planetInspector(p) : h('p', { class: 'muted' }, 'Select a planet on the map to see its quests.'));
+    return;
+  }
+
+  if (!sel) {
+    box.append(h('p', { class: 'muted' },
+      'Select a quest, event, or flag. Drag from the right port of one node to the left port of another to link them. ' +
+      'Events set flags, flags gate quests, and quests and events trigger events. Click a line and press Delete to remove a link.'));
+    return;
+  }
+
+  if (sel.type === 'edge') {
+    const edge = deriveEdges().find(x => edgeKey(x) === sel.key);
+    if (!edge) { box.append(h('p', { class: 'muted' }, 'This link no longer exists.')); return; }
+    box.append(h('h2', {}, 'Link'), h('p', {}, describeEdge(edge)),
+      h('button', { class: 'danger', onclick: () => deleteSelection() }, 'Remove link'));
+    return;
+  }
+
+  const n = nodeById(sel.id);
+  if (!n) return;
+  const body = n.kind === 'quest' ? questInspector(n.ref)
+             : n.kind === 'event' ? eventInspector(n.ref)
+             : flagInspector(n.ref);
+  box.append(body);
+  box.append(h('button', { class: 'danger', onclick: () => deleteSelection() }, `Delete ${n.kind}`));
+}
+
+function flagInspector(v) {
+  return h('div', {},
+    h('h2', {}, 'Flag'),
+    field('Name (read-only)', h('input', { type: 'text', value: v.name, disabled: true })),
+    h('p', { class: 'muted' }, 'Events that set this flag point into it. Quests that require it take an arrow out of it.'),
+    h('h3', {}, 'Links'),
+    linkSummary('f:' + v.name)
+  );
+}
+
+function createFlag(at = null) {
+  const name = prompt('Flag name (letters, digits, underscores):');
+  if (!name) return;
+  if (!/^[A-Za-z0-9_]+$/.test(name)) return setStatus('Invalid name.');
+  if (data.worldVariables.some(v => v.name === name)) return setStatus('That world value already exists.');
+  data.worldVariables.push({ name, type: 'flag', defaultValue: 0 });
+  if (at) layout['f:' + name] = { x: at.x, y: at.y };
+  sel = { type: 'node', id: 'f:' + name };
+  afterStructure();
+}
+
+function planetsInput(q) {
+  const input = textInput((q.planets || []).join(', '),
+    v => { q.planets = v.split(',').map(s => s.trim()).filter(Boolean); });
+  input.setAttribute('list', 'planetNames');
+  return input;
+}
+
+function questInspector(q) {
+  return h('div', {},
+    h('h2', {}, 'Quest'),
+    field('Id (read-only)', h('input', { type: 'text', value: q.id, disabled: true })),
+    field('Title', textInput(q.title, v => { q.title = v; })),
+    field('Description', textareaInput(q.description, v => { q.description = v; })),
+    field('Planets (comma separated, empty = any)', planetsInput(q)),
+    h('h3', {}, 'Conditions'),
+    ...q.conditions.map((c, i) => conditionRow(q, c, i)),
+    h('button', { onclick: () => { q.conditions.push({ type: 'min_credits', name: '', op: '', value: 0, expected: false }); afterStructure(); } }, '+ Condition'),
+    h('h3', {}, 'Objectives (in order)'),
+    ...(q.objectives || []).map((o, i) => objectiveRow(q, o, i)),
+    h('button', { onclick: () => { (q.objectives ||= []).push({ type: 'reach_planet', planet: '' }); afterStructure(); } }, '+ Objective'),
+    h('h3', {}, 'Completion triggers (drawn from arrows)'),
+    h('div', { class: 'link' }, q.completionEvents.length ? q.completionEvents.join(', ') : 'None'),
+    h('h3', {}, 'Links'),
+    linkSummary(`q:${q.id}`)
+  );
+}
+
+function objectiveRow(q, o, i) {
+  const remove = () => { q.objectives.splice(i, 1); afterStructure(); };
+  const typeSel = select(OBJ_TYPES.map(t => [t, t]), o.type, v => { o.type = v; }, true);
+  const head = h('div', { class: 'condHead' },
+    h('span', {}, `Objective ${i + 1}`),
+    h('button', { class: 'x', onclick: remove }, '×'));
+
+  let body;
+  if (o.type === 'reach_planet') {
+    body = field('Planet', planetSelect(o.planet, v => { o.planet = v; }));
+  } else if (o.type === 'deliver_cargo') {
+    body = h('div', { class: 'condBody' },
+      field('Planet', planetSelect(o.planet, v => { o.planet = v; })),
+      h('div', { class: 'row' },
+        field('Cargo', select(CARGO_NAMES.map(c => [c, c]), o.cargo, v => { o.cargo = v; })),
+        field('Quantity', numberInput(o.quantity, v => { o.quantity = v; }))));
+  } else if (o.type === 'set_flag') {
+    const flags = data.worldVariables.filter(v => v.type === 'flag').map(v => [v.name, v.name]);
+    body = field('Flag set', select(flags, o.flag, v => { o.flag = v; }));
+  } else {
+    const vars = data.worldVariables.filter(v => v.type !== 'flag').map(v => [v.name, v.name]);
+    body = h('div', { class: 'condBody' },
+      field('Variable', select(vars, o.variable, v => { o.variable = v; })),
+      h('div', { class: 'row' },
+        field('Operator', select(OPS.map(x => [x, x]), o.op || '>=', v => { o.op = v; })),
+        field('Value', numberInput(o.value, v => { o.value = v; }))));
+  }
+
+  return h('div', { class: 'condBlock obj' }, head, field('Type', typeSel), body);
+}
+
+function planetSelect(current, onChange) {
+  return select(data.planets.map(p => [p.name, p.name]), current, onChange);
+}
+
+function eventInspector(e) {
+  e.conditions ||= [];
+  e.elseEffects ||= [];
+  return h('div', {},
+    h('h2', {}, e.conditions.length ? 'Condition block' : 'Event'),
+    field('Id (read-only)', h('input', { type: 'text', value: e.id, disabled: true })),
+    field('Title', textInput(e.title, v => { e.title = v; })),
+    h('h3', {}, 'Conditions (all must pass; none = always runs)'),
+    ...e.conditions.map((c, i) => conditionRow(e, c, i)),
+    h('button', { onclick: () => { e.conditions.push({ type: 'flag', name: '', op: '', value: 0, expected: true }); afterStructure(); } }, '+ Condition'),
+    h('h3', {}, 'Effects (when conditions pass)'),
+    ...e.effects.map((f, i) => effectRow(e, f, i, e.effects)),
+    h('button', { onclick: () => { e.effects.push({ type: 'give_money', text: '', amount: 0 }); afterStructure(); } }, '+ Effect'),
+    h('h3', {}, 'Else effects (when a condition fails)'),
+    ...e.elseEffects.map((f, i) => effectRow(e, f, i, e.elseEffects)),
+    h('button', { onclick: () => { e.elseEffects.push({ type: 'give_money', text: '', amount: 0 }); afterStructure(); } }, '+ Else effect'),
+    h('h3', {}, 'Links'),
+    linkSummary(`e:${e.id}`)
+  );
+}
+
+function conditionRow(owner, c, i) {
+  const remove = () => { owner.conditions.splice(i, 1); afterStructure(); };
+  const typeSel = select([
+    ['flag', 'Flag'], ['world_value', 'Variable'], ['min_credits', 'Credits']
+  ], c.type, v => { c.type = v; }, true);
+
+  const head = h('div', { class: 'condHead' },
+    h('span', {}, `Condition ${i + 1}`),
+    h('button', { class: 'x', onclick: remove }, '×'));
+
+  let kind = '', body;
+
+  if (c.type === 'flag') {
+    kind = 'flag';
+    const flags = data.worldVariables.filter(v => v.type === 'flag').map(v => [v.name, v.name]);
+    body = h('div', { class: 'condBody' },
+      field('Flag', select(flags, c.name, v => { c.name = v; })),
+      field('State', select([['true', 'is set'], ['false', 'is not set']], String(!!c.expected),
+        v => { c.expected = v === 'true'; })));
+  } else if (c.type === 'world_value') {
+    kind = 'var';
+    const vars = data.worldVariables.filter(v => v.type !== 'flag').map(v => [v.name, v.name]);
+    body = h('div', { class: 'condBody' },
+      field('Variable', select(vars, c.name, v => { c.name = v; })),
+      h('div', { class: 'row' },
+        field('Operator', select(OPS.map(o => [o, o]), c.op || '>=', v => { c.op = v; })),
+        field('Value', numberInput(c.value, v => { c.value = v; }))));
+  } else {
+    kind = 'credits';
+    body = h('div', { class: 'condBody' },
+      field('Credits at least', numberInput(c.value, v => { c.value = v; })));
+  }
+
+  return h('div', { class: `condBlock ${kind}` },
+    head,
+    field('Type', typeSel),
+    body);
+}
+
+function effectRow(ev, f, i, list = ev.effects) {
+  const typeSel = select(EFFECT_TYPES.map(t => [t, t]), f.type, v => { f.type = v; }, true);
+  const del = h('button', { class: 'x', onclick: () => { list.splice(i, 1); afterStructure(); } }, '×');
+
+  if (f.type === 'change_world_value') {
+    return h('div', { class: 'row' }, typeSel,
+      worldSelect(f.text, v => { f.text = v; }),
+      select(WORLD_OPS.map(o => [o, o]), f.op || 'set', v => { f.op = v; }),
+      numberInput(f.amount, v => { f.amount = v; }),
+      del);
+  }
+
+  let body;
+  if (f.type === 'give_money') body = numberInput(f.amount, v => { f.amount = v; });
+  else if (f.type === 'set_world_flag') body = worldSelect(f.text, v => { f.text = v; });
+  else if (f.type === 'trigger_event') body = eventSelect(f.text, v => { f.text = v; });
+  else if (f.type === 'add_quest') body = questSelect(f.text, v => { f.text = v; });
+  else body = textInput(f.text, v => { f.text = v; });
+
+  return h('div', { class: 'row' }, typeSel, body, del);
+}
+
+function linkSummary(nodeId) {
+  const edges = deriveEdges().filter(e => e.from === nodeId || e.to === nodeId);
+  if (!edges.length) return h('div', { class: 'muted' }, 'No links yet.');
+  return h('div', {}, edges.map(e => h('div', { class: 'link' }, describeEdge(e))));
+}
+
+// ── Input: pan, zoom, drag, link, select ──────────
+function toWorld(e) {
+  const r = svgRoot.getBoundingClientRect();
+  return { x: (e.clientX - r.left - view.x) / view.k, y: (e.clientY - r.top - view.y) / view.k };
+}
+
+function selectItem(s) {
+  sel = s;
+  renderGraph();
+  renderInspector();
+}
+
+svgRoot.addEventListener('mousedown', e => {
+  if (e.button !== 0) return;
+  const w = toWorld(e);
+  const elsePort = e.target.closest('.port.else');
+  const port = e.target.closest('.port.out');
+  const nodeEl = e.target.closest('.node');
+  const hit = e.target.closest('.hit');
+
+  if (elsePort) { drag = { type: 'link', from: elsePort.dataset.elsePort, branch: 'else' }; return; }
+  if (port) { drag = { type: 'link', from: port.dataset.port }; return; }
+  if (nodeEl) {
+    const id = nodeEl.dataset.id;
+    const p = pos(id);
+    drag = { type: 'node', id, off: { x: w.x - p.x, y: w.y - p.y }, moved: false };
+    selectItem({ type: 'node', id });
+    return;
+  }
+  if (hit) { selectItem({ type: 'edge', key: hit.dataset.key }); return; }
+
+  drag = { type: 'pan', sx: e.clientX, sy: e.clientY, vx: view.x, vy: view.y };
+  if (sel) selectItem(null);
+});
+
+window.addEventListener('mousemove', e => {
+  if (!drag) return;
+  if (drag.type === 'pan') {
+    view.x = drag.vx + (e.clientX - drag.sx);
+    view.y = drag.vy + (e.clientY - drag.sy);
+    applyView();
+  } else if (drag.type === 'node') {
+    const w = toWorld(e);
+    layout[drag.id] = { x: w.x - drag.off.x, y: w.y - drag.off.y };
+    drag.moved = true;
+    renderGraph();
+  } else if (drag.type === 'link') {
+    const a = pos(drag.from);
+    const w = toWorld(e);
+    tempG.innerHTML = '';
+    const sx = drag.branch ? a.x + NW / 2 : a.x + NW;
+    const sy = drag.branch ? a.y + NH : a.y + NH / 2;
+    tempG.append(svgEl('path', { d: `M${sx},${sy} L${w.x},${w.y}`, class: 'temp' }));
+  }
+});
+
+window.addEventListener('mouseup', e => {
+  if (!drag) return;
+  if (drag.type === 'link') {
+    tempG.innerHTML = '';
+    const target = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.node');
+    if (target && target.dataset.id !== drag.from) createLink(drag.from, target.dataset.id, drag.branch);
+  } else if (drag.type === 'node' && drag.moved) {
+    afterEdit();
+  }
+  drag = null;
+});
+
+svgRoot.addEventListener('wheel', e => {
+  e.preventDefault();
+  const r = svgRoot.getBoundingClientRect();
+  const mx = e.clientX - r.left, my = e.clientY - r.top;
+  const f = e.deltaY < 0 ? 1.1 : 1 / 1.1;
+  const nk = Math.min(2.5, Math.max(0.3, view.k * f));
+  view.x = mx - (mx - view.x) * (nk / view.k);
+  view.y = my - (my - view.y) * (nk / view.k);
+  view.k = nk;
+  applyView();
+}, { passive: false });
+
+svgRoot.addEventListener('contextmenu', e => {
+  e.preventDefault();
+  const w = toWorld(e);
+  showCtxMenu(e.clientX, e.clientY, [
+    { label: 'New quest here', action: () => createNode('quest', w) },
+    { label: 'New event here', action: () => createNode('event', w) },
+    { label: 'New flag here', action: () => createFlag(w) },
+    { label: 'Auto-layout', action: () => { autoLayout(); renderAll(); fitView(); } },
+    { label: 'Fit view', action: fitView }
+  ]);
+});
+
+window.addEventListener('keydown', e => {
+  if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
+  if ((e.key === 'Delete' || e.key === 'Backspace') && sel) deleteSelection();
+});
+
+function fitView() {
+  const ns = allNodes().map(n => pos(n.id));
+  const r = svgRoot.getBoundingClientRect();
+  if (!ns.length) { view = { x: 40, y: 40, k: 1 }; applyView(); return; }
+  const minX = Math.min(...ns.map(p => p.x)), maxX = Math.max(...ns.map(p => p.x)) + NW;
+  const minY = Math.min(...ns.map(p => p.y)), maxY = Math.max(...ns.map(p => p.y)) + NH;
+  const k = Math.max(0.3, Math.min(1.5, (r.width - 80) / (maxX - minX), (r.height - 80) / (maxY - minY)));
+  view.k = k;
+  view.x = (r.width - (maxX - minX) * k) / 2 - minX * k;
+  view.y = (r.height - (maxY - minY) * k) / 2 - minY * k;
+  applyView();
+}
+
+// ── Map view ──────────────────────────────────────
+const MAP_PALETTE = ['#5fd3e6', '#e6b44a', '#7ee08a', '#d58cff', '#ff9ad5', '#f08a5d', '#9fc4e4', '#c3e88d'];
+
+function regionColor(name) {
+  let hash = 0;
+  for (const c of name || '') hash = (hash * 31 + c.charCodeAt(0)) | 0;
+  return `hsl(${Math.abs(hash) % 360} 60% 62%)`;
+}
+
+function renderMap() {
+  const mapSvg = $('#mapSvg');
+  mapSvg.innerHTML = '';
+  if (!mapMode) return;
+
+  if (!data.planets.length) {
+    mapSvg.append(svgEl('text', { x: 20, y: 40, class: 'sub' }, 'No planets yet. Add them in the Planets list.'));
+    return;
+  }
+
+  const xs = data.planets.map(p => p.x), ys = data.planets.map(p => p.y);
+  const pad = 60;
+  const minX = Math.min(...xs) - pad, maxX = Math.max(...xs) + pad;
+  const minY = Math.min(...ys) - pad, maxY = Math.max(...ys) + pad;
+  mapSvg.setAttribute('viewBox', `${minX} ${minY} ${maxX - minX} ${maxY - minY}`);
+  const r = Math.max(maxX - minX, maxY - minY) / 90;
+
+  // Game Y increases upward, screen Y increases downward, so flip Y within the map bounds
+  const flip = y => minY + maxY - y;
+  const at = name => {
+    const p = data.planets.find(x => x.name === name);
+    return p ? { ...p, y: flip(p.y) } : undefined;
+  };
+
+  // Quests: a line through each quest's planets, in the order listed
+  data.quests.forEach((q, qi) => {
+    const pts = q.planets.map(at).filter(Boolean);
+    if (pts.length < 2) return;
+    mapSvg.append(svgEl('polyline', {
+      points: pts.map(p => `${p.x},${p.y}`).join(' '),
+      fill: 'none', stroke: 'transparent', 'stroke-width': r * 1.2, 'data-quest': q.id
+    }));
+    const selected = (mapSel && q.planets.includes(mapSel)) || mapQuest === q.id;
+    const dim = (mapSel || mapQuest) && !selected;
+    mapSvg.append(svgEl('polyline', {
+      points: pts.map(p => `${p.x},${p.y}`).join(' '),
+      fill: 'none',
+      stroke: MAP_PALETTE[qi % MAP_PALETTE.length],
+      'stroke-width': selected ? r * 0.5 : r * 0.2,
+      opacity: dim ? 0.08 : (selected ? 0.95 : 0.35)
+    }));
+  });
+
+  // Objective arrows: from each planet a quest is offered at, to the planet of each objective.
+  // A marker per quest colour gives each arrow its own arrowhead.
+  const defs = svgEl('defs', {});
+  data.quests.forEach((q, qi) => {
+    const marker = svgEl('marker', {
+      id: `mapArrow-${qi}`, viewBox: '0 0 10 10', refX: 9, refY: 5,
+      markerWidth: r * 2, markerHeight: r * 2, orient: 'auto', markerUnits: 'userSpaceOnUse'
+    });
+    marker.append(svgEl('path', { d: 'M0,0 L10,5 L0,10 z', fill: MAP_PALETTE[qi % MAP_PALETTE.length] }));
+    defs.append(marker);
+  });
+  mapSvg.append(defs);
+
+  data.quests.forEach((q, qi) => {
+    const color = MAP_PALETTE[qi % MAP_PALETTE.length];
+    const related = (mapSel && (q.planets.includes(mapSel) || (q.objectives || []).some(o => o.planet === mapSel)))
+      || mapQuest === q.id;
+    const dim = (mapSel || mapQuest) && !related;
+    for (const o of q.objectives || []) {
+      const target = at(o.planet);
+      if (!target) continue;
+      for (const offerName of q.planets) {
+        const from = at(offerName);
+        if (!from || from.name === target.name) continue;
+        const dx = target.x - from.x, dy = target.y - from.y;
+        const len = Math.hypot(dx, dy) || 1;
+        // Stop short of the target so the arrowhead sits beside its marker
+        const tx = target.x - (dx / len) * r * 2, ty = target.y - (dy / len) * r * 2;
+        mapSvg.append(svgEl('line', {
+          x1: from.x, y1: from.y, x2: target.x, y2: target.y,
+          stroke: 'transparent', 'stroke-width': r * 1.2, 'data-quest': q.id
+        }));
+        mapSvg.append(svgEl('line', {
+          x1: from.x, y1: from.y, x2: tx, y2: ty,
+          stroke: color,
+          'stroke-width': r * 0.3,
+          opacity: dim ? 0.05 : (related ? 0.9 : 0.4),
+          'marker-end': `url(#mapArrow-${qi})`
+        }));
+      }
+    }
+  });
+
+  // Planets: coloured by region, labelled
+  for (const p of data.planets.map(x => at(x.name))) {
+    const isSel = p.name === mapSel;
+    const g = svgEl('g', { class: 'mapPlanet', 'data-name': p.name, style: 'cursor:pointer' });
+    g.append(svgEl('circle', {
+      cx: p.x, cy: p.y,
+      r: isSel ? r * 1.4 : r,
+      fill: regionColor(p.region),
+      stroke: isSel ? '#ffffff' : '#07111d',
+      'stroke-width': r * 0.25
+    }));
+    g.append(svgEl('text', {
+      x: p.x, y: p.y - r * 1.8,
+      'text-anchor': 'middle', fill: '#dfeeff', 'font-size': r * 1.1
+    }, p.name));
+    mapSvg.append(g);
+  }
+}
+
+// Switch to the flow view and select a node
+function showInFlow(nodeId) {
+  if (dialogueMode) { dialogueMode = false; $('#btnDialogue').textContent = 'Dialogue view'; }
+  mapMode = false;
+  $('#canvas').classList.remove('hidden');
+  $('#mapSvg').classList.add('hidden');
+  $('#btnMapView').textContent = 'Map view';
+  sel = { type: 'node', id: nodeId };
+  renderAll();
+}
+
+function planetInspector(p) {
+  const quests = data.quests.filter(q => q.planets.includes(p.name));
+  return h('div', {},
+    h('h2', {}, p.name),
+    field('Region', h('input', { type: 'text', value: p.region || '(none)', disabled: true })),
+    field('Description', textareaInput(p.description, v => { p.description = v; })),
+    h('h3', {}, `Quests here (${quests.length})`),
+    quests.length
+      ? quests.map(q => h('button', { class: 'linkBtn', onclick: () => showInFlow(`q:${q.id}`) },
+          `${q.title} · ${q.planets.length} planets`))
+      : h('div', { class: 'muted' }, 'None.'),
+    h('p', { class: 'muted' }, 'Lines show each quest through its planets, in the order listed. Click a planet to highlight its quests.')
+  );
+}
+
+// Returns the edges without the ones that close a loop
+function withoutBackEdges(ids, edges) {
+  const outgoing = {};
+  ids.forEach(id => { outgoing[id] = []; });
+  edges.forEach(e => { if (outgoing[e.from]) outgoing[e.from].push(e); });
+
+  const state = {};
+  const back = new Set();
+  const visit = id => {
+    state[id] = 1;
+    for (const e of outgoing[id] || []) {
+      if (state[e.to] === 1) back.add(e);
+      else if (!state[e.to]) visit(e.to);
+    }
+    state[id] = 2;
+  };
+  ids.forEach(id => { if (!state[id]) visit(id); });
+  return edges.filter(e => !back.has(e));
+}
+
+// ── Auto-layout ───────────────────────────────────
+// Left to right by trigger depth: a node sits one column right of its furthest-back input.
+// Rows within a column are ordered by the average row of each node's inputs, to reduce crossings.
+// A node takes the row of one of its inputs when that row is free in its column.
+// When it isn't, it takes the nearest free row above or below, so siblings fan out on both sides.
+function autoLayout() {
+  const ids = allNodes().map(n => n.id);
+  const edges = deriveEdges();
+
+  // Loops (for example a probation that re-runs a gate) would push nodes into ever-later columns,
+  // so their back-links are ignored for layout. The links are still drawn.
+  const dagEdges = withoutBackEdges(ids, edges);
+
+  const depth = {};
+  ids.forEach(id => { depth[id] = 0; });
+  for (let i = 0; i < ids.length; i++) {
+    let changed = false;
+    for (const e of dagEdges) {
+      if (depth[e.from] + 1 > depth[e.to]) { depth[e.to] = depth[e.from] + 1; changed = true; }
+    }
+    if (!changed) break;
+  }
+
+  const parents = {};
+  dagEdges.forEach(e => { (parents[e.to] ||= []).push(e.from); });
+
+  const columns = {};
+  ids.forEach(id => { (columns[depth[id]] ||= []).push(id); });
+
+  const rowOf = {};
+  const next = {};
+  Object.keys(columns).map(Number).sort((a, b) => a - b).forEach(d => {
+    const score = id => {
+      const ps = (parents[id] || []).filter(p => p in rowOf);
+      return ps.length ? ps.reduce((sum, p) => sum + rowOf[p], 0) / ps.length : 1e9;
+    };
+    const sorted = columns[d].sort((a, b) => score(a) - score(b) || ids.indexOf(a) - ids.indexOf(b));
+    const used = new Set();
+    sorted.forEach(id => {
+      // Prefer the row of an input, so the node lines up with something feeding it
+      const inputRows = (parents[id] || []).filter(p => p in rowOf).map(p => rowOf[p]);
+      // Try the input rows first, then the rows just above and below them, so siblings
+      // spread out on both sides of their trigger. Rows can be negative; they are shifted at the end.
+      const base = inputRows.length ? inputRows[0] : 0;
+      const candidates = [...inputRows, base];
+      for (let k = 1; candidates.length < 64; k++) candidates.push(base + k, base - k);
+      const row = candidates.find(r => !used.has(r));
+      used.add(row);
+      rowOf[id] = row;
+      next[id] = { x: 60 + d * 260, y: 60 + row * 100 };
+    });
+  });
+
+  // Shift so the highest row sits at the top of the chart
+  // Rows that no node uses are dropped, so there are no gaps around condition blocks.
+  // Rows keep their relative order, so nodes still line up with their inputs.
+  const usedRows = [...new Set(Object.values(rowOf))].sort((a, b) => a - b);
+  const rank = Object.fromEntries(usedRows.map((r, i) => [r, i]));
+  Object.keys(next).forEach(id => { next[id].y = 60 + rank[rowOf[id]] * 100; });
+
+  layout = { ...Object.fromEntries(Object.entries(layout).filter(([k]) => k.startsWith('d:'))), ...next };
+}
+
+// ── Import and export ─────────────────────────────
+function loadBundle(obj, keepLayout = false) {
+  data = emptyBundle();
+  data.factions = (obj.factions || []).map(f => ({ name: f.name || '' }));
+  data.regions = (obj.regions || []).map(r => ({ name: r.name || '', faction: r.faction || '' }));
+  data.planets = (obj.planets || []).map(p => ({
+    name: p.name || '', region: p.region || '', description: p.description || '',
+    x: Number(p.x) || 0, y: Number(p.y) || 0
+  }));
+  data.worldVariables = (obj.worldVariables || []).map(v => ({ name: v.name || '', type: v.type || 'float', defaultValue: v.defaultValue ?? 0 }));
+  data.quests = (obj.quests || []).map(q => ({
+    id: q.id || '', title: q.title || '', description: q.description || '',
+    planets: q.planets || [], completionEvents: q.completionEvents || [], conditions: q.conditions || [],
+    objectives: q.objectives || []
+  }));
+  data.events = (obj.events || []).map(e => ({ id: e.id || '', title: e.title || '', effects: e.effects || [], elseEffects: e.elseEffects || [], conditions: e.conditions || [] }));
+  data.dialogues = obj.dialogues || [];
+  dlgIndex = 0;
+  dlgModel = null;
+  dlgVB = null;
+  data.functions = obj.functions || [];
+  data.conditionTypes = obj.conditionTypes || [];
+  data.effectTypes = obj.effectTypes || [];
+  if (keepLayout) layout = obj.layout || {};
+  else autoLayout();
+  sel = null;
+  renderAll();
+  fitView();
+}
+
+function cleanCondition(c) {
+  return { type: c.type, name: c.name || '', op: c.op || '', value: Number(c.value) || 0, expected: !!c.expected };
+}
+
+function cleanObjective(o) {
+  return {
+    type: o.type, planet: o.planet || '', cargo: o.cargo || '', quantity: Number(o.quantity) || 0,
+    flag: o.flag || '', variable: o.variable || '', op: o.op || '', value: Number(o.value) || 0
+  };
+}
+
+function cleanEffect(f) {
+  return { type: f.type, text: f.text || '', amount: Number(f.amount) || 0, op: f.op || '' };
+}
+
+function buildExport() {
+  return {
+    version: 3,
+    factions: data.factions.map(f => ({ name: f.name })),
+    regions: data.regions.map(r => ({ name: r.name, faction: r.faction || '' })),
+    planets: data.planets.map(p => ({
+      name: p.name, region: p.region || '', description: p.description || '',
+      x: Number(p.x) || 0, y: Number(p.y) || 0
+    })),
+    worldVariables: data.worldVariables.map(v => ({ name: v.name, type: v.type, defaultValue: Number(v.defaultValue) || 0 })),
+    quests: data.quests.map(q => ({
+      id: q.id, title: q.title, description: q.description,
+      planets: q.planets, completionEvents: q.completionEvents,
+      conditions: q.conditions.map(cleanCondition),
+      objectives: (q.objectives || []).map(cleanObjective)
+    })),
+    events: data.events.map(e => ({ id: e.id, title: e.title, effects: e.effects.map(cleanEffect), elseEffects: (e.elseEffects || []).map(cleanEffect), conditions: (e.conditions || []).map(cleanCondition) })),
+    dialogues: data.dialogues,
+    functions: data.functions,
+    conditionTypes: data.conditionTypes,
+    effectTypes: data.effectTypes,
+    layout
+  };
+}
+
+const AUTOSAVE_KEY = 'questFlowEditor.autosave';
+let autosaveReady = false;   // nothing is saved until the startup restore has run
+let saveTimer = null;
+
+// Saves right away when the page is closing, so a change made just before a reload isn't lost
+function flushSave() {
+  if (!autosaveReady) return;
+  clearTimeout(saveTimer);
+  try { localStorage.setItem(AUTOSAVE_KEY, JSON.stringify(buildExport())); } catch (err) { /* storage full or blocked */ }
+}
+window.addEventListener('pagehide', flushSave);
+window.addEventListener('beforeunload', flushSave);
+
+function scheduleSave() {
+  if (!autosaveReady) return;
+  clearTimeout(saveTimer);
+  saveTimer = setTimeout(() => {
+    try {
+      localStorage.setItem(AUTOSAVE_KEY, JSON.stringify(buildExport()));
+      setStatus('Autosaved');
+    } catch (err) {
+      setStatus('Autosave failed: ' + err.message);
+    }
+  }, 300);
+}
+
+function setStatus(msg) { $('#status').textContent = msg; }
+
+$('#btnImport').onclick = () => $('#fileInput').click();
+$('#fileInput').onchange = async e => {
+  const file = e.target.files[0];
+  if (!file) return;
+  try {
+    loadBundle(JSON.parse(await file.text()));
+    setStatus(`Loaded ${file.name}`);
+  } catch (err) {
+    setStatus('Import failed: ' + err.message);
+  }
+  e.target.value = '';
+};
+
+$('#btnExport').onclick = () => {
+  const blob = new Blob([JSON.stringify(buildExport(), null, 2)], { type: 'application/json' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'quest_bundle.json';
+  a.click();
+  URL.revokeObjectURL(a.href);
+  setStatus('Exported quest_bundle.json');
+};
+
+$('#btnFit').onclick = fitView;
+$('#btnMapView').onclick = () => {
+  if (dialogueMode) setDialogueView(false);
+  mapMode = !mapMode;
+  $('#canvas').classList.toggle('hidden', mapMode);
+  $('#mapSvg').classList.toggle('hidden', !mapMode);
+  $('#btnMapView').textContent = mapMode ? 'Flow view' : 'Map view';
+  renderAll();
+};
+$('#mapSvg').addEventListener('click', e => {
+  const g = e.target.closest('.mapPlanet');
+  const line = e.target.closest('[data-quest]');
+  if (g) { mapSel = g.dataset.name; mapQuest = null; }
+  else if (line) { mapQuest = line.dataset.quest; mapSel = null; }
+  else { mapSel = null; mapQuest = null; }
+  renderMap();
+  renderInspector();
+});
+$('#btnLayout').onclick = () => { autoLayout(); renderAll(); fitView(); };
+$('#btnAddWorld').onclick = addWorldValue;
+$('#btnAddFaction').onclick = addFaction;
+$('#btnAddRegion').onclick = addRegion;
+$('#btnAddPlanet').onclick = addPlanet;
+
+// ── Dialogue editor ───────────────────────────────
+// Reads and writes the same text format as DialogueParser.cs, so saved scripts run unchanged.
+const DLG_TYPES = [['line', 'Line'], ['ch', 'Speaker'], ['ev', 'Event'], ['set', 'Set'], ['queue', 'Queue'],
+                   ['goto', 'Goto'], ['cond', 'Condition'], ['choice', 'Choice'], ['end', 'End']];
+
+function pushLine(block, raw) {
+  const colon = raw.indexOf(':');
+  if (colon > 0 && colon <= 40)
+    block.items.push({ type: 'line', speaker: raw.slice(0, colon).trim(), text: raw.slice(colon + 1).trim() });
+  else
+    block.items.push({ type: 'line', speaker: '', text: raw });
+}
+
+function parseDialogue(src) {
+  const model = { characters: [], blocks: [{ label: '', items: [] }] };
+  let section = '', block = model.blocks[0], pendingChoice = null;
+  const lines = (src || '').replace(/\r/g, '').split('\n');
+
+  for (let n = 0; n < lines.length; n++) {
+    const raw = lines[n].trim();
+    if (!raw || raw.startsWith('#')) continue;
+
+    if (raw.startsWith('[') && raw.endsWith(']')) {
+      section = raw.slice(1, -1).toLowerCase();
+      pendingChoice = null;
+      continue;
+    }
+
+    if (section === 'characters') {
+      const eq = raw.indexOf('=');
+      if (eq < 0) throw new Error(`Line ${n + 1}: expected "Id = Name, portrait:id".`);
+      const parts = raw.slice(eq + 1).split(',');
+      const portrait = parts.slice(1).map(p => p.trim()).find(p => p.toLowerCase().startsWith('portrait:'));
+      model.characters.push({ id: raw.slice(0, eq).trim(), name: parts[0].trim(), portrait: portrait ? portrait.slice(9).trim() : '' });
+      continue;
+    }
+
+    if (raw.startsWith(':')) {
+      block = { label: raw.slice(1).trim(), items: [] };
+      model.blocks.push(block);
+      pendingChoice = null;
+      continue;
+    }
+
+    if (pendingChoice && raw.startsWith('"')) {
+      const m = raw.match(/^"(.*)"\s*->\s*(\w+)\s*$/);
+      if (!m) throw new Error(`Line ${n + 1}: bad choice syntax "${raw}".`);
+      pendingChoice.options.push({ text: m[1], label: m[2] });
+      continue;
+    }
+    pendingChoice = null;
+
+    // A condition's operator can contain < or >, so match its fixed shape directly
+    const condM = raw.match(/^<Cond=([^,]*),([^,]*),([^,>]*)>,(.*)$/i);
+    const cmd = condM
+      ? ['', 'Cond', `${condM[1]},${condM[2]},${condM[3]}`, condM[4]]
+      : raw.match(/^<(\w+)(?:=(.*?))?>(.*)$/);
+    if (cmd) {
+      const name = cmd[1].toLowerCase(), arg = (cmd[2] ?? '').trim(), rest = cmd[3].trim();
+      if (name === 'ch') block.items.push({ type: 'ch', id: arg });
+      else if (name === 'ev') block.items.push({ type: 'ev', id: arg });
+      else if (name === 'set') {
+        const [v, val] = arg.split(',');
+        block.items.push({ type: 'set', name: (v || '').trim(), value: Number(val) || 0 });
+      }
+      else if (name === 'queue') block.items.push({ type: 'queue', label: arg });
+      else if (name === 'goto') block.items.push({ type: 'goto', label: arg });
+      else if (name === 'cond') {
+        const parts = arg.split(',').map(x => x.trim());
+        const tail = rest.replace(/^,/, '').split(',').map(x => x.trim());
+        if (parts.length !== 3 || tail.length !== 2)
+          throw new Error(`Line ${n + 1}: condition must be <Cond=var,op,value>,trueLabel,falseLabel.`);
+        block.items.push({ type: 'cond', name: parts[0], op: parts[1], value: Number(parts[2]) || 0, t: tail[0], f: tail[1] });
+      }
+      else if (name === 'choice') {
+        const item = { type: 'choice', options: [] };
+        block.items.push(item);
+        pendingChoice = item;
+      }
+      else if (name === 'end') block.items.push({ type: 'end' });
+      else throw new Error(`Line ${n + 1}: unknown command <${cmd[1]}>.`);
+
+      // Text after a command (other than a condition's tail) is a dialogue line, as in the game
+      if (name !== 'cond' && rest) pushLine(block, rest);
+      continue;
+    }
+
+    pushLine(block, raw);
+  }
+
+  // The parser starts with an unlabelled block for anything before the first label.
+  // If nothing landed there, drop it so the first labelled block isn't duplicated.
+  if (model.blocks.length > 1 && model.blocks[0].label === '' && !model.blocks[0].items.length)
+    model.blocks.shift();
+
+  return model;
+}
+
+function itemText(it) {
+  switch (it.type) {
+    case 'line': return it.speaker ? `${it.speaker}: ${it.text}` : it.text;
+    case 'ch': return `<Ch=${it.id}>`;
+    case 'ev': return `<Ev=${it.id}>`;
+    case 'set': return `<Set=${it.name},${it.value}>`;
+    case 'queue': return `<Queue=${it.label}>`;
+    case 'goto': return `<Goto=${it.label}>`;
+    case 'cond': return `<Cond=${it.name},${it.op},${it.value}>,${it.t},${it.f}`;
+    case 'choice': return ['<Choice>', ...it.options.map(o => `"${o.text}" -> ${o.label}`)].join('\n');
+    case 'end': return '<End>';
+  }
+  return '';
+}
+
+function serializeDialogue(m) {
+  const out = [];
+  if (m.characters.length) {
+    out.push('[characters]');
+    for (const c of m.characters) out.push(`${c.id} = ${c.name}${c.portrait ? ', portrait:' + c.portrait : ''}`);
+    out.push('', '[sequences]');
+  }
+  for (const b of m.blocks) {
+    if (!b.items.length && !b.label) continue;
+    if (b.label) out.push(`:${b.label}`);
+    for (const it of b.items) out.push(itemText(it));
+    out.push('');
+  }
+  return out.join('\n').replace(/\n+$/, '\n');
+}
+
+function currentDialogue() { return data.dialogues[dlgIndex] || null; }
+
+// Switching views re-reads the script, so text edits made in script view show in the flowchart
+function toggleScript() {
+  dlgScript = !dlgScript;
+  dlgModel = null;
+  renderAll();
+}
+
+function ensureDlgModel() {
+  const d = currentDialogue();
+  if (!d) { dlgModel = null; dlgError = null; return; }
+  if (dlgModel && dlgModel.index === dlgIndex) return;
+  try {
+    dlgModel = parseDialogue(d.source);
+    dlgModel.index = dlgIndex;
+    dlgError = null;
+  } catch (err) {
+    dlgModel = null;
+    dlgError = err.message;
+  }
+}
+
+// A block may hold only one flow item: continue, goto, condition, choice, or end.
+const DLG_FLOW = ['queue', 'goto', 'cond', 'choice', 'end'];
+const isFlow = it => DLG_FLOW.includes(it.type);
+
+function canAddFlow(block, except = null) {
+  const others = block.items.filter(it => it !== except && isFlow(it));
+  if (others.length) {
+    setStatus('A block can hold only one of continue, goto, condition, choice, or end. Remove the existing one first.');
+    return false;
+  }
+  return true;
+}
+
+// Flow items go last within their block. Nothing is deleted here.
+function settleItemOrder() {
+  if (!dlgModel) return;
+  for (const b of dlgModel.blocks) {
+    const plain = b.items.filter(it => !isFlow(it));
+    const flows = b.items.filter(isFlow);
+    b.items = [...plain, ...flows];
+  }
+}
+
+// Writes the model back to the saved source
+function dlgCommit() {
+  const d = currentDialogue();
+  settleItemOrder();
+  if (d && dlgModel) d.source = serializeDialogue(dlgModel);
+  scheduleSave();
+}
+
+function blockLabels() { return dlgModel.blocks.map(b => b.label).filter(Boolean); }
+function characterOptions() { return dlgModel.characters.map(c => [c.id, c.id]); }
+
+function labelSelect(current, onChange) {
+  return select(blockLabels().map(l => [l, l]), current, onChange);
+}
+
+function dlgProblems() {
+  const out = [];
+  if (!dlgModel) return out;
+  const labels = new Set(blockLabels());
+  const chars = new Set(dlgModel.characters.map(c => c.id));
+  const events = new Set(data.events.map(e => e.id));
+  const world = new Set(data.worldVariables.map(v => v.name));
+  const seen = new Set();
+  for (const b of dlgModel.blocks) {
+    if (b.label && seen.has(b.label)) out.push(`Duplicate label ":${b.label}".`);
+    seen.add(b.label);
+    for (const it of b.items)
+      if (it.type === 'line' && !it.text.trim()) out.push(`Block "${b.label || 'start'}" has an empty line. The game skips it.`);
+    const flows = b.items.filter(isFlow).length;
+    if (flows > 1) out.push(`Block "${b.label || 'start'}" has ${flows} flow commands. Only one of continue, goto, condition, choice, or end is allowed.`);
+    for (const it of b.items) {
+      if (it.type === 'ch' && !chars.has(it.id)) out.push(`Speaker <Ch=${it.id}> is not in [characters].`);
+      if (it.type === 'ev' && !events.has(it.id)) out.push(`<Ev=${it.id}> names an unknown event.`);
+      if ((it.type === 'queue' || it.type === 'goto') && !labels.has(it.label)) out.push(`"${it.label}" is not a label.`);
+      if (it.type === 'set' && !world.has(it.name)) out.push(`<Set=${it.name}> is not a world value.`);
+      if (it.type === 'cond') {
+        if (!world.has(it.name)) out.push(`<Cond=${it.name}> is not a world value.`);
+        if (!labels.has(it.t)) out.push(`Condition true-branch "${it.t}" is not a label.`);
+        if (!labels.has(it.f)) out.push(`Condition false-branch "${it.f}" is not a label.`);
+      }
+      if (it.type === 'choice') for (const o of it.options) if (!labels.has(o.label)) out.push(`Choice "${o.text}" goes to unknown label "${o.label}".`);
+    }
+  }
+  return out;
+}
+
+function renameLabelRefs(oldName, newName) {
+  for (const b of dlgModel.blocks)
+    for (const it of b.items) {
+      if ((it.type === 'queue' || it.type === 'goto') && it.label === oldName) it.label = newName;
+      if (it.type === 'cond') { if (it.t === oldName) it.t = newName; if (it.f === oldName) it.f = newName; }
+      if (it.type === 'choice') for (const o of it.options) if (o.label === oldName) o.label = newName;
+    }
+}
+
+const DLG_DEFAULTS = {
+  line: () => ({ type: 'line', speaker: (dlgModel.characters[0] || {}).id || '', text: '' }),
+  ch: () => ({ type: 'ch', id: (dlgModel.characters[0] || {}).id || '' }),
+  ev: () => ({ type: 'ev', id: (data.events[0] || {}).id || '' }),
+  set: () => ({ type: 'set', name: (data.worldVariables[0] || {}).name || '', value: 0 }),
+  queue: () => ({ type: 'queue', label: blockLabels()[0] || '' }),
+  goto: () => ({ type: 'goto', label: blockLabels()[0] || '' }),
+  cond: () => ({ type: 'cond', name: (data.worldVariables[0] || {}).name || '', op: '>=', value: 1, t: blockLabels()[0] || '', f: blockLabels()[0] || '' }),
+  choice: () => ({ type: 'choice', options: [{ text: '', label: blockLabels()[0] || '' }] }),
+  end: () => ({ type: 'end' })
+};
+
+function itemRow(block, it, i) {
+  const move = d => {
+    const j = i + d;
+    if (j < 0 || j >= block.items.length) return;
+    [block.items[i], block.items[j]] = [block.items[j], block.items[i]];
+    dlgCommit(); renderAll();
+  };
+  const del = () => { block.items.splice(i, 1); dlgCommit(); renderAll(); };
+  const head = h('div', { class: 'row' },
+    select(DLG_TYPES, it.type, v => {
+      if (DLG_FLOW.includes(v) && !canAddFlow(block, it)) { renderAll(); return; }
+      const fresh = DLG_DEFAULTS[v]();
+      Object.keys(it).forEach(k => delete it[k]);
+      Object.assign(it, fresh);
+      dlgCommit(); renderAll();
+    }),
+    h('button', { class: 'x', onclick: () => move(-1) }, '↑'),
+    h('button', { class: 'x', onclick: () => move(1) }, '↓'),
+    h('button', { class: 'x', onclick: del }, '×'));
+
+  let body = null;
+  if (it.type === 'line') {
+    body = h('div', { class: 'condBody' },
+      field('Speaker (blank = narration)', select([['', '(none)'], ...characterOptions()], it.speaker, v => { it.speaker = v; dlgCommit(); })),
+      field('Text', textareaInput(it.text, v => { it.text = v; dlgCommit(); })));
+  } else if (it.type === 'ch') {
+    body = field('Speaker switches to', select(characterOptions(), it.id, v => { it.id = v; dlgCommit(); }));
+  } else if (it.type === 'ev') {
+    body = field('Run event', eventSelect(it.id, v => { it.id = v; dlgCommit(); }));
+  } else if (it.type === 'set') {
+    body = h('div', { class: 'row' },
+      field('World value', worldSelect(it.name, v => { it.name = v; dlgCommit(); })),
+      field('Set to', numberInput(it.value, v => { it.value = v; dlgCommit(); })));
+  } else if (it.type === 'queue' || it.type === 'goto') {
+    body = field(it.type === 'queue' ? 'Queue label' : 'Jump to label', labelSelect(it.label, v => { it.label = v; dlgCommit(); }));
+  } else if (it.type === 'cond') {
+    body = h('div', { class: 'condBody' },
+      field('World value', worldSelect(it.name, v => { it.name = v; dlgCommit(); })),
+      h('div', { class: 'row' },
+        field('Operator', select(OPS.map(o => [o, o]), it.op, v => { it.op = v; dlgCommit(); })),
+        field('Value', numberInput(it.value, v => { it.value = v; dlgCommit(); }))),
+      h('div', { class: 'row' },
+        field('If true, go to', labelSelect(it.t, v => { it.t = v; dlgCommit(); })),
+        field('If false, go to', labelSelect(it.f, v => { it.f = v; dlgCommit(); }))));
+  } else if (it.type === 'choice') {
+    body = h('div', { class: 'condBody' },
+      ...it.options.map((o, oi) => h('div', { class: 'row' },
+        textInput(o.text, v => { o.text = v; dlgCommit(); }),
+        labelSelect(o.label, v => { o.label = v; dlgCommit(); }),
+        h('button', { class: 'x', onclick: () => { it.options.splice(oi, 1); dlgCommit(); renderAll(); } }, '×'))),
+      h('button', { onclick: () => { it.options.push({ text: '', label: blockLabels()[0] || '' }); dlgCommit(); renderAll(); } }, '+ Option'));
+  }
+
+  const cls = it.type === 'line' ? 'dlgItem' : it.type === 'choice' ? 'dlgItem choice' : 'dlgItem cmd';
+  return h('div', { class: cls }, head, body);
+}
+
+function blockCard(b, bi) {
+  const addButtons = DLG_TYPES.map(([t, label]) => h('button', {
+    onclick: () => {
+      if (DLG_FLOW.includes(t) && !canAddFlow(b)) return;
+      b.items.push(DLG_DEFAULTS[t]()); dlgCommit(); renderAll();
+    }
+  }, '+ ' + label));
+
+  return h('div', { class: 'dlgCard' },
+    h('div', { class: 'dlgTop' },
+      h('span', { class: 'dlgMini' }, `Block ${bi + 1}`),
+      textInput(b.label, v => { renameLabelRefs(b.label, v); if (dlgSel === b.label) dlgSel = v; b.label = v; dlgCommit(); }, 'change'),
+      h('button', { class: 'x', onclick: () => {
+        if (!confirm(`Delete block "${b.label || 'start'}"?`)) return;
+        dlgModel.blocks.splice(bi, 1); if (dlgSel === b.label) dlgSel = null; dlgCommit(); renderAll();
+      } }, 'Delete block')),
+    ...b.items.map((it, i) => itemRow(b, it, i)),
+    h('div', {}, addButtons));
+}
+
+// renderDialogue is defined in the flowchart section below
+
+function setDialogueView(on) {
+  dialogueMode = on;
+  if (on) {
+    mapMode = false;
+    $('#canvas').classList.add('hidden');
+    $('#mapSvg').classList.add('hidden');
+    $('#btnMapView').textContent = 'Map view';
+  } else {
+    $('#canvas').classList.remove('hidden');
+    $('#btnDialogue').textContent = 'Dialogue view';
+  }
+  $('#btnDialogue').textContent = on ? 'Flow view' : 'Dialogue view';
+  renderAll();
+}
+
+$('#btnDialogue').onclick = () => setDialogueView(!dialogueMode);
+
+// ── Dialogue flowchart ────────────────────────────
+// Each block is a node. Arrows are jumps (goto), queues, condition branches, and choices.
+const DLG_EDGE_COLORS = { goto: '#5fd3e6', queue: '#7ee08a', yes: '#7ee08a', no: '#ff6b6b', choice: '#e6b44a' };
+
+function blockKey(label) { return 'b:' + label; }
+
+function dlgEdges() {
+  const out = [];
+  if (!dlgModel) return out;
+  const labels = new Set(dlgModel.blocks.map(b => b.label));
+  for (const b of dlgModel.blocks) {
+    for (const it of b.items) {
+      const add = (kind, to) => { if (labels.has(to)) out.push({ kind, from: b.label, to }); };
+      if (it.type === 'goto') add('goto', it.label);
+      if (it.type === 'queue') add('queue', it.label);
+      if (it.type === 'cond') { add('yes', it.t); add('no', it.f); }
+      if (it.type === 'choice') for (const o of it.options) add('choice', o.label);
+    }
+  }
+  return out;
+}
+
+function dlgEdgeKey(e) { return `${e.kind}|${e.from}|${e.to}`; }
+
+function dlgLayoutOf(d) { return d.dlgLayout ||= {}; }
+
+// Positions missing for any block are filled in by a left-to-right pass from the start block
+function autoLayoutDialogue() {
+  const d = currentDialogue();
+  if (!d || !dlgModel) return;
+  const labels = dlgModel.blocks.map(b => b.label);
+  const edges = dlgEdges();
+  const depth = {};
+  labels.forEach(l => { depth[l] = 0; });
+  for (let i = 0; i < labels.length; i++) {
+    let changed = false;
+    for (const e of edges) if (depth[e.from] + 1 > depth[e.to]) { depth[e.to] = depth[e.from] + 1; changed = true; }
+    if (!changed) break;
+  }
+  const cols = {};
+  labels.forEach(l => { (cols[depth[l]] ||= []).push(l); });
+  const lay = {};
+  Object.keys(cols).map(Number).sort((a, b) => a - b).forEach(c => {
+    cols[c].forEach((l, row) => { lay[l] = { x: 60 + c * 300, y: 60 + row * 120 }; });
+  });
+  d.dlgLayout = lay;
+}
+
+function dlgPos(label) {
+  const lay = dlgLayoutOf(currentDialogue());
+  if (!lay[label]) {
+    const xs = Object.values(lay).map(p => p.x);
+    lay[label] = { x: xs.length ? Math.max(...xs) + 300 : 60, y: 60 };
+  }
+  return lay[label];
+}
+
+// Blocks that contain a condition sit at the bottom of their column, below the other blocks.
+// They're stacked in their current top-to-bottom order, so dragging one up is undone on the next settle.
+function forceConditionsDown() {
+  const d = currentDialogue();
+  if (!d || !dlgModel) return;
+  const lay = dlgLayoutOf(d);
+  const isCond = b => b.items.some(it => it.type === 'cond');
+
+  const columns = {};
+  for (const b of dlgModel.blocks) {
+    const p = dlgPos(b.label);
+    (columns[p.x] ||= []).push(b);
+  }
+
+  for (const x of Object.keys(columns)) {
+    const plain = columns[x].filter(b => !isCond(b));
+    const conds = columns[x].filter(isCond).sort((a, b) => lay[a.label].y - lay[b.label].y);
+    if (!conds.length) continue;
+    let bottom = plain.length ? Math.max(...plain.map(b => lay[b.label].y)) : 60 - 120;
+    for (const b of conds) {
+      bottom += 120;
+      lay[b.label] = { x: Number(x), y: bottom };
+    }
+  }
+}
+
+// Converts a mouse event to the flowchart's own coordinates
+function dlgWorld(e) {
+  const svg = $('#dlgSvg');
+  const pt = svg.createSVGPoint();
+  pt.x = e.clientX;
+  pt.y = e.clientY;
+  return pt.matrixTransform(svg.getScreenCTM().inverse());
+}
+
+// Frames every block so none is off screen
+function fitDlg() {
+  if (!dlgModel || !dlgModel.blocks.length) return;
+  const ps = dlgModel.blocks.map(b => dlgPos(b.label));
+  const pad = 60;
+  const minX = Math.min(...ps.map(p => p.x)) - pad;
+  const maxX = Math.max(...ps.map(p => p.x + NW)) + pad;
+  const minY = Math.min(...ps.map(p => p.y)) - pad;
+  const maxY = Math.max(...ps.map(p => p.y + NH)) + pad;
+  dlgVB = { x: minX, y: minY, w: maxX - minX, h: maxY - minY };
+  dlgVBFor = dlgIndex;
+  applyDlgVB();
+}
+
+function applyDlgVB() {
+  const svg = $('#dlgSvg');
+  if (!svg || !dlgVB) return;
+  svg.setAttribute('viewBox', `${dlgVB.x} ${dlgVB.y} ${dlgVB.w} ${dlgVB.h}`);
+  svg.setAttribute('preserveAspectRatio', 'xMidYMid meet');
+}
+
+function drawDlg() {
+  const nodesG = $('#dlgNodes'), edgesG = $('#dlgEdges');
+  if (!nodesG || !dlgModel) return;
+
+  edgesG.innerHTML = '';
+  for (const e of dlgEdges()) {
+    const a = dlgPos(e.from), b = dlgPos(e.to);
+    const x1 = a.x + NW, y1 = a.y + NH / 2, x2 = b.x, y2 = b.y + NH / 2;
+    const dx = Math.max(60, Math.abs(x2 - x1) / 2);
+    const d = `M${x1},${y1} C${x1 + dx},${y1} ${x2 - dx},${y2} ${x2},${y2}`;
+    const g = svgEl('g', { class: 'dlgEdge', 'data-key': dlgEdgeKey(e) });
+    g.append(svgEl('path', { d, fill: 'none', stroke: 'transparent', 'stroke-width': 14, style: 'cursor:pointer', 'data-key': dlgEdgeKey(e) }));
+    g.append(svgEl('path', {
+      d, fill: 'none', stroke: DLG_EDGE_COLORS[e.kind], 'stroke-width': 2.5,
+      ...(e.kind === 'queue' ? { 'stroke-dasharray': '6 4' } : {}), 'pointer-events': 'none',
+      'marker-end': `url(#dm-${e.kind})`
+    }));
+    edgesG.append(g);
+  }
+
+  nodesG.innerHTML = '';
+  for (const b of dlgModel.blocks) {
+    const p = dlgPos(b.label);
+    const isSel = dlgSel === b.label;
+    const first = b.items.find(it => it.type === 'line' && it.text);
+    const preview = first
+      ? trunc((first.speaker ? first.speaker + ': ' : '') + first.text, 28)
+      : b.items.length ? `${b.items.length} item(s), no dialogue` : '(empty block)';
+    const g = svgEl('g', { class: `dnode${isSel ? ' sel' : ''}`, transform: `translate(${p.x},${p.y})`, 'data-label': b.label });
+    g.append(svgEl('rect', { width: NW, height: NH, rx: 8, class: 'body', fill: '#0f2238', stroke: isSel ? '#fff' : '#5fd3e6', 'stroke-width': isSel ? 3 : 1.5 }));
+    g.append(svgEl('text', { x: 12, y: 24, class: 'title' }, trunc(b.label || 'start', 24)));
+    g.append(svgEl('text', { x: 12, y: 46, class: 'sub' }, preview));
+    g.append(svgEl('circle', { cx: 0, cy: NH / 2, r: 7, class: 'port in' }));
+    g.append(svgEl('circle', { cx: NW, cy: NH / 2, r: 7, class: 'port out', 'data-dport': b.label }));
+    nodesG.append(g);
+  }
+}
+
+function dlgEdgeTarget(label) { return dlgModel.blocks.find(b => b.label === label); }
+
+function createDlgLink(fromLabel, toLabel, branch = 'true') {
+  const src = dlgEdgeTarget(fromLabel);
+  if (!src) return;
+  const cond = src.items.find(it => it.type === 'cond');
+  const goto = src.items.find(it => it.type === 'goto');
+  const cont = src.items.find(it => it.type === 'queue');
+  if (cond) { if (branch === 'false') cond.f = toLabel; else cond.t = toLabel; }
+  else if (goto) goto.label = toLabel;
+  else if (cont) cont.label = toLabel;
+  else if (canAddFlow(src)) src.items.push({ type: 'goto', label: toLabel });
+  else return;
+  dlgCommit();
+  renderAll();
+}
+
+function removeDlgEdge(edge) {
+  const src = dlgEdgeTarget(edge.from);
+  if (!src) return;
+  src.items = src.items.filter(it => {
+    if (edge.kind === 'goto') return !(it.type === 'goto' && it.label === edge.to);
+    if (edge.kind === 'queue') return !(it.type === 'queue' && it.label === edge.to);
+    return true;
+  });
+  for (const it of src.items) {
+    if (it.type === 'cond') {
+      if (edge.kind === 'yes' && it.t === edge.to) it.t = '';
+      if (edge.kind === 'no' && it.f === edge.to) it.f = '';
+    }
+    if (it.type === 'choice' && edge.kind === 'choice') it.options = it.options.filter(o => o.label !== edge.to);
+  }
+  dlgCommit();
+  renderAll();
+}
+
+function charactersCard() {
+  return h('div', { class: 'dlgCard' }, h('h3', {}, 'Characters'),
+    ...dlgModel.characters.map((c, i) => h('div', { class: 'row' },
+      textInput(c.id, v => { c.id = v; dlgCommit(); }),
+      textInput(c.name, v => { c.name = v; dlgCommit(); }),
+      textInput(c.portrait, v => { c.portrait = v; dlgCommit(); }),
+      h('button', { class: 'x', onclick: () => { dlgModel.characters.splice(i, 1); dlgCommit(); renderAll(); } }, '×'))),
+    h('button', { onclick: () => {
+      const id = prompt('Character id (used in <Ch=...>):');
+      if (!id || dlgModel.characters.some(c => c.id === id)) return;
+      dlgModel.characters.push({ id, name: id, portrait: '' });
+      dlgCommit(); renderAll();
+    } }, '+ Character'));
+}
+
+function renderDlgInspector() {
+  const box = $('#inspector');
+  box.innerHTML = '';
+  if (dlgScript) { box.append(h('p', { class: 'muted' }, 'Editing the script text. Switch to the flowchart to edit blocks.')); return; }
+  ensureDlgModel();
+  if (!dlgModel) { box.append(h('p', { class: 'muted' }, dlgError || 'Select or create a dialogue.')); return; }
+
+  if (dlgSel !== null) {
+    const bi = dlgModel.blocks.findIndex(b => b.label === dlgSel);
+    if (bi >= 0) { box.append(blockCard(dlgModel.blocks[bi], bi)); return; }
+    dlgSel = null;
+  }
+
+  box.append(h('p', { class: 'muted' }, 'Click a block to edit its items. Drag from a block\'s right port to another block to add a jump. Click an arrow to remove it.'));
+  box.append(charactersCard());
+  box.append(h('h3', {}, 'Problems'));
+  const probs = dlgProblems();
+  if (!probs.length) box.append(h('div', { class: 'muted' }, 'No problems.'));
+  for (const p of probs) box.append(h('div', { class: 'problem' }, p));
+  box.append(h('details', { style: 'margin-top:12px' },
+    h('summary', { class: 'muted' }, 'Script text'),
+    h('pre', { style: 'white-space:pre-wrap;color:#9fc4e4' }, currentDialogue().source)));
+}
+
+function renderDialogue() {
+  const box = $('#dialogueView');
+  if (!dialogueMode) { box.classList.add('hidden'); return; }
+  box.classList.remove('hidden');
+  box.innerHTML = '';
+  ensureDlgModel();
+
+  const d = currentDialogue();
+  const probs = dlgProblems();
+  box.append(h('div', { class: 'dlgTop', style: 'margin-bottom:8px' },
+    select(data.dialogues.map((x, i) => [String(i), x.name]), String(dlgIndex), v => {
+      dlgIndex = Number(v); dlgModel = null; dlgSel = null; renderAll();
+    }),
+    d ? textInput(d.name, v => { d.name = v; scheduleSave(); }) : null,
+    d ? h('button', { onclick: () => {
+      if (!confirm(`Delete dialogue "${d.name}"?`)) return;
+      data.dialogues.splice(dlgIndex, 1); dlgIndex = 0; dlgModel = null; dlgSel = null;
+      scheduleSave(); renderAll();
+    } }, 'Delete') : null,
+    d ? h('button', { onclick: () => { autoLayoutDialogue(); scheduleSave(); renderAll(); } }, 'Auto-layout') : null,
+    d ? h('button', { onclick: toggleScript }, dlgScript ? 'Flowchart view' : 'Script view') : null,
+    d && !dlgScript ? h('button', { onclick: () => { fitDlg(); } }, 'Fit') : null,
+    h('span', { class: 'dlgMini' }, probs.length ? `${probs.length} problem(s)` : 'No problems')));
+
+  if (!d) { box.append(h('p', { class: 'muted' }, 'No dialogues yet. Use + Dialogue to start one.')); return; }
+
+  if (dlgError) {
+    box.append(h('div', { class: 'problem' }, 'This script can\'t be drawn as a flowchart: ' + dlgError));
+    box.append(h('textarea', { style: 'min-height:320px;font-family:monospace', oninput: e => { d.source = e.target.value; scheduleSave(); } }, d.source));
+    return;
+  }
+
+  if (dlgScript) {
+    box.append(h('textarea', {
+      style: 'width:100%;height:calc(100% - 60px);font-family:monospace;white-space:pre;color:#9fc4e4',
+      oninput: e => { d.source = e.target.value; scheduleSave(); }
+    }, d.source));
+    return;
+  }
+
+  // Must be created in the SVG namespace; an HTML <svg> element draws nothing
+  box.append(svgEl('svg', { id: 'dlgSvg', style: 'width:100%;height:calc(100% - 60px);display:block' }));
+  const svg = $('#dlgSvg');
+  svg.setAttribute('xmlns', svgNS);
+  svg.addEventListener('wheel', e => {
+    e.preventDefault();
+    if (!dlgVB) return;
+    const w = dlgWorld(e);
+    const f = e.deltaY < 0 ? 0.9 : 1.1;
+    dlgVB.x = w.x - (w.x - dlgVB.x) * f;
+    dlgVB.y = w.y - (w.y - dlgVB.y) * f;
+    dlgVB.w *= f;
+    dlgVB.h *= f;
+    applyDlgVB();
+  }, { passive: false });
+  svg.addEventListener('contextmenu', e => {
+    e.preventDefault();
+    const w = dlgWorld(e);
+    showCtxMenu(e.clientX, e.clientY, [
+      { label: 'New block here', action: () => newBlockAt(w) },
+      { label: 'New dialogue', action: newDialogue },
+      { label: 'Auto-layout', action: () => { autoLayoutDialogue(); scheduleSave(); renderAll(); } },
+      { label: 'Fit view', action: () => fitDlg() },
+      { label: dlgScript ? 'Flowchart view' : 'Script view', action: toggleScript }
+    ]);
+  });
+  svg.innerHTML = `<defs>
+    <marker id="dm-goto" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${DLG_EDGE_COLORS.goto}"/></marker>
+    <marker id="dm-queue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${DLG_EDGE_COLORS.queue}"/></marker>
+    <marker id="dm-yes" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${DLG_EDGE_COLORS.yes}"/></marker>
+    <marker id="dm-no" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${DLG_EDGE_COLORS.no}"/></marker>
+    <marker id="dm-choice" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="${DLG_EDGE_COLORS.choice}"/></marker>
+  </defs><g id="dlgEdges"></g><g id="dlgNodes"></g><g id="dlgTemp"></g>`;
+  if (d && dlgModel && !Object.keys(dlgLayoutOf(d)).length) autoLayoutDialogue();
+  forceConditionsDown();
+  drawDlg();
+  if (dlgVBFor !== dlgIndex || !dlgVB) fitDlg(); else applyDlgVB();
+}
+
+// New block and new dialogue, used by the right-click menu
+function newBlockAt(w) {
+  const typed = (prompt('Label for the new block (blank for a generated one):') ?? '').trim();
+  let label = typed;
+  if (!label) {
+    let n = dlgModel.blocks.length + 1;
+    while (dlgModel.blocks.some(b => b.label === `block_${n}`)) n++;
+    label = `block_${n}`;
+  }
+  if (dlgModel.blocks.some(b => b.label === label)) { setStatus(`Label "${label}" already exists.`); return; }
+  dlgModel.blocks.push({ label, items: [] });
+  dlgLayoutOf(currentDialogue())[label] = { x: w.x, y: w.y };
+  dlgSel = label;
+  dlgCommit(); renderAll();
+}
+
+function newDialogue() {
+  const name = prompt('Dialogue name:');
+  if (!name) return;
+  data.dialogues.push({ name, source: '[characters]\n\n[sequences]\n:start\n', dlgLayout: {} });
+  dlgIndex = data.dialogues.length - 1; dlgModel = null; dlgSel = null;
+  scheduleSave(); renderAll();
+}
+
+// Right-click menu
+const ctxMenu = h('div', { id: 'ctxMenu', class: 'hidden',
+  style: 'position:fixed;z-index:50;background:#0b1828;border:1px solid #2a4a6a;border-radius:4px;padding:4px;min-width:170px' });
+document.body.append(ctxMenu);
+
+function showCtxMenu(x, y, items) {
+  ctxMenu.innerHTML = '';
+  for (const it of items) {
+    ctxMenu.append(h('button', {
+      style: 'display:block;width:100%;text-align:left;margin:2px 0',
+      onclick: () => { hideCtxMenu(); it.action(); }
+    }, it.label));
+  }
+  ctxMenu.style.left = x + 'px';
+  ctxMenu.style.top = y + 'px';
+  ctxMenu.classList.remove('hidden');
+}
+
+function hideCtxMenu() { ctxMenu.classList.add('hidden'); }
+document.addEventListener('mousedown', e => { if (!ctxMenu.contains(e.target)) hideCtxMenu(); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') hideCtxMenu(); });
+
+// Dialogue canvas interaction
+svgNS && document.addEventListener('mousedown', e => {
+  const svg = $('#dlgSvg');
+  if (!svg || !svg.contains(e.target)) return;
+  const dport = e.target.closest('.port.out');
+  const dnode = e.target.closest('.dnode');
+  const dedge = e.target.closest('.dlgEdge');
+  if (dport) { dlgDrag = { type: 'link', from: dport.dataset.dport }; return; }
+  if (dnode) {
+    const label = dnode.dataset.label;
+    const w = dlgWorld(e);
+    const p = dlgPos(label);
+    dlgDrag = { type: 'node', label, off: { x: w.x - p.x, y: w.y - p.y }, moved: false };
+    dlgSel = label;
+    renderInspector();
+    drawDlg();
+    return;
+  }
+  if (dedge) {
+    const key = dedge.dataset.key;
+    const edge = dlgEdges().find(x => dlgEdgeKey(x) === key);
+    if (edge && confirm(`Remove this link (${edge.kind} to "${edge.to}")?`)) removeDlgEdge(edge);
+  }
+  if (!dport && !dnode && !dedge && e.button === 0 && dlgVB) {
+    const r = svg.getBoundingClientRect();
+    dlgDrag = { type: 'pan', sx: e.clientX, sy: e.clientY, vb: { ...dlgVB }, scale: dlgVB.w / r.width };
+  }
+});
+
+let dlgDrag = null;
+
+document.addEventListener('mousemove', e => {
+  if (!dlgDrag) return;
+  const svg = $('#dlgSvg');
+  if (!svg) return;
+  if (dlgDrag.type === 'pan') {
+    dlgVB.x = dlgDrag.vb.x - (e.clientX - dlgDrag.sx) * dlgDrag.scale;
+    dlgVB.y = dlgDrag.vb.y - (e.clientY - dlgDrag.sy) * dlgDrag.scale;
+    applyDlgVB();
+    return;
+  }
+  const w = dlgWorld(e);
+  if (dlgDrag.type === 'node') {
+    dlgLayoutOf(currentDialogue())[dlgDrag.label] = { x: w.x - dlgDrag.off.x, y: w.y - dlgDrag.off.y };
+    dlgDrag.moved = true;
+    drawDlg();
+  } else if (dlgDrag.type === 'link') {
+    const a = dlgPos(dlgDrag.from);
+    $('#dlgTemp').innerHTML = '';
+    $('#dlgTemp').append(svgEl('path', {
+      d: `M${a.x + NW},${a.y + NH / 2} L${w.x},${w.y}`,
+      fill: 'none', stroke: '#fff', 'stroke-width': 2, 'stroke-dasharray': '6 4', 'pointer-events': 'none'
+    }));
+  }
+});
+
+document.addEventListener('mouseup', e => {
+  if (!dlgDrag) return;
+  if (dlgDrag.type === 'link') {
+    const temp = $('#dlgTemp');
+    if (temp) temp.innerHTML = '';
+    const target = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.dnode');
+    if (target && target.dataset.label !== dlgDrag.from) createDlgLink(dlgDrag.from, target.dataset.label);
+  } else if (dlgDrag.type === 'node' && dlgDrag.moved) {
+    forceConditionsDown();
+    drawDlg();
+    scheduleSave();
+  }
+  dlgDrag = null;
+});
+
+// ── Collapsible sections ──────────────────────────
+wireSection('factionsHeader', 'factionsSection', 'Factions');
+wireSection('regionsHeader', 'regionsSection', 'Regions');
+wireSection('planetsHeader', 'planetsSection', 'Planets');
+wireSection('worldHeader', 'worldSection', 'World values');
+
+// ── Start ─────────────────────────────────────────
+// Nothing is saved until the stored state has loaded. If it fails to load, the saved copy is
+// left alone rather than being overwritten by an empty editor.
+try {
+  const saved = localStorage.getItem(AUTOSAVE_KEY);
+  if (saved) {
+    loadBundle(JSON.parse(saved), true);
+    setStatus('Restored autosave');
+  } else {
+    renderAll();
+    setStatus('Import a quest_bundle.json, or start with + Quest / + Event.');
+  }
+  autosaveReady = true;
+} catch (err) {
+  renderAll();
+  setStatus('Could not restore autosave, so changes are not being saved: ' + err.message);
+}
+</script>
+</body>
+</html>
