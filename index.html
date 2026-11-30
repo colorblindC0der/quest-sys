@@ -2096,7 +2096,15 @@ function renderDialogue() {
     d && !dlgScript ? h('button', { onclick: () => { fitDlg(); } }, 'Fit') : null,
     h('span', { class: 'dlgMini' }, probs.length ? `${probs.length} problem(s)` : 'No problems')));
 
-  if (!d) { box.append(h('p', { class: 'muted' }, 'No dialogues yet. Use + Dialogue to start one.')); return; }
+  if (!d) {
+    box.append(h('p', { class: 'muted' }, 'No dialogues yet. Right-click here to add one.'));
+    box.oncontextmenu = e => {
+      e.preventDefault();
+      showCtxMenu(e.clientX, e.clientY, [{ label: 'New dialogue', action: newDialogue }]);
+    };
+    return;
+  }
+  box.oncontextmenu = null;
 
   if (dlgError) {
     box.append(h('div', { class: 'problem' }, 'This script can\'t be drawn as a flowchart: ' + dlgError));
