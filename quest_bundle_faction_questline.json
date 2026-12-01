@@ -340,51 +340,6 @@
       "name": "ou_council_seated",
       "type": "flag",
       "defaultValue": 0
-    },
-    {
-      "name": "completed_ou_intro",
-      "type": "flag",
-      "defaultValue": 0
-    },
-    {
-      "name": "completed_uff_intro",
-      "type": "flag",
-      "defaultValue": 0
-    },
-    {
-      "name": "completed_uff_dockyard",
-      "type": "flag",
-      "defaultValue": 0
-    },
-    {
-      "name": "completed_uff_cold_welcome",
-      "type": "flag",
-      "defaultValue": 0
-    },
-    {
-      "name": "completed_ou_probation",
-      "type": "flag",
-      "defaultValue": 0
-    },
-    {
-      "name": "completed_ou_weapons_run",
-      "type": "flag",
-      "defaultValue": 0
-    },
-    {
-      "name": "completed_ou_sabotage_run",
-      "type": "flag",
-      "defaultValue": 0
-    },
-    {
-      "name": "completed_ou_council",
-      "type": "flag",
-      "defaultValue": 0
-    },
-    {
-      "name": "completed_ou_smuggle_out",
-      "type": "flag",
-      "defaultValue": 0
     }
   ],
   "quests": [
@@ -397,6 +352,26 @@
         "Patraen",
         "Tolemere"
       ],
+      "completionEffects": [
+        {
+          "type": "change_world_value",
+          "text": "rep_taldon",
+          "amount": 1,
+          "op": "add"
+        },
+        {
+          "type": "give_money",
+          "text": "",
+          "amount": 150,
+          "op": ""
+        },
+        {
+          "type": "trigger_event",
+          "text": "ou_path_gate",
+          "amount": 0,
+          "op": ""
+        }
+      ],
       "conditions": [
         {
           "type": "flag",
@@ -405,9 +380,6 @@
           "value": 0,
           "expected": true
         }
-      ],
-      "completionEvents": [
-        "ou_intro_done"
       ],
       "objectives": [
         {
@@ -425,6 +397,26 @@
         "Osk",
         "Brask"
       ],
+      "completionEffects": [
+        {
+          "type": "change_world_value",
+          "text": "rep_alosha",
+          "amount": 2,
+          "op": "add"
+        },
+        {
+          "type": "give_money",
+          "text": "",
+          "amount": 150,
+          "op": ""
+        },
+        {
+          "type": "trigger_event",
+          "text": "uff_gate",
+          "amount": 0,
+          "op": ""
+        }
+      ],
       "conditions": [
         {
           "type": "flag",
@@ -433,9 +425,6 @@
           "value": 0,
           "expected": true
         }
-      ],
-      "completionEvents": [
-        "uff_intro_done"
       ],
       "objectives": [
         {
@@ -456,6 +445,20 @@
         "Brask",
         "Dorrow"
       ],
+      "completionEffects": [
+        {
+          "type": "change_world_value",
+          "text": "rep_alosha",
+          "amount": 2,
+          "op": "add"
+        },
+        {
+          "type": "give_money",
+          "text": "",
+          "amount": 250,
+          "op": ""
+        }
+      ],
       "conditions": [
         {
           "type": "flag",
@@ -471,9 +474,6 @@
           "value": 0,
           "expected": true
         }
-      ],
-      "completionEvents": [
-        "dockyard_done"
       ],
       "objectives": [
         {
@@ -493,6 +493,20 @@
         "Diosten",
         "Mirren"
       ],
+      "completionEffects": [
+        {
+          "type": "change_world_value",
+          "text": "rep_alosha",
+          "amount": 1,
+          "op": "add"
+        },
+        {
+          "type": "give_money",
+          "text": "",
+          "amount": 80,
+          "op": ""
+        }
+      ],
       "conditions": [
         {
           "type": "flag",
@@ -508,9 +522,6 @@
           "value": 0,
           "expected": true
         }
-      ],
-      "completionEvents": [
-        "cold_done"
       ],
       "objectives": [
         {
@@ -528,401 +539,7 @@
         "Sabelen",
         "Quillon"
       ],
-      "conditions": [
-        {
-          "type": "flag",
-          "name": "freelancer_license",
-          "op": "",
-          "value": 0,
-          "expected": true
-        },
-        {
-          "type": "flag",
-          "name": "ou_probation_offer",
-          "op": "",
-          "value": 0,
-          "expected": true
-        }
-      ],
-      "completionEvents": [
-        "probation_done"
-      ],
-      "objectives": [
-        {
-          "type": "deliver_cargo",
-          "planet": "Sabelen",
-          "cargo": "Drugs",
-          "quantity": 2
-        }
-      ]
-    },
-    {
-      "id": "ou_weapons_run",
-      "title": "Weapons for the Union",
-      "description": "The Outer Union wants weapons shipped in from the foundation's yards. The foundation trusts you, so the cargo will move. Bring it home.",
-      "planets": [
-        "Taldon Prime",
-        "Tolemere",
-        "Patraen"
-      ],
-      "conditions": [
-        {
-          "type": "flag",
-          "name": "freelancer_license",
-          "op": "",
-          "value": 0,
-          "expected": true
-        },
-        {
-          "type": "flag",
-          "name": "ou_weapons_offer",
-          "op": "",
-          "value": 0,
-          "expected": true
-        }
-      ],
-      "completionEvents": [
-        "weapons_done"
-      ],
-      "objectives": [
-        {
-          "type": "reach_planet",
-          "planet": "Irona"
-        },
-        {
-          "type": "deliver_cargo",
-          "planet": "Taldon Prime",
-          "cargo": "Weaponry",
-          "quantity": 4
-        }
-      ]
-    },
-    {
-      "id": "ou_sabotage_run",
-      "title": "Quiet Route",
-      "description": "The Outer Union wants the foundation's supply lines to stop working, and it does not want you inside foundation space to do it. Hit their stock from our side of the border instead.",
-      "planets": [
-        "Taldon Prime",
-        "Moren",
-        "Quillon"
-      ],
-      "conditions": [
-        {
-          "type": "flag",
-          "name": "freelancer_license",
-          "op": "",
-          "value": 0,
-          "expected": true
-        },
-        {
-          "type": "flag",
-          "name": "ou_sabotage_offer",
-          "op": "",
-          "value": 0,
-          "expected": true
-        }
-      ],
-      "completionEvents": [
-        "sabotage_done"
-      ],
-      "objectives": [
-        {
-          "type": "deliver_cargo",
-          "planet": "Moren",
-          "cargo": "Drugs",
-          "quantity": 3
-        }
-      ]
-    },
-    {
-      "id": "ou_council",
-      "title": "The Council Seat",
-      "description": "The Outer Union council has heard your name in both directions. It offers you a seat, and the sort of work that comes with one.",
-      "planets": [
-        "Taldon Prime",
-        "Patraen",
-        "Tolemere",
-        "Quillon"
-      ],
-      "conditions": [
-        {
-          "type": "flag",
-          "name": "freelancer_license",
-          "op": "",
-          "value": 0,
-          "expected": true
-        },
-        {
-          "type": "flag",
-          "name": "ou_council_offer",
-          "op": "",
-          "value": 0,
-          "expected": true
-        }
-      ],
-      "completionEvents": [
-        "council_done"
-      ],
-      "objectives": [
-        {
-          "type": "reach_planet",
-          "planet": "Taldon Prime"
-        }
-      ]
-    },
-    {
-      "id": "ou_smuggle_out",
-      "title": "Out in the Cold",
-      "description": "The Outer Union has cut you loose. The pirates will still take your cargo, and they do not ask who turned you away.",
-      "planets": [
-        "Cotren",
-        "Askern",
-        "Bragg Drift"
-      ],
-      "conditions": [
-        {
-          "type": "flag",
-          "name": "freelancer_license",
-          "op": "",
-          "value": 0,
-          "expected": true
-        },
-        {
-          "type": "flag",
-          "name": "ou_outcast",
-          "op": "",
-          "value": 0,
-          "expected": true
-        }
-      ],
-      "completionEvents": [
-        "outcast_done"
-      ],
-      "objectives": [
-        {
-          "type": "deliver_cargo",
-          "planet": "Cotren",
-          "cargo": "Drugs",
-          "quantity": 4
-        }
-      ]
-    }
-  ],
-  "events": [
-    {
-      "id": "ou_intro_done",
-      "title": "Outer Union Intro Complete",
-      "conditions": [],
-      "effects": [
-        {
-          "type": "set_world_flag",
-          "text": "completed_ou_intro",
-          "amount": 1,
-          "op": ""
-        },
-        {
-          "type": "change_world_value",
-          "text": "rep_taldon",
-          "amount": 1,
-          "op": "add"
-        },
-        {
-          "type": "give_money",
-          "text": "",
-          "amount": 150,
-          "op": ""
-        },
-        {
-          "type": "trigger_event",
-          "text": "ou_path_gate",
-          "amount": 0,
-          "op": ""
-        }
-      ],
-      "elseEffects": []
-    },
-    {
-      "id": "uff_intro_done",
-      "title": "Foundation Intro Complete",
-      "conditions": [],
-      "effects": [
-        {
-          "type": "set_world_flag",
-          "text": "completed_uff_intro",
-          "amount": 1,
-          "op": ""
-        },
-        {
-          "type": "change_world_value",
-          "text": "rep_alosha",
-          "amount": 2,
-          "op": "add"
-        },
-        {
-          "type": "give_money",
-          "text": "",
-          "amount": 150,
-          "op": ""
-        },
-        {
-          "type": "trigger_event",
-          "text": "uff_gate",
-          "amount": 0,
-          "op": ""
-        }
-      ],
-      "elseEffects": []
-    },
-    {
-      "id": "uff_gate",
-      "title": "Foundation Standing",
-      "conditions": [
-        {
-          "type": "world_value",
-          "name": "rep_alosha",
-          "op": ">=",
-          "value": 2,
-          "expected": false
-        }
-      ],
-      "effects": [
-        {
-          "type": "set_world_flag",
-          "text": "uff_dock_offer",
-          "amount": 1,
-          "op": ""
-        }
-      ],
-      "elseEffects": [
-        {
-          "type": "set_world_flag",
-          "text": "uff_cold_offer",
-          "amount": 1,
-          "op": ""
-        }
-      ]
-    },
-    {
-      "id": "ou_path_gate",
-      "title": "Outer Union Standing",
-      "conditions": [
-        {
-          "type": "world_value",
-          "name": "rep_taldon",
-          "op": ">=",
-          "value": 2,
-          "expected": false
-        }
-      ],
-      "effects": [
-        {
-          "type": "trigger_event",
-          "text": "uff_path_gate",
-          "amount": 0,
-          "op": ""
-        }
-      ],
-      "elseEffects": [
-        {
-          "type": "set_world_flag",
-          "text": "ou_probation_offer",
-          "amount": 1,
-          "op": ""
-        }
-      ]
-    },
-    {
-      "id": "uff_path_gate",
-      "title": "Foundation Trust",
-      "conditions": [
-        {
-          "type": "world_value",
-          "name": "rep_alosha",
-          "op": ">=",
-          "value": 3,
-          "expected": false
-        }
-      ],
-      "effects": [
-        {
-          "type": "set_world_flag",
-          "text": "ou_weapons_offer",
-          "amount": 1,
-          "op": ""
-        }
-      ],
-      "elseEffects": [
-        {
-          "type": "set_world_flag",
-          "text": "ou_sabotage_offer",
-          "amount": 1,
-          "op": ""
-        }
-      ]
-    },
-    {
-      "id": "dockyard_done",
-      "title": "Dockyard Commission Complete",
-      "conditions": [],
-      "effects": [
-        {
-          "type": "set_world_flag",
-          "text": "completed_uff_dockyard",
-          "amount": 1,
-          "op": ""
-        },
-        {
-          "type": "change_world_value",
-          "text": "rep_alosha",
-          "amount": 2,
-          "op": "add"
-        },
-        {
-          "type": "give_money",
-          "text": "",
-          "amount": 250,
-          "op": ""
-        }
-      ],
-      "elseEffects": []
-    },
-    {
-      "id": "cold_done",
-      "title": "Cold Welcome Complete",
-      "conditions": [],
-      "effects": [
-        {
-          "type": "set_world_flag",
-          "text": "completed_uff_cold_welcome",
-          "amount": 1,
-          "op": ""
-        },
-        {
-          "type": "change_world_value",
-          "text": "rep_alosha",
-          "amount": 1,
-          "op": "add"
-        },
-        {
-          "type": "give_money",
-          "text": "",
-          "amount": 80,
-          "op": ""
-        }
-      ],
-      "elseEffects": []
-    },
-    {
-      "id": "probation_done",
-      "title": "Probation Complete",
-      "conditions": [],
-      "effects": [
-        {
-          "type": "set_world_flag",
-          "text": "completed_ou_probation",
-          "amount": 1,
-          "op": ""
-        },
+      "completionEffects": [
         {
           "type": "change_world_value",
           "text": "rep_taldon",
@@ -942,19 +559,41 @@
           "op": ""
         }
       ],
-      "elseEffects": []
+      "conditions": [
+        {
+          "type": "flag",
+          "name": "freelancer_license",
+          "op": "",
+          "value": 0,
+          "expected": true
+        },
+        {
+          "type": "flag",
+          "name": "ou_probation_offer",
+          "op": "",
+          "value": 0,
+          "expected": true
+        }
+      ],
+      "objectives": [
+        {
+          "type": "deliver_cargo",
+          "planet": "Sabelen",
+          "cargo": "Drugs",
+          "quantity": 2
+        }
+      ]
     },
     {
-      "id": "weapons_done",
-      "title": "Weapons Delivered",
-      "conditions": [],
-      "effects": [
-        {
-          "type": "set_world_flag",
-          "text": "completed_ou_weapons_run",
-          "amount": 1,
-          "op": ""
-        },
+      "id": "ou_weapons_run",
+      "title": "Weapons for the Union",
+      "description": "The Outer Union wants weapons shipped in from the foundation's yards. The foundation trusts you, so the cargo will move. Bring it home.",
+      "planets": [
+        "Taldon Prime",
+        "Tolemere",
+        "Patraen"
+      ],
+      "completionEffects": [
         {
           "type": "change_world_value",
           "text": "rep_taldon",
@@ -986,19 +625,45 @@
           "op": ""
         }
       ],
-      "elseEffects": []
+      "conditions": [
+        {
+          "type": "flag",
+          "name": "freelancer_license",
+          "op": "",
+          "value": 0,
+          "expected": true
+        },
+        {
+          "type": "flag",
+          "name": "ou_weapons_offer",
+          "op": "",
+          "value": 0,
+          "expected": true
+        }
+      ],
+      "objectives": [
+        {
+          "type": "reach_planet",
+          "planet": "Irona"
+        },
+        {
+          "type": "deliver_cargo",
+          "planet": "Taldon Prime",
+          "cargo": "Weaponry",
+          "quantity": 4
+        }
+      ]
     },
     {
-      "id": "sabotage_done",
-      "title": "Quiet Route Complete",
-      "conditions": [],
-      "effects": [
-        {
-          "type": "set_world_flag",
-          "text": "completed_ou_sabotage_run",
-          "amount": 1,
-          "op": ""
-        },
+      "id": "ou_sabotage_run",
+      "title": "Quiet Route",
+      "description": "The Outer Union wants the foundation's supply lines to stop working, and it does not want you inside foundation space to do it. Hit their stock from our side of the border instead.",
+      "planets": [
+        "Taldon Prime",
+        "Moren",
+        "Quillon"
+      ],
+      "completionEffects": [
         {
           "type": "change_world_value",
           "text": "rep_alosha",
@@ -1030,7 +695,226 @@
           "op": ""
         }
       ],
-      "elseEffects": []
+      "conditions": [
+        {
+          "type": "flag",
+          "name": "freelancer_license",
+          "op": "",
+          "value": 0,
+          "expected": true
+        },
+        {
+          "type": "flag",
+          "name": "ou_sabotage_offer",
+          "op": "",
+          "value": 0,
+          "expected": true
+        }
+      ],
+      "objectives": [
+        {
+          "type": "deliver_cargo",
+          "planet": "Moren",
+          "cargo": "Drugs",
+          "quantity": 3
+        }
+      ]
+    },
+    {
+      "id": "ou_council",
+      "title": "The Council Seat",
+      "description": "The Outer Union council has heard your name in both directions. It offers you a seat, and the sort of work that comes with one.",
+      "planets": [
+        "Taldon Prime",
+        "Patraen",
+        "Tolemere",
+        "Quillon"
+      ],
+      "completionEffects": [
+        {
+          "type": "change_world_value",
+          "text": "rep_taldon",
+          "amount": 3,
+          "op": "add"
+        },
+        {
+          "type": "give_money",
+          "text": "",
+          "amount": 600,
+          "op": ""
+        },
+        {
+          "type": "set_world_flag",
+          "text": "ou_council_seated",
+          "amount": 1,
+          "op": ""
+        }
+      ],
+      "conditions": [
+        {
+          "type": "flag",
+          "name": "freelancer_license",
+          "op": "",
+          "value": 0,
+          "expected": true
+        },
+        {
+          "type": "flag",
+          "name": "ou_council_offer",
+          "op": "",
+          "value": 0,
+          "expected": true
+        }
+      ],
+      "objectives": [
+        {
+          "type": "reach_planet",
+          "planet": "Taldon Prime"
+        }
+      ]
+    },
+    {
+      "id": "ou_smuggle_out",
+      "title": "Out in the Cold",
+      "description": "The Outer Union has cut you loose. The pirates will still take your cargo, and they do not ask who turned you away.",
+      "planets": [
+        "Cotren",
+        "Askern",
+        "Bragg Drift"
+      ],
+      "completionEffects": [
+        {
+          "type": "change_world_value",
+          "text": "rep_taldon",
+          "amount": -1,
+          "op": "add"
+        },
+        {
+          "type": "change_world_value",
+          "text": "rep_alreaon",
+          "amount": 2,
+          "op": "add"
+        },
+        {
+          "type": "give_money",
+          "text": "",
+          "amount": 250,
+          "op": ""
+        }
+      ],
+      "conditions": [
+        {
+          "type": "flag",
+          "name": "freelancer_license",
+          "op": "",
+          "value": 0,
+          "expected": true
+        },
+        {
+          "type": "flag",
+          "name": "ou_outcast",
+          "op": "",
+          "value": 0,
+          "expected": true
+        }
+      ],
+      "objectives": [
+        {
+          "type": "deliver_cargo",
+          "planet": "Cotren",
+          "cargo": "Drugs",
+          "quantity": 4
+        }
+      ]
+    }
+  ],
+  "events": [
+    {
+      "id": "uff_gate",
+      "title": "Foundation Standing",
+      "conditions": [
+        {
+          "type": "world_value",
+          "name": "rep_alosha",
+          "op": "\u003e=",
+          "value": 2,
+          "expected": false
+        }
+      ],
+      "effects": [
+        {
+          "type": "set_world_flag",
+          "text": "uff_dock_offer",
+          "amount": 1,
+          "op": ""
+        }
+      ],
+      "elseEffects": [
+        {
+          "type": "set_world_flag",
+          "text": "uff_cold_offer",
+          "amount": 1,
+          "op": ""
+        }
+      ]
+    },
+    {
+      "id": "ou_path_gate",
+      "title": "Outer Union Standing",
+      "conditions": [
+        {
+          "type": "world_value",
+          "name": "rep_taldon",
+          "op": "\u003e=",
+          "value": 2,
+          "expected": false
+        }
+      ],
+      "effects": [
+        {
+          "type": "trigger_event",
+          "text": "uff_path_gate",
+          "amount": 0,
+          "op": ""
+        }
+      ],
+      "elseEffects": [
+        {
+          "type": "set_world_flag",
+          "text": "ou_probation_offer",
+          "amount": 1,
+          "op": ""
+        }
+      ]
+    },
+    {
+      "id": "uff_path_gate",
+      "title": "Foundation Trust",
+      "conditions": [
+        {
+          "type": "world_value",
+          "name": "rep_alosha",
+          "op": "\u003e=",
+          "value": 3,
+          "expected": false
+        }
+      ],
+      "effects": [
+        {
+          "type": "set_world_flag",
+          "text": "ou_weapons_offer",
+          "amount": 1,
+          "op": ""
+        }
+      ],
+      "elseEffects": [
+        {
+          "type": "set_world_flag",
+          "text": "ou_sabotage_offer",
+          "amount": 1,
+          "op": ""
+        }
+      ]
     },
     {
       "id": "ou_finale_gate",
@@ -1046,7 +930,7 @@
         {
           "type": "world_value",
           "name": "rep_taldon",
-          "op": ">=",
+          "op": "\u003e=",
           "value": 3,
           "expected": false
         }
@@ -1067,88 +951,24 @@
           "op": ""
         }
       ]
-    },
-    {
-      "id": "council_done",
-      "title": "Council Seat Granted",
-      "conditions": [],
-      "effects": [
-        {
-          "type": "set_world_flag",
-          "text": "completed_ou_council",
-          "amount": 1,
-          "op": ""
-        },
-        {
-          "type": "change_world_value",
-          "text": "rep_taldon",
-          "amount": 3,
-          "op": "add"
-        },
-        {
-          "type": "give_money",
-          "text": "",
-          "amount": 600,
-          "op": ""
-        },
-        {
-          "type": "set_world_flag",
-          "text": "ou_council_seated",
-          "amount": 1,
-          "op": ""
-        }
-      ],
-      "elseEffects": []
-    },
-    {
-      "id": "outcast_done",
-      "title": "Outcast Run Complete",
-      "conditions": [],
-      "effects": [
-        {
-          "type": "set_world_flag",
-          "text": "completed_ou_smuggle_out",
-          "amount": 1,
-          "op": ""
-        },
-        {
-          "type": "change_world_value",
-          "text": "rep_taldon",
-          "amount": -1,
-          "op": "add"
-        },
-        {
-          "type": "change_world_value",
-          "text": "rep_alreaon",
-          "amount": 2,
-          "op": "add"
-        },
-        {
-          "type": "give_money",
-          "text": "",
-          "amount": 250,
-          "op": ""
-        }
-      ],
-      "elseEffects": []
     }
   ],
   "dialogues": [
     {
       "name": "Yay",
-      "source": "# Comments start with #\r\n\r\n[characters]\r\nCaptain = Captain Hale, portrait:captain\r\nEngineer = Dana Voss, portrait:engineer\r\n\r\n[sequences]\r\n:start\r\n<Ch=Captain>\r\nCaptain: You're not supposed to be here, pilot.\r\n<Choice>\r\n  \"We're just passing through.\" -> pass\r\n  \"Make it worth my while.\" -> bribe\r\n<End>\r\n\r\n:pass\r\nCaptain: Then keep moving.\r\n<End>\r\n\r\n:bribe\r\n<Cond=rep.ufs>=3,good,bad\r\n<Ev=pirate_toll>\r\n<End>\r\n\r\n:good\r\nCaptain: Fine, but I'll remember this.\r\n<Queue=followup>\r\n<End>\r\n\r\n:bad\r\nCaptain: Wrong answer.\r\n<End>\r\n\r\n:followup\r\n<Ch=Engineer>\r\nEngineer: Your fuel lines are a mess.\r\n<End>"
+      "source": "# Comments start with #\r\n\r\n[characters]\r\nCaptain = Captain Hale, portrait:captain\r\nEngineer = Dana Voss, portrait:engineer\r\n\r\n[sequences]\r\n:start\r\n\u003cCh=Captain\u003e\r\nCaptain: You're not supposed to be here, pilot.\r\n\u003cChoice\u003e\r\n  \"We're just passing through.\" -\u003e pass\r\n  \"Make it worth my while.\" -\u003e bribe\r\n\u003cEnd\u003e\r\n\r\n:pass\r\nCaptain: Then keep moving.\r\n\u003cEnd\u003e\r\n\r\n:bribe\r\n\u003cCond=rep.ufs\u003e=3,good,bad\r\n\u003cEv=pirate_toll\u003e\r\n\u003cEnd\u003e\r\n\r\n:good\r\nCaptain: Fine, but I'll remember this.\r\n\u003cQueue=followup\u003e\r\n\u003cEnd\u003e\r\n\r\n:bad\r\nCaptain: Wrong answer.\r\n\u003cEnd\u003e\r\n\r\n:followup\r\n\u003cCh=Engineer\u003e\r\nEngineer: Your fuel lines are a mess.\r\n\u003cEnd\u003e"
     }
   ],
   "functions": [
     {
       "name": "characters",
       "syntax": "[characters]\nId = Name, portrait:id",
-      "description": "Section that defines speakers. Used by <Ch=Id>.",
+      "description": "Section that defines speakers. Used by \u003cCh=Id\u003e.",
       "parameters": [
         {
           "name": "Id",
           "type": "string",
-          "description": "Id used in <Ch=...>"
+          "description": "Id used in \u003cCh=...\u003e"
         },
         {
           "name": "Name",
@@ -1193,7 +1013,7 @@
     },
     {
       "name": "ch",
-      "syntax": "<Ch=Id>",
+      "syntax": "\u003cCh=Id\u003e",
       "description": "Switches the speaker to a character from [characters].",
       "parameters": [
         {
@@ -1205,7 +1025,7 @@
     },
     {
       "name": "ev",
-      "syntax": "<Ev=eventId>",
+      "syntax": "\u003cEv=eventId\u003e",
       "description": "Runs a registered event by id.",
       "parameters": [
         {
@@ -1217,7 +1037,7 @@
     },
     {
       "name": "set",
-      "syntax": "<Set=var,value>",
+      "syntax": "\u003cSet=var,value\u003e",
       "description": "Sets a dialogue variable. Unset variables read as 0.",
       "parameters": [
         {
@@ -1234,7 +1054,7 @@
     },
     {
       "name": "queue",
-      "syntax": "<Queue=label>",
+      "syntax": "\u003cQueue=label\u003e",
       "description": "Adds a sequence to the queue. The most recently queued runs first.",
       "parameters": [
         {
@@ -1246,7 +1066,7 @@
     },
     {
       "name": "goto",
-      "syntax": "<Goto=label>",
+      "syntax": "\u003cGoto=label\u003e",
       "description": "Jumps to a label and continues from there.",
       "parameters": [
         {
@@ -1258,8 +1078,8 @@
     },
     {
       "name": "cond",
-      "syntax": "<Cond=var,op,value>,trueLabel,falseLabel",
-      "description": "Branches on a variable. Operators: = != > < >= <=",
+      "syntax": "\u003cCond=var,op,value\u003e,trueLabel,falseLabel",
+      "description": "Branches on a variable. Operators: = != \u003e \u003c \u003e= \u003c=",
       "parameters": [
         {
           "name": "var",
@@ -1269,7 +1089,7 @@
         {
           "name": "op",
           "type": "string",
-          "description": "One of = != > < >= <="
+          "description": "One of = != \u003e \u003c \u003e= \u003c="
         },
         {
           "name": "value",
@@ -1290,7 +1110,7 @@
     },
     {
       "name": "choice",
-      "syntax": "<Choice>\n\"text\" -> label",
+      "syntax": "\u003cChoice\u003e\n\"text\" -\u003e label",
       "description": "Shows options. Each option is a quoted line with an arrow to its label.",
       "parameters": [
         {
@@ -1307,7 +1127,7 @@
     },
     {
       "name": "end",
-      "syntax": "<End>",
+      "syntax": "\u003cEnd\u003e",
       "description": "Ends the current sequence and starts the next queued one.",
       "parameters": []
     }
@@ -1326,7 +1146,7 @@
         {
           "name": "op",
           "type": "string",
-          "description": "One of = != > < >= <="
+          "description": "One of = != \u003e \u003c \u003e= \u003c="
         },
         {
           "name": "value",

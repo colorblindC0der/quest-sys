@@ -10,6 +10,11 @@ body{display:flex;flex-direction:column}
 header{display:flex;gap:8px;align-items:center;padding:8px 12px;background:#0b1828;border-bottom:1px solid #1d3550}
 header strong{margin-right:12px;color:#dfeeff}
 #status{margin-left:auto;color:#7f9bb8}
+.viewTabs{display:flex;align-items:stretch;gap:2px;border-bottom:1px solid #2a4a6a}
+.viewTab{background:transparent;border:0;border-bottom:2px solid transparent;border-radius:4px 4px 0 0;margin:0;padding:7px 12px;color:#7f9bb8;white-space:nowrap}
+.viewTab:hover{background:#10233a;color:#dfeeff}
+.viewTab[aria-selected="true"]{background:#10233a;border-bottom-color:#5fd3e6;color:#dfeeff}
+.dlgTabs{display:flex;gap:2px}
 main{flex:1;display:flex;min-height:0}
 aside{background:#0b1828;overflow:auto;padding:10px}
 #left{width:300px;border-right:1px solid #1d3550}
@@ -72,6 +77,8 @@ textarea{min-height:60px;resize:vertical}
 .edge.ev-ev .line{stroke:#5fd3e6}
 .edge.ev-q .line{stroke:#e6b44a;stroke-dasharray:6 4}
 .edge.q-e .line{stroke:#7ee08a}
+.edge.q-q .line{stroke:#9fe0ff;stroke-dasharray:6 4}
+.edge.q-f .line{stroke:#d58cff}
 .edge.ev-f .line{stroke:#d58cff}
 .edge.f-q .line{stroke:#ff9ad5;stroke-dasharray:6 4}
 .node.flag .body{fill:#2a1a36;stroke:#d58cff}
@@ -89,8 +96,11 @@ textarea{min-height:60px;resize:vertical}
   <strong>Quest Flow</strong>
   <button id="btnFit">Fit</button>
   <button id="btnLayout">Auto-layout</button>
-  <button id="btnMapView">Map view</button>
-  <button id="btnDialogue">Dialogue view</button>
+  <nav class="viewTabs" role="tablist" aria-label="Editor views">
+    <button id="tabFlow" class="viewTab" type="button" role="tab" aria-selected="true" aria-controls="canvas">Flow</button>
+    <button id="tabMap" class="viewTab" type="button" role="tab" aria-selected="false" aria-controls="mapSvg">Map</button>
+    <button id="tabDialogue" class="viewTab" type="button" role="tab" aria-selected="false" aria-controls="dialogueView">Dialogue</button>
+  </nav>
   <button id="btnImport">Import JSON</button>
   <button id="btnExport">Export JSON</button>
   <input type="file" id="fileInput" accept=".json" hidden>
@@ -131,7 +141,9 @@ textarea{min-height:60px;resize:vertical}
       <defs>
         <marker id="m-ev-ev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5fd3e6"/></marker>
         <marker id="m-ev-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e6b44a"/></marker>
-        <marker id="m-q-ev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7ee08a"/></marker>
+        <marker id="m-q-e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7ee08a"/></marker>
+        <marker id="m-q-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9fe0ff"/></marker>
+        <marker id="m-q-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d58cff"/></marker>
         <marker id="m-ev-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d58cff"/></marker>
         <marker id="m-f-e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9fe0ff"/></marker>
         <marker id="m-f-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff9ad5"/></marker>
@@ -148,7 +160,7 @@ textarea{min-height:60px;resize:vertical}
 // ── Constants ─────────────────────────────────────
 const NW = 200, NH = 64;
 const EFFECT_TYPES = ['add_quest','give_money','trigger_map_change','trigger_dialogue','trigger_event','execute_event_id','set_world_flag','change_world_value'];
-const COND_TYPES = ['world_value','flag','min_credits'];
+const COND_TYPES = ['world_value','flag','min_credits','quest_completed'];
 const OPS = ['=','!=','>','<','>=','<='];
 const WORLD_TYPES = ['float','int','flag'];
 const WORLD_OPS = ['set','add','subtract','multiply','divide'];
@@ -301,7 +313,7 @@ function pos(id) {
     const kind = id[0] === 'q' ? 'quest' : id[0] === 'f' ? 'flag' : 'event';
     const count = allNodes().filter(n => n.kind === kind && layout[n.id]).length;
     const x = kind === 'event' ? 60 : kind === 'quest' ? 520 : 290;
-    layout[id] = { x, y: 60 + count * 110 };
+    layout[id] = { x, y: 60 + count * 120 };
   }
   return layout[id];
 }
@@ -319,7 +331,8 @@ function ensureFlag(name) {
 // ── Edges, derived from the data ──────────────────
 // Event -> Event : trigger_event effect on the source event
 // Event -> Quest : set_world_flag effect on the event, and a flag condition on the quest with the same name
-// Quest -> Event : the event id in the quest's completionEvents
+// Quest -> Event : trigger_event in the quest's completionEffects
+// Quest -> Quest : quest_completed condition on the target quest
 function deriveEdges() {
   const edges = [];
   for (const e of data.events) {
@@ -339,22 +352,52 @@ function deriveEdges() {
     for (const c of q.conditions || [])
       if (c.type === 'flag' && nodeById('f:' + c.name))
         edges.push({ kind: 'f-q', from: 'f:' + c.name, to: 'q:' + q.id });
-    for (const id of q.completionEvents || [])
-      if (eventById(id)) edges.push({ kind: 'q-e', from: 'q:' + q.id, to: 'e:' + id });
+    for (const c of q.conditions || [])
+      if (c.type === 'quest_completed' && questById(c.name))
+        edges.push({ kind: 'q-q', from: 'q:' + c.name, to: 'q:' + q.id, expected: !!c.expected });
+    for (const f of q.completionEffects || []) {
+      if (f.type === 'trigger_event' && eventById(f.text))
+        edges.push({ kind: 'q-e', from: 'q:' + q.id, to: 'e:' + f.text });
+      if (f.type === 'set_world_flag' && nodeById('f:' + f.text))
+        edges.push({ kind: 'q-f', from: 'q:' + q.id, to: 'f:' + f.text });
+    }
   }
+  for (const e of data.events)
+    for (const c of e.conditions || [])
+      if (c.type === 'quest_completed' && questById(c.name) &&
+          (!questById(c.name).completionEffects.some(f => f.type === 'trigger_event' && f.text === e.id) || !c.expected))
+        edges.push({ kind: 'q-e', from: 'q:' + c.name, to: 'e:' + e.id, expected: !!c.expected });
   return edges;
 }
 
-function edgeKey(e) { return [e.kind, e.from, e.to, e.flag || '', e.branch || ''].join('|'); }
+function edgeKey(e) { return [e.kind, e.from, e.to, e.flag || '', e.branch || '', e.expected ?? ''].join('|'); }
 
 function describeEdge(e) {
   const a = e.from.slice(2), b = e.to.slice(2);
   const prefix = e.branch === 'else' ? 'If conditions fail, ' : '';
   if (e.kind === 'ev-ev') return `${prefix}event ${a} triggers event ${b}.`;
   if (e.kind === 'ev-f') return `${prefix}event ${a} sets flag ${b}.`;
+  if (e.kind === 'q-f') return `Quest ${a} sets flag ${b} on completion.`;
   if (e.kind === 'f-e') return `Flag ${a} gates event ${b}.`;
   if (e.kind === 'f-q') return `Flag ${a} is required by quest ${b}.`;
+  if (e.kind === 'q-q') return `Quest ${a} must be ${e.expected ? 'completed' : 'incomplete'} before quest ${b}.`;
+  if (e.kind === 'q-e' && e.expected !== undefined)
+    return `Event ${b} requires quest ${a} to be ${e.expected ? 'completed' : 'incomplete'}.`;
   return `Quest ${a} triggers event ${b} on completion.`;
+}
+
+function completedFlagName(questId) {
+  return `completed_${questId}`;
+}
+
+function completionEffectLabel(effect) {
+  if (effect.type === 'trigger_event') return `Event ${effect.text}`;
+  if (effect.type === 'set_world_flag') return `Flag ${effect.text}`;
+  return effect.type.replace(/_/g, ' ');
+}
+
+function nodeHeight(node) {
+  return node && node.kind === 'quest' ? NH + 36 : NH;
 }
 
 // ── Link creation and removal ─────────────────────
@@ -378,7 +421,11 @@ function createLink(fromId, toId, branch) {
     return;
   }
 
-  const allowed = { 'event>event': 1, 'event>flag': 1, 'event>quest': 1, 'flag>quest': 1, 'flag>event': 1, 'quest>event': 1 };
+  const allowed = {
+    'event>event': 1, 'event>flag': 1, 'event>quest': 1,
+    'flag>quest': 1, 'flag>event': 1, 'quest>event': 1,
+    'quest>quest': 1, 'quest>flag': 1
+  };
   if (!allowed[a.kind + '>' + b.kind]) return setStatus(`${a.kind} cannot link to ${b.kind}.`);
 
   if (a.kind === 'event' && b.kind === 'event') {
@@ -405,8 +452,22 @@ function createLink(fromId, toId, branch) {
     b.ref.conditions ||= [];
     if (!b.ref.conditions.some(c => c.type === 'flag' && c.name === name))
       b.ref.conditions.push({ type: 'flag', name, expected: true, op: '', value: 0 });
+  } else if (a.kind === 'quest' && b.kind === 'event') {
+    a.ref.completionEffects ||= [];
+    if (!a.ref.completionEffects.some(f => f.type === 'trigger_event' && f.text === b.ref.id))
+      a.ref.completionEffects.push({ type: 'trigger_event', text: b.ref.id, amount: 0, op: '' });
+  } else if (a.kind === 'quest' && b.kind === 'quest') {
+    if (a.ref.id === b.ref.id) return setStatus('A quest cannot gate itself.');
+    const condition = b.ref.conditions.find(c => c.type === 'quest_completed' && c.name === a.ref.id);
+    if (condition) condition.expected = true;
+    else
+      b.ref.conditions.push({ type: 'quest_completed', name: a.ref.id, expected: true, op: '', value: 0 });
+  } else if (a.kind === 'quest' && b.kind === 'flag') {
+    a.ref.completionEffects ||= [];
+    if (!a.ref.completionEffects.some(f => f.type === 'set_world_flag' && f.text === b.ref.name))
+      a.ref.completionEffects.push({ type: 'set_world_flag', text: b.ref.name, amount: 1, op: '' });
   } else {
-    if (!a.ref.completionEvents.includes(b.ref.id)) a.ref.completionEvents.push(b.ref.id);
+    return setStatus(`${a.kind} cannot link to ${b.kind}.`);
   }
   afterStructure();
 }
@@ -428,9 +489,22 @@ function removeLink(edge) {
   } else if (edge.kind === 'f-q') {
     const q = questById(b);
     q.conditions = q.conditions.filter(c => !(c.type === 'flag' && c.name === a));
-  } else {
+  } else if (edge.kind === 'q-q') {
+    const q = questById(b);
+    q.conditions = q.conditions.filter(c => !(c.type === 'quest_completed' && c.name === a));
+  } else if (edge.kind === 'q-f') {
     const q = questById(a);
-    q.completionEvents = q.completionEvents.filter(id => id !== b);
+    q.completionEffects = q.completionEffects.filter(f => !(f.type === 'set_world_flag' && f.text === b));
+  } else if (edge.kind === 'q-e') {
+    if (edge.expected !== undefined) {
+      const event = eventById(b);
+      if (event) event.conditions = event.conditions.filter(c => !(c.type === 'quest_completed' && c.name === a));
+    } else {
+      const q = questById(a);
+      q.completionEffects = q.completionEffects.filter(f => !(f.type === 'trigger_event' && f.text === b));
+    }
+  } else {
+    return;
   }
 }
 
@@ -441,7 +515,7 @@ function createNode(kind, at = null) {
   if (!/^[A-Za-z0-9_]+$/.test(id)) return setStatus('Invalid id.');
   if (nodeById((kind === 'quest' ? 'q:' : 'e:') + id)) return setStatus('That id already exists.');
 
-  if (kind === 'quest') data.quests.push({ id, title: id, description: '', planets: [], completionEvents: [], conditions: [] });
+  if (kind === 'quest') data.quests.push({ id, title: id, description: '', planets: [], completionEffects: [], conditions: [] });
   else data.events.push({ id, title: id, effects: [], elseEffects: [], conditions: [] });
 
   if (at) layout[(kind === 'quest' ? 'q:' : 'e:') + id] = { x: at.x, y: at.y };
@@ -458,7 +532,10 @@ function removeNode(n) {
       e.elseEffects = (e.elseEffects || []).filter(f => !(f.type === 'set_world_flag' && f.text === name));
       e.conditions = (e.conditions || []).filter(c => !(c.type === 'flag' && c.name === name));
     }
-    for (const q of data.quests) q.conditions = q.conditions.filter(c => !(c.type === 'flag' && c.name === name));
+    for (const q of data.quests) {
+      q.conditions = q.conditions.filter(c => !(c.type === 'flag' && c.name === name));
+      q.completionEffects = q.completionEffects.filter(f => !(f.type === 'set_world_flag' && f.text === name));
+    }
   } else if (n.kind === 'event') {
     const id = n.ref.id;
     data.events = data.events.filter(e => e.id !== id);
@@ -466,10 +543,12 @@ function removeNode(n) {
       e.effects = e.effects.filter(f => !(f.type === 'trigger_event' && f.text === id));
       e.elseEffects = (e.elseEffects || []).filter(f => !(f.type === 'trigger_event' && f.text === id));
     }
-    for (const q of data.quests) q.completionEvents = q.completionEvents.filter(x => x !== id);
+    for (const q of data.quests) q.completionEffects = q.completionEffects.filter(f => !(f.type === 'trigger_event' && f.text === id));
   } else {
     const id = n.ref.id;
     data.quests = data.quests.filter(q => q.id !== id);
+    for (const q of data.quests) q.conditions = q.conditions.filter(c => !(c.type === 'quest_completed' && c.name === id));
+    for (const e of data.events) e.conditions = e.conditions.filter(c => !(c.type === 'quest_completed' && c.name === id));
   }
   delete layout[n.id];
 }
@@ -698,11 +777,13 @@ function applyView() {
   viewportG.setAttribute('transform', `translate(${view.x},${view.y}) scale(${view.k})`);
 }
 
-function edgePath(a, b, fromBottom = false) {
+function edgePath(fromId, toId, fromBottom = false) {
   // Normal links leave the right port; else links leave the bottom port of a condition block
+  const a = pos(fromId), b = pos(toId);
+  const aHeight = nodeHeight(nodeById(fromId)), bHeight = nodeHeight(nodeById(toId));
   const x1 = fromBottom ? a.x + NW / 2 : a.x + NW;
-  const y1 = fromBottom ? a.y + NH : a.y + NH / 2;
-  const x2 = b.x, y2 = b.y + NH / 2;
+  const y1 = fromBottom ? a.y + aHeight : a.y + aHeight / 2;
+  const x2 = b.x, y2 = b.y + bHeight / 2;
   const dx = Math.max(60, Math.abs(x2 - x1) / 2);
   const dy = fromBottom ? Math.max(60, Math.abs(y2 - y1) / 2) : 0;
   return `M${x1},${y1} C${x1},${y1 + dy} ${x2 - dx},${y2} ${x2},${y2}`;
@@ -712,7 +793,7 @@ function renderEdges() {
   edgesG.innerHTML = '';
   for (const e of deriveEdges()) {
     if (!nodeById(e.from) || !nodeById(e.to)) continue;
-    const d = edgePath(pos(e.from), pos(e.to), e.branch === 'else');
+    const d = edgePath(e.from, e.to, e.branch === 'else');
     const key = edgeKey(e);
     const isSel = sel && sel.type === 'edge' && sel.key === key;
     const g = svgEl('g', { class: `edge ${e.kind}${e.branch ? ' else' : ''}${isSel ? ' sel' : ''}` });
@@ -723,15 +804,15 @@ function renderEdges() {
 }
 
 // Quests are rounded rectangles. Events are hexagons.
-function nodeBody(kind, gate = false) {
+function nodeBody(kind, gate = false, height = NH) {
   if (kind === 'event' && gate) {
     const c = 12;
-    const pts = [[c, 0], [NW - c, 0], [NW, c], [NW, NH - c], [NW - c, NH], [c, NH], [0, NH - c], [0, c]]
+    const pts = [[c, 0], [NW - c, 0], [NW, c], [NW, height - c], [NW - c, height], [c, height], [0, height - c], [0, c]]
       .map(p => p.join(',')).join(' ');
     return svgEl('polygon', { points: pts, class: 'body' });
   }
   if (kind === 'event') {
-    const pts = [[16, 0], [NW - 16, 0], [NW, NH / 2], [NW - 16, NH], [16, NH], [0, NH / 2]]
+    const pts = [[16, 0], [NW - 16, 0], [NW, height / 2], [NW - 16, height], [16, height], [0, height / 2]]
       .map(p => p.join(',')).join(' ');
     return svgEl('polygon', { points: pts, class: 'body' });
   }
@@ -739,13 +820,14 @@ function nodeBody(kind, gate = false) {
     const pts = [[NW / 2, 0], [NW, NH / 2], [NW / 2, NH], [0, NH / 2]].map(p => p.join(',')).join(' ');
     return svgEl('polygon', { points: pts, class: 'body' });
   }
-  return svgEl('rect', { width: NW, height: NH, rx: 8, class: 'body' });
+  return svgEl('rect', { width: NW, height, rx: 8, class: 'body' });
 }
 
 function renderNodes() {
   nodesG.innerHTML = '';
   for (const n of allNodes()) {
     const p = pos(n.id);
+    const height = nodeHeight(n);
     const isSel = sel && sel.type === 'node' && sel.id === n.id;
     const isFlag = n.kind === 'flag';
     const title = isFlag ? n.ref.name : (n.ref.title || n.ref.id);
@@ -757,13 +839,21 @@ function renderNodes() {
       transform: `translate(${p.x},${p.y})`,
       'data-id': n.id
     });
-    g.append(nodeBody(n.kind, n.kind === 'event' && (n.ref.conditions || []).length > 0));
+    g.append(nodeBody(n.kind, n.kind === 'event' && (n.ref.conditions || []).length > 0, height));
     g.append(svgEl('text', { x: ox, y: isFlag ? 26 : 24, class: 'title', 'text-anchor': anchor }, trunc(title, isFlag ? 18 : 24)));
     g.append(svgEl('text', { x: ox, y: isFlag ? 44 : 46, class: 'sub', 'text-anchor': anchor }, sub));
-    g.append(svgEl('circle', { cx: 0, cy: NH / 2, r: 7, class: 'port in' }));
-    g.append(svgEl('circle', { cx: NW, cy: NH / 2, r: 7, class: 'port out', 'data-port': n.id }));
+    if (n.kind === 'quest') {
+      const effects = n.ref.completionEffects || [];
+      const summary = effects.map(completionEffectLabel).join(', ') || '(none)';
+      g.append(svgEl('text', { x: 12, y: 68, class: 'sub' },
+        `Completed flag: ${trunc(completedFlagName(n.ref.id), 21)}`));
+      g.append(svgEl('text', { x: 12, y: 88, class: 'sub' },
+        `On complete: ${trunc(summary, 24)}`));
+    }
+    g.append(svgEl('circle', { cx: 0, cy: height / 2, r: 7, class: 'port in' }));
+    g.append(svgEl('circle', { cx: NW, cy: height / 2, r: 7, class: 'port out', 'data-port': n.id }));
     if (n.kind === 'event' && (n.ref.conditions || []).length)
-      g.append(svgEl('circle', { cx: NW / 2, cy: NH, r: 7, class: 'port else', 'data-else-port': n.id }));
+      g.append(svgEl('circle', { cx: NW / 2, cy: height, r: 7, class: 'port else', 'data-else-port': n.id }));
     nodesG.append(g);
   }
 }
@@ -804,8 +894,15 @@ function problems() {
     for (const c of q.conditions) {
       if ((c.type === 'flag' || c.type === 'world_value') && !worldNames.has(c.name))
         out.push(`Quest ${q.id}: unknown world value "${c.name}".`);
-      }
-    for (const id of q.completionEvents) if (!eIds.has(id)) out.push(`Quest ${q.id}: completion triggers unknown event "${id}".`);
+      if (c.type === 'quest_completed' && !qIds.has(c.name))
+        out.push(`Quest ${q.id}: completion condition uses unknown quest "${c.name}".`);
+    }
+    for (const f of q.completionEffects || []) {
+      if (f.type === 'trigger_event' && !eIds.has(f.text))
+        out.push(`Quest ${q.id}: completion triggers unknown event "${f.text}".`);
+      if (f.type === 'set_world_flag' && !worldNames.has(f.text))
+        out.push(`Quest ${q.id}: completion sets unknown world value "${f.text}".`);
+    }
     for (const o of q.objectives || []) {
       if (o.planet !== undefined && o.planet && !pNames.has(o.planet)) out.push(`Quest ${q.id}: objective uses unknown planet "${o.planet}".`);
       if (o.type === 'set_flag' && !worldNames.has(o.flag)) out.push(`Quest ${q.id}: objective uses unknown flag "${o.flag}".`);
@@ -822,8 +919,13 @@ function problems() {
       if (f.type === 'trigger_event' && !eIds.has(f.text)) out.push(`Event ${e.id}: triggers unknown event "${f.text}".`);
       if (f.type === 'set_world_flag' && !worldNames.has(f.text)) out.push(`Event ${e.id}: sets unknown world value "${f.text}".`);
       if (f.type === 'add_quest' && !qIds.has(f.text)) out.push(`Event ${e.id}: adds unknown quest "${f.text}".`);
-      for (const c of e.conditions || []) if ((c.type === 'flag' || c.type === 'world_value') && !worldNames.has(c.name)) out.push(`Event ${e.id}: condition uses unknown world value "${c.name}".`);
       if (f.type === 'change_world_value' && !worldNames.has(f.text)) out.push(`Event ${e.id}: changes unknown world value "${f.text}".`);
+    }
+    for (const c of e.conditions || []) {
+      if ((c.type === 'flag' || c.type === 'world_value') && !worldNames.has(c.name))
+        out.push(`Event ${e.id}: condition uses unknown world value "${c.name}".`);
+      if (c.type === 'quest_completed' && !qIds.has(c.name))
+        out.push(`Event ${e.id}: completion condition uses unknown quest "${c.name}".`);
     }
   }
   return out;
@@ -858,7 +960,7 @@ function renderInspector() {
   if (!sel) {
     box.append(h('p', { class: 'muted' },
       'Select a quest, event, or flag. Drag from the right port of one node to the left port of another to link them. ' +
-      'Events set flags, flags gate quests, and quests and events trigger events. Click a line and press Delete to remove a link.'));
+      'Quest completion effects trigger on completion. Connect quests to gate availability with the built-in completed flag, or connect completion effects to events. Click a line and press Delete to remove a link.'));
     return;
   }
 
@@ -920,8 +1022,12 @@ function questInspector(q) {
     h('h3', {}, 'Objectives (in order)'),
     ...(q.objectives || []).map((o, i) => objectiveRow(q, o, i)),
     h('button', { onclick: () => { (q.objectives ||= []).push({ type: 'reach_planet', planet: '' }); afterStructure(); } }, '+ Objective'),
-    h('h3', {}, 'Completion triggers (drawn from arrows)'),
-    h('div', { class: 'link' }, q.completionEvents.length ? q.completionEvents.join(', ') : 'None'),
+    h('h3', {}, 'Completion flag'),
+    h('div', { class: 'link' }, completedFlagName(q.id)),
+    h('div', { class: 'muted' }, 'This built-in flag is not a chart node. Connect from this quest to gate another block on completion.'),
+    h('h3', {}, 'Completion effects'),
+    ...(q.completionEffects || []).map((effect, i) => effectRow(q, effect, i, q.completionEffects)),
+    h('button', { onclick: () => { q.completionEffects.push({ type: 'give_money', text: '', amount: 0, op: '' }); afterStructure(); } }, '+ Effect'),
     h('h3', {}, 'Links'),
     linkSummary(`q:${q.id}`)
   );
@@ -986,7 +1092,7 @@ function eventInspector(e) {
 function conditionRow(owner, c, i) {
   const remove = () => { owner.conditions.splice(i, 1); afterStructure(); };
   const typeSel = select([
-    ['flag', 'Flag'], ['world_value', 'Variable'], ['min_credits', 'Credits']
+    ['flag', 'Flag'], ['world_value', 'Variable'], ['min_credits', 'Credits'], ['quest_completed', 'Quest completed']
   ], c.type, v => { c.type = v; }, true);
 
   const head = h('div', { class: 'condHead' },
@@ -1010,6 +1116,12 @@ function conditionRow(owner, c, i) {
       h('div', { class: 'row' },
         field('Operator', select(OPS.map(o => [o, o]), c.op || '>=', v => { c.op = v; })),
         field('Value', numberInput(c.value, v => { c.value = v; }))));
+  } else if (c.type === 'quest_completed') {
+    kind = 'quest';
+    body = h('div', { class: 'condBody' },
+      field('Quest', questSelect(c.name, v => { c.name = v; })),
+      field('State', select([['true', 'is completed'], ['false', 'is not completed']], String(!!c.expected),
+        v => { c.expected = v === 'true'; })));
   } else {
     kind = 'credits';
     body = h('div', { class: 'condBody' },
@@ -1110,7 +1222,8 @@ window.addEventListener('pointermove', e => {
     const w = toWorld(e);
     tempG.innerHTML = '';
     const sx = drag.branch ? a.x + NW / 2 : a.x + NW;
-    const sy = drag.branch ? a.y + NH : a.y + NH / 2;
+    const height = nodeHeight(nodeById(drag.from));
+    const sy = drag.branch ? a.y + height : a.y + height / 2;
     tempG.append(svgEl('path', { d: `M${sx},${sy} L${w.x},${w.y}`, class: 'temp' }));
   }
 });
@@ -1157,11 +1270,11 @@ window.addEventListener('keydown', e => {
 });
 
 function fitView() {
-  const ns = allNodes().map(n => pos(n.id));
+  const ns = allNodes();
   const r = svgRoot.getBoundingClientRect();
   if (!ns.length) { view = { x: 40, y: 40, k: 1 }; applyView(); return; }
-  const minX = Math.min(...ns.map(p => p.x)), maxX = Math.max(...ns.map(p => p.x)) + NW;
-  const minY = Math.min(...ns.map(p => p.y)), maxY = Math.max(...ns.map(p => p.y)) + NH;
+  const minX = Math.min(...ns.map(n => pos(n.id).x)), maxX = Math.max(...ns.map(n => pos(n.id).x)) + NW;
+  const minY = Math.min(...ns.map(n => pos(n.id).y)), maxY = Math.max(...ns.map(n => pos(n.id).y + nodeHeight(n)));
   const k = Math.max(0.3, Math.min(1.5, (r.width - 80) / (maxX - minX), (r.height - 80) / (maxY - minY)));
   view.k = k;
   view.x = (r.width - (maxX - minX) * k) / 2 - minX * k;
@@ -1285,11 +1398,7 @@ function renderMap() {
 
 // Switch to the flow view and select a node
 function showInFlow(nodeId) {
-  if (dialogueMode) { dialogueMode = false; $('#btnDialogue').textContent = 'Dialogue view'; }
-  mapMode = false;
-  $('#canvas').classList.remove('hidden');
-  $('#mapSvg').classList.add('hidden');
-  $('#btnMapView').textContent = 'Map view';
+  activateEditorView('flow');
   sel = { type: 'node', id: nodeId };
   renderAll();
 }
@@ -1387,7 +1496,7 @@ function autoLayout() {
   // Rows keep their relative order, so nodes still line up with their inputs.
   const usedRows = [...new Set(Object.values(rowOf))].sort((a, b) => a - b);
   const rank = Object.fromEntries(usedRows.map((r, i) => [r, i]));
-  Object.keys(next).forEach(id => { next[id].y = 60 + rank[rowOf[id]] * 100; });
+  Object.keys(next).forEach(id => { next[id].y = 60 + rank[rowOf[id]] * 120; });
 
   layout = { ...Object.fromEntries(Object.entries(layout).filter(([k]) => k.startsWith('d:'))), ...next };
 }
@@ -1404,7 +1513,11 @@ function loadBundle(obj, keepLayout = false) {
   data.worldVariables = (obj.worldVariables || []).map(v => ({ name: v.name || '', type: v.type || 'float', defaultValue: v.defaultValue ?? 0 }));
   data.quests = (obj.quests || []).map(q => ({
     id: q.id || '', title: q.title || '', description: q.description || '',
-    planets: q.planets || [], completionEvents: q.completionEvents || [], conditions: q.conditions || [],
+    planets: q.planets || [],
+    completionEffects: (q.completionEffects || (q.completionEvents || []).map(id => ({
+      type: 'trigger_event', text: id, amount: 0, op: ''
+    }))).map(effect => ({ ...effect })),
+    conditions: q.conditions || [],
     objectives: q.objectives || []
   }));
   data.events = (obj.events || []).map(e => ({ id: e.id || '', title: e.title || '', effects: e.effects || [], elseEffects: e.elseEffects || [], conditions: e.conditions || [] }));
@@ -1449,7 +1562,9 @@ function buildExport() {
     worldVariables: data.worldVariables.map(v => ({ name: v.name, type: v.type, defaultValue: Number(v.defaultValue) || 0 })),
     quests: data.quests.map(q => ({
       id: q.id, title: q.title, description: q.description,
-      planets: q.planets, completionEvents: q.completionEvents,
+      planets: q.planets,
+      completionEvents: q.completionEffects.filter(effect => effect.type === 'trigger_event').map(effect => effect.text),
+      completionEffects: q.completionEffects.map(cleanEffect),
       conditions: q.conditions.map(cleanCondition),
       objectives: (q.objectives || []).map(cleanObjective)
     })),
@@ -1514,14 +1629,9 @@ $('#btnExport').onclick = () => {
 };
 
 $('#btnFit').onclick = fitView;
-$('#btnMapView').onclick = () => {
-  if (dialogueMode) setDialogueView(false);
-  mapMode = !mapMode;
-  $('#canvas').classList.toggle('hidden', mapMode);
-  $('#mapSvg').classList.toggle('hidden', !mapMode);
-  $('#btnMapView').textContent = mapMode ? 'Flow view' : 'Map view';
-  renderAll();
-};
+$('#tabFlow').onclick = () => setEditorView('flow');
+$('#tabMap').onclick = () => setEditorView('map');
+$('#tabDialogue').onclick = () => setEditorView('dialogue');
 $('#mapSvg').addEventListener('click', e => {
   const g = e.target.closest('.mapPlanet');
   const line = e.target.closest('[data-quest]');
@@ -1669,8 +1779,8 @@ function serializeDialogue(m) {
 function currentDialogue() { return data.dialogues[dlgIndex] || null; }
 
 // Switching views re-reads the script, so text edits made in script view show in the flowchart
-function toggleScript() {
-  dlgScript = !dlgScript;
+function setDialogueScript(on) {
+  dlgScript = on;
   dlgModel = null;
   renderAll();
 }
@@ -1889,22 +1999,22 @@ function blockCard(b, bi) {
 
 // renderDialogue is defined in the flowchart section below
 
-function setDialogueView(on) {
-  dialogueMode = on;
-  if (on) {
-    mapMode = false;
-    $('#canvas').classList.add('hidden');
-    $('#mapSvg').classList.add('hidden');
-    $('#btnMapView').textContent = 'Map view';
-  } else {
-    $('#canvas').classList.remove('hidden');
-    $('#btnDialogue').textContent = 'Dialogue view';
-  }
-  $('#btnDialogue').textContent = on ? 'Flow view' : 'Dialogue view';
-  renderAll();
+function activateEditorView(mode) {
+  mapMode = mode === 'map';
+  dialogueMode = mode === 'dialogue';
+  $('#canvas').classList.toggle('hidden', mapMode || dialogueMode);
+  $('#mapSvg').classList.toggle('hidden', !mapMode);
+  $('#dialogueView').classList.toggle('hidden', !dialogueMode);
+  $('#tabFlow').setAttribute('aria-selected', String(mode === 'flow'));
+  $('#tabMap').setAttribute('aria-selected', String(mode === 'map'));
+  $('#tabDialogue').setAttribute('aria-selected', String(mode === 'dialogue'));
 }
 
-$('#btnDialogue').onclick = () => setDialogueView(!dialogueMode);
+function setEditorView(mode) {
+  const changed = mapMode !== (mode === 'map') || dialogueMode !== (mode === 'dialogue');
+  activateEditorView(mode);
+  if (changed) renderAll();
+}
 
 // ── Dialogue flowchart ────────────────────────────
 // Each block is a node. Arrows are jumps (goto), queues, condition branches, and choices.
@@ -2152,8 +2262,18 @@ function renderDialogue() {
       scheduleSave(); renderAll();
     } }, 'Delete') : null,
     d ? h('button', { onclick: () => { autoLayoutDialogue(); scheduleSave(); renderAll(); } }, 'Auto-layout') : null,
-    d ? h('button', { onclick: toggleScript }, dlgScript ? 'Flowchart view' : 'Script view') : null,
-    d && !dlgScript ? h('button', { onclick: () => { fitDlg(); } }, 'Fit') : null,
+    d ? h('div', { class: 'dlgTabs viewTabs', role: 'tablist', 'aria-label': 'Dialogue views' },
+      h('button', {
+        class: 'viewTab', type: 'button', role: 'tab',
+        'aria-selected': String(!dlgScript && !dlgError), disabled: !!dlgError,
+        onclick: () => setDialogueScript(false)
+      }, 'Flowchart'),
+      h('button', {
+        class: 'viewTab', type: 'button', role: 'tab',
+        'aria-selected': String(dlgScript || !!dlgError),
+        onclick: () => setDialogueScript(true)
+      }, 'Script')) : null,
+    d && !dlgScript && !dlgError ? h('button', { onclick: () => { fitDlg(); } }, 'Fit') : null,
     h('span', { class: 'dlgMini' }, probs.length ? `${probs.length} problem(s)` : 'No problems')));
 
   if (!d) {
@@ -2203,7 +2323,6 @@ function renderDialogue() {
       { label: 'New dialogue', action: newDialogue },
       { label: 'Auto-layout', action: () => { autoLayoutDialogue(); scheduleSave(); renderAll(); } },
       { label: 'Fit view', action: () => fitDlg() },
-      { label: dlgScript ? 'Flowchart view' : 'Script view', action: toggleScript }
     ]);
   });
   svg.innerHTML = `<defs>
