@@ -782,6 +782,11 @@ function renderNodes() {
   }
 }
 
+// Quest nodes are taller, to fit their completion details
+function nodeHeight(node) {
+  return node && node.kind === 'quest' ? NH : NH;
+}
+
 function trunc(s, n) { return s.length > n ? s.slice(0, n - 1) + '…' : s; }
 
 function problems() {
