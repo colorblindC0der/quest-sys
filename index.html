@@ -1097,6 +1097,11 @@ function selectItem(s) {
 }
 
 svgRoot.addEventListener('pointerdown', e => {
+  if (e.button === 1 || e.button === 2) {
+    // Middle or right button: pan the view. A right-click without movement opens the menu on release.
+    drag = { type: 'pan', sx: e.clientX, sy: e.clientY, vx: view.x, vy: view.y, moved: false, aux: true };
+    return;
+  }
   if (e.button !== 0) return;
   startLongPress(e);
   const w = toWorld(e);
@@ -1139,6 +1144,7 @@ svgRoot.addEventListener('pointerdown', e => {
 window.addEventListener('pointermove', e => {
   if (!drag) return;
   if (drag.type === 'pan') {
+    if (Math.hypot(e.clientX - drag.sx, e.clientY - drag.sy) > 4) drag.moved = true;
     view.x = drag.vx + (e.clientX - drag.sx);
     view.y = drag.vy + (e.clientY - drag.sy);
     applyView();
@@ -1169,6 +1175,7 @@ window.addEventListener('pointerup', e => {
   const d = drag;
   drag = null;
   if (!d) return;
+  if (d.aux && !d.moved) openFlowMenu(e.clientX, e.clientY);
   if (d.type === 'link') {
     tempG.innerHTML = '';
     const target = document.elementFromPoint(e.clientX, e.clientY)?.closest?.('.node');
@@ -1208,17 +1215,25 @@ svgRoot.addEventListener('wheel', e => {
   applyView();
 }, { passive: false });
 
-svgRoot.addEventListener('contextmenu', e => {
-  e.preventDefault();
-  const w = toWorld(e);
-  showCtxMenu(e.clientX, e.clientY, [
+function openFlowMenu(clientX, clientY) {
+  const w = toWorld({ clientX, clientY });
+  showCtxMenu(clientX, clientY, [
     { label: 'New quest here', action: () => createNode('quest', w) },
     { label: 'New event here', action: () => createNode('event', w) },
     { label: 'New flag here', action: () => createFlag(w) },
     { label: 'Auto-layout', action: () => { autoLayout(); renderAll(); fitView(); } },
     { label: 'Fit view', action: fitView }
   ]);
+}
+
+svgRoot.addEventListener('contextmenu', e => {
+  e.preventDefault();
+  // Real right-clicks open the menu on release (so a right-drag can pan). A long press on touch
+  // sends a synthetic contextmenu event, which opens it here.
+  if (!e.isTrusted) openFlowMenu(e.clientX, e.clientY);
 });
+
+svgRoot.addEventListener('mousedown', e => { if (e.button === 1) e.preventDefault(); });
 
 window.addEventListener('keydown', e => {
   if (['INPUT', 'TEXTAREA', 'SELECT'].includes(document.activeElement.tagName)) return;
