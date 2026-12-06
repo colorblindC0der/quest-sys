@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Quest Editor</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#07111d;color:#c4d8ea;font:14px system-ui,sans-serif}
+main{max-width:720px;margin:48px auto;padding:0 20px}
+h1{color:#dfeeff;font-size:22px;margin:0 0 4px}
+.sub{color:#7f9bb8;margin-bottom:28px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:640px){.cards{grid-template-columns:1fr}}
+.card{background:#0b1828;border:1px solid #1d3550;border-radius:8px;padding:18px}
+.card h2{color:#dfeeff;font-size:15px;margin:0 0 12px}
+label{display:block;color:#7f9bb8;font-size:12px;margin-bottom:4px}
+input{width:100%;background:#07111d;color:#dfeeff;border:1px solid #2a4a6a;border-radius:4px;padding:8px;font:inherit;margin-bottom:12px}
+input.code{text-transform:uppercase;letter-spacing:.15em}
+button{width:100%;background:#14304d;color:#dfeeff;border:1px solid #2a4a6a;border-radius:4px;padding:9px;font:inherit;cursor:pointer}
+button:hover{background:#1c4066}
+button:disabled{opacity:.5;cursor:default}
+#message{margin-top:20px;min-height:20px}
+#message.ok{color:#7ee08a}
+#message.error{color:#ff8a65}
+</style>
+</head>
+<body>
+<main>
+  <h1>Quest Editor</h1>
+  <div class="sub">Create a shared board, or join one with its code.</div>
+
+  <div class="cards">
+    <section class="card">
+      <h2>Create a board</h2>
+      <label for="newName">Board name</label>
+      <input id="newName" type="text" maxlength="60" placeholder="e.g. Outer Union campaign">
+      <button id="createBtn">Create board</button>
+    </section>
+
+    <section class="card">
+      <h2>Join a board</h2>
+      <label for="joinCode">Board code</label>
+      <input id="joinCode" class="code" type="text" maxlength="6" placeholder="ABC123">
+      <button id="joinBtn">Join board</button>
+    </section>
+  </div>
+
+  <div id="message"></div>
+</main>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/entry.js"></script>
+</body>
+</html>
