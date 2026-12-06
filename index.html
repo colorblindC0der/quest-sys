@@ -2,75 +2,54 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<title>Quest Flow Editor</title>
-<link rel="stylesheet" href="css/editor.css">
+<title>Quest Editor</title>
+<style>
+*{box-sizing:border-box}
+html,body{margin:0;min-height:100%;background:#07111d;color:#c4d8ea;font:14px system-ui,sans-serif}
+main{max-width:720px;margin:48px auto;padding:0 20px}
+h1{color:#dfeeff;font-size:22px;margin:0 0 4px}
+.sub{color:#7f9bb8;margin-bottom:28px}
+.cards{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:640px){.cards{grid-template-columns:1fr}}
+.card{background:#0b1828;border:1px solid #1d3550;border-radius:8px;padding:18px}
+.card h2{color:#dfeeff;font-size:15px;margin:0 0 12px}
+label{display:block;color:#7f9bb8;font-size:12px;margin-bottom:4px}
+input{width:100%;background:#07111d;color:#dfeeff;border:1px solid #2a4a6a;border-radius:4px;padding:8px;font:inherit;margin-bottom:12px}
+input.code{text-transform:uppercase;letter-spacing:.15em}
+button{width:100%;background:#14304d;color:#dfeeff;border:1px solid #2a4a6a;border-radius:4px;padding:9px;font:inherit;cursor:pointer}
+button:hover{background:#1c4066}
+button:disabled{opacity:.5;cursor:default}
+#message{margin-top:20px;min-height:20px}
+#message.ok{color:#7ee08a}
+#message.error{color:#ff8a65}
+</style>
 </head>
 <body>
-<header>
-  <strong>Quest Flow</strong>
-  <button id="btnFit">Fit</button>
-  <button id="btnBox" type="button">Box select</button>
-  <button id="btnLayout">Auto-layout</button>
-  <button id="btnMapView">Map view</button>
-  <button id="btnDialogue">Dialogue view</button>
-  <button id="btnImport">Import JSON</button>
-  <button id="btnExport">Export JSON</button>
-  <input type="file" id="fileInput" accept=".json" hidden>
-  <span id="status"></span>
-</header>
 <main>
-  <aside id="left">
-    <h3 id="factionsHeader" class="collapsible">▾ Factions</h3>
-    <div id="factionsSection">
-      <div id="factionList"></div>
-      <button id="btnAddFaction">+ Faction</button>
-    </div>
+  <h1>Quest Editor</h1>
+  <div class="sub">Create a shared board, or join one with its code.</div>
 
-    <h3 id="regionsHeader" class="collapsible">▾ Regions</h3>
-    <div id="regionsSection">
-      <div id="regionList"></div>
-      <button id="btnAddRegion">+ Region</button>
-    </div>
+  <div class="cards">
+    <section class="card">
+      <h2>Create a board</h2>
+      <label for="newName">Board name</label>
+      <input id="newName" type="text" maxlength="60" placeholder="e.g. Outer Union campaign">
+      <button id="createBtn">Create board</button>
+    </section>
 
-    <h3 id="planetsHeader" class="collapsible">▾ Planets</h3>
-    <div id="planetsSection">
-      <div id="planetList"></div>
-      <button id="btnAddPlanet">+ Planet</button>
-    </div>
-
-    <h3 id="worldHeader" class="collapsible">▾ World values</h3>
-    <div id="worldSection">
-      <div id="worldList"></div>
-      <button id="btnAddWorld">+ Value</button>
-    </div>
-
-    <h3>Problems</h3>
-    <div id="problems"></div>
-    <datalist id="planetNames"></datalist>
-  </aside>
-  <div id="canvasWrap">
-    <svg id="canvas">
-      <defs>
-        <marker id="m-ev-ev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5fd3e6"/></marker>
-        <marker id="m-ev-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e6b44a"/></marker>
-        <marker id="m-q-ev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7ee08a"/></marker>
-        <marker id="m-ev-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d58cff"/></marker>
-        <marker id="m-f-e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9fe0ff"/></marker>
-        <marker id="m-f-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff9ad5"/></marker>
-      </defs>
-      <g id="viewport"><g id="edges"></g><g id="nodes"></g><g id="temp"></g></g>
-    </svg>
-    <svg id="mapSvg" class="hidden"></svg>
-    <div id="dialogueView" class="hidden"></div>
+    <section class="card">
+      <h2>Join a board</h2>
+      <label for="joinCode">Board code</label>
+      <input id="joinCode" class="code" type="text" maxlength="6" placeholder="ABC123">
+      <button id="joinBtn">Join board</button>
+    </section>
   </div>
-  <aside id="right"><div id="inspector"></div></aside>
+
+  <div id="message"></div>
 </main>
-<script src="js/core.js"></script>
-<script src="js/sidebar.js"></script>
-<script src="js/flow.js"></script>
-<script src="js/io.js"></script>
-<script src="js/dialogue.js"></script>
-<script src="js/touch.js"></script>
-<script src="js/start.js"></script>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="js/config.js"></script>
+<script src="js/entry.js"></script>
 </body>
 </html>

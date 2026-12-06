@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Quest Flow Editor</title>
+<link rel="stylesheet" href="css/editor.css">
+</head>
+<body>
+<header>
+  <strong>Quest Flow</strong>
+  <button id="btnFit">Fit</button>
+  <button id="btnBox" type="button">Box select</button>
+  <button id="btnLayout">Auto-layout</button>
+  <button id="btnMapView">Map view</button>
+  <button id="btnDialogue">Dialogue view</button>
+  <button id="btnImport">Import JSON</button>
+  <button id="btnExport">Export JSON</button>
+  <input type="file" id="fileInput" accept=".json" hidden>
+  <span id="status"></span>
+</header>
+<main>
+  <aside id="left">
+    <h3 id="factionsHeader" class="collapsible">▾ Factions</h3>
+    <div id="factionsSection">
+      <div id="factionList"></div>
+      <button id="btnAddFaction">+ Faction</button>
+    </div>
+
+    <h3 id="regionsHeader" class="collapsible">▾ Regions</h3>
+    <div id="regionsSection">
+      <div id="regionList"></div>
+      <button id="btnAddRegion">+ Region</button>
+    </div>
+
+    <h3 id="planetsHeader" class="collapsible">▾ Planets</h3>
+    <div id="planetsSection">
+      <div id="planetList"></div>
+      <button id="btnAddPlanet">+ Planet</button>
+    </div>
+
+    <h3 id="worldHeader" class="collapsible">▾ World values</h3>
+    <div id="worldSection">
+      <div id="worldList"></div>
+      <button id="btnAddWorld">+ Value</button>
+    </div>
+
+    <h3>Problems</h3>
+    <div id="problems"></div>
+    <datalist id="planetNames"></datalist>
+  </aside>
+  <div id="canvasWrap">
+    <svg id="canvas">
+      <defs>
+        <marker id="m-ev-ev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#5fd3e6"/></marker>
+        <marker id="m-ev-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#e6b44a"/></marker>
+        <marker id="m-q-ev" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#7ee08a"/></marker>
+        <marker id="m-ev-f" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#d58cff"/></marker>
+        <marker id="m-f-e" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#9fe0ff"/></marker>
+        <marker id="m-f-q" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0,0 L10,5 L0,10 z" fill="#ff9ad5"/></marker>
+      </defs>
+      <g id="viewport"><g id="edges"></g><g id="nodes"></g><g id="temp"></g></g>
+    </svg>
+    <svg id="mapSvg" class="hidden"></svg>
+    <div id="dialogueView" class="hidden"></div>
+  </div>
+  <aside id="right"><div id="inspector"></div></aside>
+</main>
+<script src="js/core.js"></script>
+<script src="js/sidebar.js"></script>
+<script src="js/flow.js"></script>
+<script src="js/io.js"></script>
+<script src="js/dialogue.js"></script>
+<script src="js/touch.js"></script>
+<script src="js/start.js"></script>
+</body>
+</html>
