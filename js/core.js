@@ -1,7 +1,7 @@
 // ── Constants ─────────────────────────────────────
 const NW = 200, NH = 64;
 const EFFECT_TYPES = ['add_quest','give_money','trigger_map_change','trigger_dialogue','trigger_event','execute_event_id','set_world_flag','change_world_value'];
-const COND_TYPES = ['world_value','flag','min_credits'];
+const COND_TYPES = ['world_value','flag','min_credits','quest_completed'];
 const OPS = ['=','!=','>','<','>=','<='];
 const WORLD_TYPES = ['float','int','flag'];
 const WORLD_OPS = ['set','add','subtract','multiply','divide'];
@@ -194,22 +194,52 @@ function deriveEdges() {
     for (const c of q.conditions || [])
       if (c.type === 'flag' && nodeById('f:' + c.name))
         edges.push({ kind: 'f-q', from: 'f:' + c.name, to: 'q:' + q.id });
-    for (const id of q.completionEvents || [])
-      if (eventById(id)) edges.push({ kind: 'q-e', from: 'q:' + q.id, to: 'e:' + id });
+    for (const c of q.conditions || [])
+      if (c.type === 'quest_completed' && questById(c.name))
+        edges.push({ kind: 'q-q', from: 'q:' + c.name, to: 'q:' + q.id, expected: !!c.expected });
+    for (const f of q.completionEffects || []) {
+      if (f.type === 'trigger_event' && eventById(f.text))
+        edges.push({ kind: 'q-e', from: 'q:' + q.id, to: 'e:' + f.text });
+      if (f.type === 'set_world_flag' && nodeById('f:' + f.text))
+        edges.push({ kind: 'q-f', from: 'q:' + q.id, to: 'f:' + f.text });
+    }
   }
+  for (const e of data.events)
+    for (const c of e.conditions || [])
+      if (c.type === 'quest_completed' && questById(c.name) &&
+          (!questById(c.name).completionEffects.some(f => f.type === 'trigger_event' && f.text === e.id) || !c.expected))
+        edges.push({ kind: 'q-e', from: 'q:' + c.name, to: 'e:' + e.id, expected: !!c.expected });
   return edges;
 }
 
-function edgeKey(e) { return [e.kind, e.from, e.to, e.flag || '', e.branch || ''].join('|'); }
+function edgeKey(e) { return [e.kind, e.from, e.to, e.flag || '', e.branch || '', e.expected ?? ''].join('|'); }
 
 function describeEdge(e) {
   const a = e.from.slice(2), b = e.to.slice(2);
   const prefix = e.branch === 'else' ? 'If conditions fail, ' : '';
   if (e.kind === 'ev-ev') return `${prefix}event ${a} triggers event ${b}.`;
   if (e.kind === 'ev-f') return `${prefix}event ${a} sets flag ${b}.`;
+  if (e.kind === 'q-f') return `Quest ${a} sets flag ${b} on completion.`;
   if (e.kind === 'f-e') return `Flag ${a} gates event ${b}.`;
   if (e.kind === 'f-q') return `Flag ${a} is required by quest ${b}.`;
+  if (e.kind === 'q-q') return `Quest ${a} must be ${e.expected ? 'completed' : 'incomplete'} before quest ${b}.`;
+  if (e.kind === 'q-e' && e.expected !== undefined)
+    return `Event ${b} requires quest ${a} to be ${e.expected ? 'completed' : 'incomplete'}.`;
   return `Quest ${a} triggers event ${b} on completion.`;
+}
+
+function completedFlagName(questId) {
+  return `completed_${questId}`;
+}
+
+function completionEffectLabel(effect) {
+  if (effect.type === 'trigger_event') return `Event ${effect.text}`;
+  if (effect.type === 'set_world_flag') return `Flag ${effect.text}`;
+  return effect.type.replace(/_/g, ' ');
+}
+
+function nodeHeight(node) {
+  return node && node.kind === 'quest' ? NH + 36 : NH;
 }
 
 // ── Link creation and removal ─────────────────────
@@ -233,7 +263,11 @@ function createLink(fromId, toId, branch) {
     return;
   }
 
-  const allowed = { 'event>event': 1, 'event>flag': 1, 'event>quest': 1, 'flag>quest': 1, 'flag>event': 1, 'quest>event': 1 };
+  const allowed = {
+    'event>event': 1, 'event>flag': 1, 'event>quest': 1,
+    'flag>quest': 1, 'flag>event': 1, 'quest>event': 1,
+    'quest>quest': 1, 'quest>flag': 1
+  };
   if (!allowed[a.kind + '>' + b.kind]) return setStatus(`${a.kind} cannot link to ${b.kind}.`);
 
   if (a.kind === 'event' && b.kind === 'event') {
@@ -260,8 +294,22 @@ function createLink(fromId, toId, branch) {
     b.ref.conditions ||= [];
     if (!b.ref.conditions.some(c => c.type === 'flag' && c.name === name))
       b.ref.conditions.push({ type: 'flag', name, expected: true, op: '', value: 0 });
+  } else if (a.kind === 'quest' && b.kind === 'event') {
+    a.ref.completionEffects ||= [];
+    if (!a.ref.completionEffects.some(f => f.type === 'trigger_event' && f.text === b.ref.id))
+      a.ref.completionEffects.push({ type: 'trigger_event', text: b.ref.id, amount: 0, op: '' });
+  } else if (a.kind === 'quest' && b.kind === 'quest') {
+    if (a.ref.id === b.ref.id) return setStatus('A quest cannot gate itself.');
+    const condition = b.ref.conditions.find(c => c.type === 'quest_completed' && c.name === a.ref.id);
+    if (condition) condition.expected = true;
+    else
+      b.ref.conditions.push({ type: 'quest_completed', name: a.ref.id, expected: true, op: '', value: 0 });
+  } else if (a.kind === 'quest' && b.kind === 'flag') {
+    a.ref.completionEffects ||= [];
+    if (!a.ref.completionEffects.some(f => f.type === 'set_world_flag' && f.text === b.ref.name))
+      a.ref.completionEffects.push({ type: 'set_world_flag', text: b.ref.name, amount: 1, op: '' });
   } else {
-    if (!a.ref.completionEvents.includes(b.ref.id)) a.ref.completionEvents.push(b.ref.id);
+    return setStatus(`${a.kind} cannot link to ${b.kind}.`);
   }
   afterStructure();
 }
@@ -283,9 +331,22 @@ function removeLink(edge) {
   } else if (edge.kind === 'f-q') {
     const q = questById(b);
     q.conditions = q.conditions.filter(c => !(c.type === 'flag' && c.name === a));
-  } else {
+  } else if (edge.kind === 'q-q') {
+    const q = questById(b);
+    q.conditions = q.conditions.filter(c => !(c.type === 'quest_completed' && c.name === a));
+  } else if (edge.kind === 'q-f') {
     const q = questById(a);
-    q.completionEvents = q.completionEvents.filter(id => id !== b);
+    q.completionEffects = q.completionEffects.filter(f => !(f.type === 'set_world_flag' && f.text === b));
+  } else if (edge.kind === 'q-e') {
+    if (edge.expected !== undefined) {
+      const event = eventById(b);
+      if (event) event.conditions = event.conditions.filter(c => !(c.type === 'quest_completed' && c.name === a));
+    } else {
+      const q = questById(a);
+      q.completionEffects = q.completionEffects.filter(f => !(f.type === 'trigger_event' && f.text === b));
+    }
+  } else {
+    return;
   }
 }
 
@@ -296,7 +357,7 @@ function createNode(kind, at = null) {
   if (!/^[A-Za-z0-9_]+$/.test(id)) return setStatus('Invalid id.');
   if (nodeById((kind === 'quest' ? 'q:' : 'e:') + id)) return setStatus('That id already exists.');
 
-  if (kind === 'quest') data.quests.push({ id, title: id, description: '', planets: [], completionEvents: [], conditions: [] });
+  if (kind === 'quest') data.quests.push({ id, title: id, description: '', planets: [], completionEffects: [], conditions: [] });
   else data.events.push({ id, title: id, effects: [], elseEffects: [], conditions: [] });
 
   if (at) layout[(kind === 'quest' ? 'q:' : 'e:') + id] = { x: at.x, y: at.y };
@@ -313,7 +374,10 @@ function removeNode(n) {
       e.elseEffects = (e.elseEffects || []).filter(f => !(f.type === 'set_world_flag' && f.text === name));
       e.conditions = (e.conditions || []).filter(c => !(c.type === 'flag' && c.name === name));
     }
-    for (const q of data.quests) q.conditions = q.conditions.filter(c => !(c.type === 'flag' && c.name === name));
+    for (const q of data.quests) {
+      q.conditions = q.conditions.filter(c => !(c.type === 'flag' && c.name === name));
+      q.completionEffects = q.completionEffects.filter(f => !(f.type === 'set_world_flag' && f.text === name));
+    }
   } else if (n.kind === 'event') {
     const id = n.ref.id;
     data.events = data.events.filter(e => e.id !== id);
@@ -321,10 +385,12 @@ function removeNode(n) {
       e.effects = e.effects.filter(f => !(f.type === 'trigger_event' && f.text === id));
       e.elseEffects = (e.elseEffects || []).filter(f => !(f.type === 'trigger_event' && f.text === id));
     }
-    for (const q of data.quests) q.completionEvents = q.completionEvents.filter(x => x !== id);
+    for (const q of data.quests) q.completionEffects = q.completionEffects.filter(f => !(f.type === 'trigger_event' && f.text === id));
   } else {
     const id = n.ref.id;
     data.quests = data.quests.filter(q => q.id !== id);
+    for (const q of data.quests) q.conditions = q.conditions.filter(c => !(c.type === 'quest_completed' && c.name === id));
+    for (const e of data.events) e.conditions = e.conditions.filter(c => !(c.type === 'quest_completed' && c.name === id));
   }
   delete layout[n.id];
 }

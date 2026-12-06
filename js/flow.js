@@ -20,11 +20,13 @@ function applyView() {
   viewportG.setAttribute('transform', `translate(${view.x},${view.y}) scale(${view.k})`);
 }
 
-function edgePath(a, b, fromBottom = false) {
+function edgePath(fromId, toId, fromBottom = false) {
   // Normal links leave the right port; else links leave the bottom port of a condition block
+  const a = pos(fromId), b = pos(toId);
+  const aHeight = nodeHeight(nodeById(fromId)), bHeight = nodeHeight(nodeById(toId));
   const x1 = fromBottom ? a.x + NW / 2 : a.x + NW;
-  const y1 = fromBottom ? a.y + NH : a.y + NH / 2;
-  const x2 = b.x, y2 = b.y + NH / 2;
+  const y1 = fromBottom ? a.y + aHeight : a.y + aHeight / 2;
+  const x2 = b.x, y2 = b.y + bHeight / 2;
   const dx = Math.max(60, Math.abs(x2 - x1) / 2);
   const dy = fromBottom ? Math.max(60, Math.abs(y2 - y1) / 2) : 0;
   return `M${x1},${y1} C${x1},${y1 + dy} ${x2 - dx},${y2} ${x2},${y2}`;
@@ -34,7 +36,7 @@ function renderEdges() {
   edgesG.innerHTML = '';
   for (const e of deriveEdges()) {
     if (!nodeById(e.from) || !nodeById(e.to)) continue;
-    const d = edgePath(pos(e.from), pos(e.to), e.branch === 'else');
+    const d = edgePath(e.from, e.to, e.branch === 'else');
     const key = edgeKey(e);
     const isSel = sel && sel.type === 'edge' && sel.key === key;
     const g = svgEl('g', { class: `edge ${e.kind}${e.branch ? ' else' : ''}${isSel ? ' sel' : ''}` });
@@ -45,15 +47,15 @@ function renderEdges() {
 }
 
 // Quests are rounded rectangles. Events are hexagons.
-function nodeBody(kind, gate = false) {
+function nodeBody(kind, gate = false, height = NH) {
   if (kind === 'event' && gate) {
     const c = 12;
-    const pts = [[c, 0], [NW - c, 0], [NW, c], [NW, NH - c], [NW - c, NH], [c, NH], [0, NH - c], [0, c]]
+    const pts = [[c, 0], [NW - c, 0], [NW, c], [NW, height - c], [NW - c, height], [c, height], [0, height - c], [0, c]]
       .map(p => p.join(',')).join(' ');
     return svgEl('polygon', { points: pts, class: 'body' });
   }
   if (kind === 'event') {
-    const pts = [[16, 0], [NW - 16, 0], [NW, NH / 2], [NW - 16, NH], [16, NH], [0, NH / 2]]
+    const pts = [[16, 0], [NW - 16, 0], [NW, height / 2], [NW - 16, height], [16, height], [0, height / 2]]
       .map(p => p.join(',')).join(' ');
     return svgEl('polygon', { points: pts, class: 'body' });
   }
@@ -61,13 +63,14 @@ function nodeBody(kind, gate = false) {
     const pts = [[NW / 2, 0], [NW, NH / 2], [NW / 2, NH], [0, NH / 2]].map(p => p.join(',')).join(' ');
     return svgEl('polygon', { points: pts, class: 'body' });
   }
-  return svgEl('rect', { width: NW, height: NH, rx: 8, class: 'body' });
+  return svgEl('rect', { width: NW, height, rx: 8, class: 'body' });
 }
 
 function renderNodes() {
   nodesG.innerHTML = '';
   for (const n of allNodes()) {
     const p = pos(n.id);
+    const height = nodeHeight(n);
     const isSel = (sel && sel.type === 'node' && sel.id === n.id) || multiSel.has(n.id);
     const isFlag = n.kind === 'flag';
     const title = isFlag ? n.ref.name : (n.ref.title || n.ref.id);
@@ -79,20 +82,23 @@ function renderNodes() {
       transform: `translate(${p.x},${p.y})`,
       'data-id': n.id
     });
-    g.append(nodeBody(n.kind, n.kind === 'event' && (n.ref.conditions || []).length > 0));
+    g.append(nodeBody(n.kind, n.kind === 'event' && (n.ref.conditions || []).length > 0, height));
     g.append(svgEl('text', { x: ox, y: isFlag ? 26 : 24, class: 'title', 'text-anchor': anchor }, trunc(title, isFlag ? 18 : 24)));
     g.append(svgEl('text', { x: ox, y: isFlag ? 44 : 46, class: 'sub', 'text-anchor': anchor }, sub));
-    g.append(svgEl('circle', { cx: 0, cy: NH / 2, r: 7, class: 'port in' }));
-    g.append(svgEl('circle', { cx: NW, cy: NH / 2, r: 7, class: 'port out', 'data-port': n.id }));
+    if (n.kind === 'quest') {
+      const effects = n.ref.completionEffects || [];
+      const summary = effects.map(completionEffectLabel).join(', ') || '(none)';
+      g.append(svgEl('text', { x: 12, y: 68, class: 'sub' },
+        `Completed flag: ${trunc(completedFlagName(n.ref.id), 21)}`));
+      g.append(svgEl('text', { x: 12, y: 88, class: 'sub' },
+        `On complete: ${trunc(summary, 24)}`));
+    }
+    g.append(svgEl('circle', { cx: 0, cy: height / 2, r: 7, class: 'port in' }));
+    g.append(svgEl('circle', { cx: NW, cy: height / 2, r: 7, class: 'port out', 'data-port': n.id }));
     if (n.kind === 'event' && (n.ref.conditions || []).length)
-      g.append(svgEl('circle', { cx: NW / 2, cy: NH, r: 7, class: 'port else', 'data-else-port': n.id }));
+      g.append(svgEl('circle', { cx: NW / 2, cy: height, r: 7, class: 'port else', 'data-else-port': n.id }));
     nodesG.append(g);
   }
-}
-
-// Quest nodes are taller, to fit their completion details
-function nodeHeight(node) {
-  return node && node.kind === 'quest' ? NH : NH;
 }
 
 function trunc(s, n) { return s.length > n ? s.slice(0, n - 1) + '…' : s; }
@@ -131,8 +137,15 @@ function problems() {
     for (const c of q.conditions) {
       if ((c.type === 'flag' || c.type === 'world_value') && !worldNames.has(c.name))
         out.push(`Quest ${q.id}: unknown world value "${c.name}".`);
-      }
-    for (const id of q.completionEvents) if (!eIds.has(id)) out.push(`Quest ${q.id}: completion triggers unknown event "${id}".`);
+      if (c.type === 'quest_completed' && !qIds.has(c.name))
+        out.push(`Quest ${q.id}: completion condition uses unknown quest "${c.name}".`);
+    }
+    for (const f of q.completionEffects || []) {
+      if (f.type === 'trigger_event' && !eIds.has(f.text))
+        out.push(`Quest ${q.id}: completion triggers unknown event "${f.text}".`);
+      if (f.type === 'set_world_flag' && !worldNames.has(f.text))
+        out.push(`Quest ${q.id}: completion sets unknown world value "${f.text}".`);
+    }
     for (const o of q.objectives || []) {
       if (o.planet !== undefined && o.planet && !pNames.has(o.planet)) out.push(`Quest ${q.id}: objective uses unknown planet "${o.planet}".`);
       if (o.type === 'set_flag' && !worldNames.has(o.flag)) out.push(`Quest ${q.id}: objective uses unknown flag "${o.flag}".`);
@@ -149,8 +162,13 @@ function problems() {
       if (f.type === 'trigger_event' && !eIds.has(f.text)) out.push(`Event ${e.id}: triggers unknown event "${f.text}".`);
       if (f.type === 'set_world_flag' && !worldNames.has(f.text)) out.push(`Event ${e.id}: sets unknown world value "${f.text}".`);
       if (f.type === 'add_quest' && !qIds.has(f.text)) out.push(`Event ${e.id}: adds unknown quest "${f.text}".`);
-      for (const c of e.conditions || []) if ((c.type === 'flag' || c.type === 'world_value') && !worldNames.has(c.name)) out.push(`Event ${e.id}: condition uses unknown world value "${c.name}".`);
       if (f.type === 'change_world_value' && !worldNames.has(f.text)) out.push(`Event ${e.id}: changes unknown world value "${f.text}".`);
+    }
+    for (const c of e.conditions || []) {
+      if ((c.type === 'flag' || c.type === 'world_value') && !worldNames.has(c.name))
+        out.push(`Event ${e.id}: condition uses unknown world value "${c.name}".`);
+      if (c.type === 'quest_completed' && !qIds.has(c.name))
+        out.push(`Event ${e.id}: completion condition uses unknown quest "${c.name}".`);
     }
   }
   return out;
@@ -254,8 +272,12 @@ function questInspector(q) {
     h('h3', {}, 'Objectives (in order)'),
     ...(q.objectives || []).map((o, i) => objectiveRow(q, o, i)),
     h('button', { onclick: () => { (q.objectives ||= []).push({ type: 'reach_planet', planet: '' }); afterStructure(); } }, '+ Objective'),
-    h('h3', {}, 'Completion triggers (drawn from arrows)'),
-    h('div', { class: 'link' }, q.completionEvents.length ? q.completionEvents.join(', ') : 'None'),
+    h('h3', {}, 'Completion flag'),
+    h('div', { class: 'link' }, completedFlagName(q.id)),
+    h('div', { class: 'muted' }, 'This built-in flag is not a chart node. Connect from this quest to gate another block on completion.'),
+    h('h3', {}, 'Completion effects'),
+    ...(q.completionEffects || []).map((effect, i) => effectRow(q, effect, i, q.completionEffects)),
+    h('button', { onclick: () => { q.completionEffects.push({ type: 'give_money', text: '', amount: 0, op: '' }); afterStructure(); } }, '+ Effect'),
     h('h3', {}, 'Links'),
     linkSummary(`q:${q.id}`)
   );
@@ -320,7 +342,7 @@ function eventInspector(e) {
 function conditionRow(owner, c, i) {
   const remove = () => { owner.conditions.splice(i, 1); afterStructure(); };
   const typeSel = select([
-    ['flag', 'Flag'], ['world_value', 'Variable'], ['min_credits', 'Credits']
+    ['flag', 'Flag'], ['world_value', 'Variable'], ['min_credits', 'Credits'], ['quest_completed', 'Quest completed']
   ], c.type, v => { c.type = v; }, true);
 
   const head = h('div', { class: 'condHead' },
@@ -344,6 +366,12 @@ function conditionRow(owner, c, i) {
       h('div', { class: 'row' },
         field('Operator', select(OPS.map(o => [o, o]), c.op || '>=', v => { c.op = v; })),
         field('Value', numberInput(c.value, v => { c.value = v; }))));
+  } else if (c.type === 'quest_completed') {
+    kind = 'quest';
+    body = h('div', { class: 'condBody' },
+      field('Quest', questSelect(c.name, v => { c.name = v; })),
+      field('State', select([['true', 'is completed'], ['false', 'is not completed']], String(!!c.expected),
+        v => { c.expected = v === 'true'; })));
   } else {
     kind = 'credits';
     body = h('div', { class: 'condBody' },
@@ -563,11 +591,11 @@ window.addEventListener('keydown', e => {
 });
 
 function fitView() {
-  const ns = allNodes().map(n => pos(n.id));
+  const ns = allNodes();
   const r = svgRoot.getBoundingClientRect();
   if (!ns.length) { view = { x: 40, y: 40, k: 1 }; applyView(); return; }
-  const minX = Math.min(...ns.map(p => p.x)), maxX = Math.max(...ns.map(p => p.x)) + NW;
-  const minY = Math.min(...ns.map(p => p.y)), maxY = Math.max(...ns.map(p => p.y)) + NH;
+  const minX = Math.min(...ns.map(n => pos(n.id).x)), maxX = Math.max(...ns.map(n => pos(n.id).x)) + NW;
+  const minY = Math.min(...ns.map(n => pos(n.id).y)), maxY = Math.max(...ns.map(n => pos(n.id).y + nodeHeight(n)));
   const k = Math.max(0.3, Math.min(1.5, (r.width - 80) / (maxX - minX), (r.height - 80) / (maxY - minY)));
   view.k = k;
   view.x = (r.width - (maxX - minX) * k) / 2 - minX * k;

@@ -10,7 +10,11 @@ function loadBundle(obj, keepLayout = false) {
   data.worldVariables = (obj.worldVariables || []).map(v => ({ name: v.name || '', type: v.type || 'float', defaultValue: v.defaultValue ?? 0 }));
   data.quests = (obj.quests || []).map(q => ({
     id: q.id || '', title: q.title || '', description: q.description || '',
-    planets: q.planets || [], completionEvents: q.completionEvents || [], conditions: q.conditions || [],
+    planets: q.planets || [],
+    completionEffects: (q.completionEffects || (q.completionEvents || []).map(id => ({
+      type: 'trigger_event', text: id, amount: 0, op: ''
+    }))).map(effect => ({ ...effect })),
+    conditions: q.conditions || [],
     objectives: q.objectives || []
   }));
   data.events = (obj.events || []).map(e => ({ id: e.id || '', title: e.title || '', effects: e.effects || [], elseEffects: e.elseEffects || [], conditions: e.conditions || [] }));
@@ -55,7 +59,9 @@ function buildExport() {
     worldVariables: data.worldVariables.map(v => ({ name: v.name, type: v.type, defaultValue: Number(v.defaultValue) || 0 })),
     quests: data.quests.map(q => ({
       id: q.id, title: q.title, description: q.description,
-      planets: q.planets, completionEvents: q.completionEvents,
+      planets: q.planets,
+      completionEvents: q.completionEffects.filter(effect => effect.type === 'trigger_event').map(effect => effect.text),
+      completionEffects: q.completionEffects.map(cleanEffect),
       conditions: q.conditions.map(cleanCondition),
       objectives: (q.objectives || []).map(cleanObjective)
     })),
