@@ -17,9 +17,29 @@ function randomCode() {
   return Array.from(bytes, b => CODE_ALPHABET[b % CODE_ALPHABET.length]).join('');
 }
 
+function boardLink(code) {
+  return new URL(`editor.html?board=${encodeURIComponent(code)}`, window.location.href).href;
+}
+
+function showShare(code, name) {
+  $e('#shareCode').textContent = code;
+  $e('#share').hidden = false;
+  setMessage(`Created "${name}".`);
+}
+
+function copyText(text, label) {
+  navigator.clipboard.writeText(text)
+    .then(() => setMessage(`${label} copied.`))
+    .catch(() => setMessage(`Could not copy. Select the text manually.`, true));
+}
+
+$e('#copyCodeBtn').onclick = () => copyText($e('#shareCode').textContent, 'Code');
+$e('#copyLinkBtn').onclick = () => copyText(boardLink($e('#shareCode').textContent), 'Link');
+$e('#openBoardBtn').onclick = () => openBoard($e('#shareCode').textContent);
+
 function openBoard(code) {
   // The editor will read this once it's connected to Supabase
-  window.location.href = `index.html?board=${encodeURIComponent(code)}`;
+  window.location.href = `editor.html?board=${encodeURIComponent(code)}`;
 }
 
 async function createBoard() {
@@ -33,8 +53,7 @@ async function createBoard() {
       const code = randomCode();
       const { error } = await sb.from('boards').insert({ code, name, data: {} });
       if (!error) {
-        setMessage(`Created "${name}". Share the code ${code} to invite others.`);
-        openBoard(code);
+        showShare(code, name);
         return;
       }
       if (error.code !== '23505') throw error;   // 23505 = code already exists

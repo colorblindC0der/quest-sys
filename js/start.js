@@ -21,3 +21,17 @@ try {
   renderAll();
   setStatus('Could not restore autosave, so changes are not being saved: ' + err.message);
 }
+
+
+// Board code from the URL, shown in the header with copy controls
+(function showBoardCode() {
+  const code = new URLSearchParams(window.location.search).get('board');
+  if (!code) return;
+  const info = document.querySelector('#boardInfo');
+  document.querySelector('#boardCode').textContent = code;
+  info.hidden = false;
+  document.querySelector('#copyBoardCode').onclick = () =>
+    navigator.clipboard.writeText(code).then(() => setStatus('Code copied.'));
+  document.querySelector('#copyBoardLink').onclick = () =>
+    navigator.clipboard.writeText(window.location.href).then(() => setStatus('Link copied.'));
+})();

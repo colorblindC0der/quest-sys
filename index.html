@@ -20,6 +20,13 @@ button{width:100%;background:#14304d;color:#dfeeff;border:1px solid #2a4a6a;bord
 button:hover{background:#1c4066}
 button:disabled{opacity:.5;cursor:default}
 #message{margin-top:20px;min-height:20px}
+[hidden]{display:none !important}
+#share{margin-top:20px}
+.shareLabel{color:#7f9bb8;font-size:12px;margin-bottom:4px}
+.shareCode{font-size:28px;letter-spacing:.2em;color:#dfeeff;font-weight:600;margin-bottom:12px}
+.row{display:flex;gap:8px;margin-bottom:10px}
+.row button{width:auto;flex:1}
+.muted{color:#6a86a2;font-size:12px}
 #message.ok{color:#7ee08a}
 #message.error{color:#ff8a65}
 </style>
@@ -44,6 +51,18 @@ button:disabled{opacity:.5;cursor:default}
       <button id="joinBtn">Join board</button>
     </section>
   </div>
+
+  <section id="share" class="card" hidden>
+    <h2>Your board is ready</h2>
+    <div class="shareLabel">Board code</div>
+    <div class="shareCode" id="shareCode"></div>
+    <div class="row">
+      <button id="copyCodeBtn">Copy code</button>
+      <button id="copyLinkBtn">Copy link</button>
+      <button id="openBoardBtn">Open board</button>
+    </div>
+    <div class="muted">Anyone with this code can open and edit the board.</div>
+  </section>
 
   <div id="message"></div>
 </main>
