@@ -68,6 +68,9 @@ textarea{min-height:60px;resize:vertical}
 .edge.ev-q .line{stroke:#e6b44a;stroke-dasharray:6 4}
 .edge.q-e .line{stroke:#7ee08a}
 .edge.ev-f .line{stroke:#d58cff}
+.edge.q-q .line{stroke:#9fe0ff;stroke-dasharray:6 4}
+.edge.q-f .line{stroke:#d58cff}
+.edge .line{stroke:#9fc4e4}
 .edge.f-q .line{stroke:#ff9ad5;stroke-dasharray:6 4}
 .node.flag .body{fill:#2a1a36;stroke:#d58cff}
 .node.event.gate .body{stroke-dasharray:6 3;fill:#0c1d33}
