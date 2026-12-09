@@ -108,6 +108,7 @@ $('#fileInput').onchange = async e => {
   if (!file) return;
   try {
     loadBundle(JSON.parse(await file.text()));
+    scheduleSave();
     setStatus(`Loaded ${file.name}`);
   } catch (err) {
     setStatus('Import failed: ' + err.message);
@@ -148,7 +149,7 @@ $('#mapSvg').addEventListener('click', e => {
   renderMap();
   renderInspector();
 });
-$('#btnLayout').onclick = () => { autoLayout(); renderAll(); fitView(); };
+$('#btnLayout').onclick = () => { autoLayout(); renderAll(); fitView(); scheduleSave(); };
 $('#btnAddWorld').onclick = addWorldValue;
 $('#btnAddFaction').onclick = addFaction;
 $('#btnAddRegion').onclick = addRegion;

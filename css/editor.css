@@ -29,6 +29,9 @@ textarea{min-height:60px;resize:vertical}
 .row{display:flex;gap:4px;align-items:center;margin:4px 0;flex-wrap:wrap}
 .row>*{flex:1 1 auto;min-width:0}
 .row>button{flex:0 0 auto}
+.itemNameRow{flex-wrap:nowrap}
+.itemNameRow>input{flex:1 1 0;width:0;min-width:0}
+.itemNameRow>.muted{flex:0 1 auto;white-space:nowrap}
 .muted{color:#6a86a2}
 .problem{color:#e6b44a;margin:3px 0;font-size:12px}
 .link{color:#9fc4e4;margin:3px 0;font-size:12px}

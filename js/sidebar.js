@@ -3,7 +3,7 @@ function renderFactions() {
   const box = $('#factionList');
   box.innerHTML = '';
   data.factions.forEach((f, i) => {
-    box.append(h('div', { class: 'row' },
+    box.append(h('div', { class: 'row itemNameRow' },
       textInput(f.name, v => { renameFactionRefs(f.name, v); f.name = v; }, 'change'),
       h('button', { class: 'x', onclick: () => {
         const used = data.regions.filter(r => r.faction === f.name).length;
@@ -22,7 +22,7 @@ function renderRegions() {
   box.innerHTML = '';
   data.regions.forEach((r, i) => {
     box.append(h('div', { class: 'worldItem' },
-      h('div', { class: 'row' },
+      h('div', { class: 'row itemNameRow' },
         textInput(r.name, v => { renameRegionRefs(r.name, v); r.name = v; }, 'change'),
         h('button', { class: 'x', onclick: () => {
           const used = data.planets.filter(p => p.region === r.name).length;
@@ -47,7 +47,7 @@ function renderPlanets() {
       renderPlanets();
     } }, isCollapsed ? '▸' : '▾');
 
-    const header = h('div', { class: 'row' },
+    const header = h('div', { class: 'row itemNameRow' },
       toggle,
       textInput(p.name, v => { renamePlanetRefs(p.name, v); p.name = v; }, 'change'),
       isCollapsed ? h('span', { class: 'muted' }, p.region || 'no region') : null,
@@ -82,7 +82,7 @@ function renderWorld() {
       renderWorld();
     } }, isCollapsed ? '▸' : '▾');
 
-    const header = h('div', { class: 'row' },
+    const header = h('div', { class: 'row itemNameRow' },
       toggle,
       textInput(v.name, val => { renameWorldRefs(v.name, val); v.name = val; }, 'change'),
       isCollapsed ? h('span', { class: 'muted' }, v.type) : null,
