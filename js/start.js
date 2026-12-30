@@ -3,6 +3,8 @@ wireSection('factionsHeader', 'factionsSection', 'Factions');
 wireSection('regionsHeader', 'regionsSection', 'Regions');
 wireSection('planetsHeader', 'planetsSection', 'Planets');
 wireSection('worldHeader', 'worldSection', 'World values');
+wireSection('skillsHeader', 'skillsSection', 'Skills');
+wireSection('perksHeader', 'perksSection', 'Perks');
 
 // Startup: a board from the URL when there is one, otherwise the local autosave
 (async function startup() {

@@ -8,6 +8,8 @@ function renderAll() {
   renderRegions();
   renderPlanets();
   renderWorld();
+  renderSkills();
+  renderPerks();
   renderInspector();
   updatePlanetDatalist();
   scheduleSave();

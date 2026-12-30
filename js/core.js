@@ -40,7 +40,8 @@ function emptyBundle() {
   return {
     version: 3, factions: [], regions: [], planets: [],
     worldVariables: [], quests: [], events: [],
-    dialogues: [], functions: [], conditionTypes: [], effectTypes: []
+    dialogues: [], functions: [], conditionTypes: [], effectTypes: [],
+    skills: [], perks: []
   };
 }
 

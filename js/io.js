@@ -25,6 +25,8 @@ function loadBundle(obj, keepLayout = false) {
   data.functions = obj.functions || [];
   data.conditionTypes = obj.conditionTypes || [];
   data.effectTypes = obj.effectTypes || [];
+  data.skills = (obj.skills || []).map(s => ({ ...s }));
+  data.perks = (obj.perks || []).map(p => ({ ...p }));
   if (keepLayout) layout = obj.layout || {};
   else autoLayout();
   sel = null;
@@ -67,6 +69,8 @@ function buildExport() {
     })),
     events: data.events.map(e => ({ id: e.id, title: e.title, effects: e.effects.map(cleanEffect), elseEffects: (e.elseEffects || []).map(cleanEffect), conditions: (e.conditions || []).map(cleanCondition) })),
     dialogues: data.dialogues,
+    skills: data.skills,
+    perks: data.perks,
     functions: data.functions,
     conditionTypes: data.conditionTypes,
     effectTypes: data.effectTypes,

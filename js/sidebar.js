@@ -107,3 +107,66 @@ function updatePlanetDatalist() {
   list.innerHTML = '';
   for (const p of data.planets) list.append(h('option', { value: p.name }));
 }
+
+
+// ── Skills and perks ──────────────────────────────
+const CHARACTERS = ['Pilot', 'Diplomat', 'Engineer'];
+
+function addSkill() {
+  const id = (prompt('Skill id (letters, digits, underscores):') ?? '').trim();
+  if (!id) return;
+  if (!/^[A-Za-z0-9_]+$/.test(id)) return setStatus('Invalid skill id.');
+  if (data.skills.some(sk => sk.id === id)) return setStatus('That skill already exists.');
+  data.skills.push({ id, name: id, character: 'Pilot', max: 10 });
+  afterStructure();
+}
+
+function renderSkills() {
+  const box = $('#skillList');
+  if (!box) return;
+  box.innerHTML = '';
+  data.skills.forEach((sk, i) => {
+    box.append(h('div', { class: 'worldItem' },
+      h('div', { class: 'row' },
+        textInput(sk.name, v => { sk.name = v; }, 'change'),
+        h('button', { class: 'x', onclick: () => {
+          const used = data.perks.filter(p => p.skill === sk.id).length;
+          if (used && !confirm(`${used} perk(s) use this skill. Remove it anyway?`)) return;
+          data.skills.splice(i, 1);
+          afterStructure();
+        } }, '×')),
+      h('div', { class: 'row' },
+        field('Character', select(CHARACTERS.map(c => [c, c]), sk.character, v => { sk.character = v; afterEdit(); })),
+        field('Max', numberInput(sk.max, v => { sk.max = Math.max(1, Math.min(10, v)); })))));
+  });
+}
+
+function addPerk() {
+  const id = (prompt('Perk id (letters, digits, underscores):') ?? '').trim();
+  if (!id) return;
+  if (!/^[A-Za-z0-9_]+$/.test(id)) return setStatus('Invalid perk id.');
+  if (data.perks.some(p => p.id === id)) return setStatus('That perk already exists.');
+  data.perks.push({ id, title: id, description: '', character: 'Pilot', skill: (data.skills[0] || {}).id || '', level: 1 });
+  afterStructure();
+}
+
+// Perk effects are defined in Unity. This list sets when a perk unlocks and what it's called.
+function renderPerks() {
+  const box = $('#perkList');
+  if (!box) return;
+  box.innerHTML = '';
+  data.perks.forEach((p, i) => {
+    box.append(h('div', { class: 'worldItem' },
+      h('div', { class: 'row' },
+        textInput(p.title, v => { p.title = v; }, 'change'),
+        h('button', { class: 'x', onclick: () => { data.perks.splice(i, 1); afterStructure(); } }, '×')),
+      h('div', { class: 'row' },
+        field('Character', select(CHARACTERS.map(c => [c, c]), p.character, v => { p.character = v; afterEdit(); })),
+        field('Skill', select(data.skills.map(s => [s.id, s.name || s.id]), p.skill, v => { p.skill = v; afterEdit(); })),
+        field('At level', numberInput(p.level, v => { p.level = Math.max(1, Math.min(10, v)); }))),
+      field('Description', textareaInput(p.description, v => { p.description = v; }))));
+  });
+}
+
+$('#btnAddSkill').onclick = addSkill;
+$('#btnAddPerk').onclick = addPerk;
