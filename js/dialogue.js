@@ -790,9 +790,15 @@ function renderDialogue() {
     d ? h('button', { onclick: newConversation }, '+ Conversation') : null,
     d ? h('button', { onclick: renameConversation }, 'Rename') : null,
     d ? h('button', { onclick: deleteConversation }, 'Delete conv.') : null,
-    d ? h('button', { onclick: () => { autoLayoutDialogue(); scheduleSave(); renderAll(); } }, 'Auto-layout') : null,
+    d ? h('div', { class: 'viewTabs', role: 'tablist', 'aria-label': 'Script views' },
+      h('button', { class: 'viewTab', type: 'button', role: 'tab', 'aria-selected': String(!dlgScript),
+        onclick: () => setDialogueScript(false) }, 'Flowchart'),
+      h('button', { class: 'viewTab', type: 'button', role: 'tab', 'aria-selected': String(dlgScript),
+        onclick: () => setDialogueScript(true) }, 'Script')) : null,
+    d && !dlgScript ? h('button', { onclick: () => { autoLayoutDialogue(); scheduleSave(); renderAll(); } }, 'Auto-layout') : null,
     d && !dlgScript && !dlgError ? h('button', { onclick: () => fitDlg() }, 'Fit') : null,
-    h('span', { class: 'dlgMini' }, probs.length ? `${probs.length} problem(s)` : 'No problems')));
+    h('span', { class: 'dlgMini' }, probs.length ? `${probs.length} problem(s)` : 'No problems'),
+    h('span', { id: 'dlgStatus', class: 'dlgMini', style: 'color:#7ee08a' }, document.getElementById('status')?.textContent || '')));
 
   if (!d) {
     box.append(h('p', { class: 'muted' }, 'No scripts yet. Right-click here to add one.'));
@@ -811,10 +817,23 @@ function renderDialogue() {
   }
 
   if (dlgScript) {
-    box.append(h('textarea', {
-      style: 'width:100%;height:calc(100% - 60px);font-family:monospace;white-space:pre;color:#9fc4e4',
-      oninput: e => { d.source = e.target.value; scheduleSave(); }
-    }, d.source));
+    const editor = h('textarea', {
+      class: 'scriptEditor',
+      spellcheck: 'false',
+      oninput: e => { d.source = e.target.value; scheduleSave(); },
+      onkeydown: e => {
+        // Tab inserts two spaces instead of leaving the editor
+        if (e.key !== 'Tab') return;
+        e.preventDefault();
+        const t = e.target, at = t.selectionStart;
+        t.value = t.value.slice(0, at) + '  ' + t.value.slice(t.selectionEnd);
+        t.selectionStart = t.selectionEnd = at + 2;
+        d.source = t.value;
+        scheduleSave();
+      }
+    }, d.source);
+    box.append(h('div', { class: 'muted', style: 'margin-bottom:6px' },
+      'This is the script exactly as it exports. Switch to the flowchart to see it drawn.'), editor);
     return;
   }
 

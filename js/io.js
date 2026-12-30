@@ -112,6 +112,7 @@ $('#fileInput').onchange = async e => {
   if (!file) return;
   try {
     loadBundle(JSON.parse(await file.text()));
+    scheduleSave();   // saves the import: to the board when there is one, otherwise locally
     setStatus(`Loaded ${file.name}`);
   } catch (err) {
     setStatus('Import failed: ' + err.message);
