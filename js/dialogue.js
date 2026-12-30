@@ -717,10 +717,18 @@ function activateEditorView(mode) {
   $('#canvas').classList.toggle('hidden', mapMode || dialogueMode);
   $('#mapSvg').classList.toggle('hidden', !mapMode);
   $('#dialogueView').classList.toggle('hidden', !dialogueMode);
-  $('#tabFlow').setAttribute('aria-selected', String(mode === 'flow'));
-  $('#tabMap').setAttribute('aria-selected', String(mode === 'map'));
-  $('#tabDialogue').setAttribute('aria-selected', String(mode === 'dialogue'));
+  for (const [id, m] of [['tabFlow', 'flow'], ['tabMap', 'map'], ['tabDialogue', 'dialogue']]) {
+    const tab = document.getElementById(id);
+    if (tab) {
+      tab.setAttribute('aria-selected', String(mode === m));
+      tab.classList.toggle('on', mode === m);
+    }
+  }
 }
+
+$('#tabFlow').onclick = () => setEditorView('flow');
+$('#tabMap').onclick = () => setEditorView('map');
+$('#tabDialogue').onclick = () => setEditorView('dialogue');
 
 function setEditorView(mode) {
   const changed = mapMode !== (mode === 'map') || dialogueMode !== (mode === 'dialogue');
