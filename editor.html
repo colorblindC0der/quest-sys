@@ -7,17 +7,20 @@
 </head>
 <body>
 <header>
-  <span id="boardInfo" hidden style="display:flex;gap:6px;align-items:center">
+  <span id="boardInfo" class="boardInfo" hidden>
     <span class="muted">Board</span> <strong id="boardCode"></strong>
     <button id="copyBoardCode" type="button">Copy code</button>
     <button id="copyBoardLink" type="button">Copy link</button>
   </span>
+  <div class="viewTabs" role="tablist" aria-label="Editor views">
+    <button class="viewTab" id="tabFlow" type="button" role="tab" aria-selected="true">Quests</button>
+    <button class="viewTab" id="tabMap" type="button" role="tab" aria-selected="false">Map</button>
+    <button class="viewTab" id="tabDialogue" type="button" role="tab" aria-selected="false">Dialogue</button>
+  </div>
   <strong>Quest Flow</strong>
   <button id="btnFit">Fit</button>
   <button id="btnBox" type="button">Box select</button>
   <button id="btnLayout">Auto-layout</button>
-  <button id="btnMapView">Map view</button>
-  <button id="btnDialogue">Dialogue view</button>
   <button id="btnImport">Import JSON</button>
   <button id="btnExport">Export JSON</button>
   <input type="file" id="fileInput" accept=".json" hidden>
@@ -92,5 +95,23 @@
 <script src="js/touch.js"></script>
 <script src="js/sync.js"></script>
 <script src="js/start.js"></script>
+<script>
+  // Board code and copy buttons. Wired from the URL, so they work even if the board fails to load.
+  (function () {
+    const code = new URLSearchParams(window.location.search).get('board');
+    if (!code) return;
+    document.getElementById('boardCode').textContent = code;
+    document.getElementById('boardInfo').hidden = false;
+    document.getElementById('copyBoardCode').addEventListener('click', () =>
+      navigator.clipboard.writeText(code).then(() => setStatus('Code copied.')));
+    document.getElementById('copyBoardLink').addEventListener('click', () =>
+      navigator.clipboard.writeText(window.location.href).then(() => setStatus('Link copied.')));
+  })();
+
+  // View tabs. Wired here as well as in js/dialogue.js, so they work even if that file is out of date.
+  for (const [id, mode] of [['tabFlow', 'flow'], ['tabMap', 'map'], ['tabDialogue', 'dialogue']]) {
+    document.getElementById(id).addEventListener('click', () => setEditorView(mode));
+  }
+</script>
 </body>
 </html>

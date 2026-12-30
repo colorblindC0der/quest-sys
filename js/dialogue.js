@@ -791,11 +791,6 @@ function renderDialogue() {
     d ? h('button', { onclick: renameConversation }, 'Rename') : null,
     d ? h('button', { onclick: deleteConversation }, 'Delete conv.') : null,
     d ? h('button', { onclick: () => { autoLayoutDialogue(); scheduleSave(); renderAll(); } }, 'Auto-layout') : null,
-    d ? h('div', { class: 'viewTabs', role: 'tablist', 'aria-label': 'Script views' },
-      h('button', { class: 'viewTab', type: 'button', role: 'tab', 'aria-selected': String(!dlgScript && !dlgError),
-        disabled: !!dlgError, onclick: () => setDialogueScript(false) }, 'Flowchart'),
-      h('button', { class: 'viewTab', type: 'button', role: 'tab', 'aria-selected': String(dlgScript || !!dlgError),
-        onclick: () => setDialogueScript(true) }, 'Script')) : null,
     d && !dlgScript && !dlgError ? h('button', { onclick: () => fitDlg() }, 'Fit') : null,
     h('span', { class: 'dlgMini' }, probs.length ? `${probs.length} problem(s)` : 'No problems')));
 

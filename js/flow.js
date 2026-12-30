@@ -721,11 +721,7 @@ function renderMap() {
 
 // Switch to the flow view and select a node
 function showInFlow(nodeId) {
-  if (dialogueMode) { dialogueMode = false; $('#btnDialogue').textContent = 'Dialogue view'; }
-  mapMode = false;
-  $('#canvas').classList.remove('hidden');
-  $('#mapSvg').classList.add('hidden');
-  $('#btnMapView').textContent = 'Map view';
+  activateEditorView('flow');
   sel = { type: 'node', id: nodeId };
   renderAll();
 }

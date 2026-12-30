@@ -112,7 +112,6 @@ $('#fileInput').onchange = async e => {
   if (!file) return;
   try {
     loadBundle(JSON.parse(await file.text()));
-    scheduleSave();
     setStatus(`Loaded ${file.name}`);
   } catch (err) {
     setStatus('Import failed: ' + err.message);
@@ -136,14 +135,6 @@ $('#btnBox').onclick = () => {
   $('#btnBox').classList.toggle('on', boxMode);
   setStatus(boxMode ? 'Box select on: drag empty space to select' : 'Box select off');
 };
-$('#btnMapView').onclick = () => {
-  if (dialogueMode) setDialogueView(false);
-  mapMode = !mapMode;
-  $('#canvas').classList.toggle('hidden', mapMode);
-  $('#mapSvg').classList.toggle('hidden', !mapMode);
-  $('#btnMapView').textContent = mapMode ? 'Flow view' : 'Map view';
-  renderAll();
-};
 $('#mapSvg').addEventListener('click', e => {
   const g = e.target.closest('.mapPlanet');
   const line = e.target.closest('[data-quest]');
@@ -153,7 +144,7 @@ $('#mapSvg').addEventListener('click', e => {
   renderMap();
   renderInspector();
 });
-$('#btnLayout').onclick = () => { autoLayout(); renderAll(); fitView(); scheduleSave(); };
+$('#btnLayout').onclick = () => { autoLayout(); renderAll(); fitView(); };
 $('#btnAddWorld').onclick = addWorldValue;
 $('#btnAddFaction').onclick = addFaction;
 $('#btnAddRegion').onclick = addRegion;

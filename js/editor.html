@@ -97,5 +97,11 @@
 <script src="js/touch.js"></script>
 <script src="js/sync.js"></script>
 <script src="js/start.js"></script>
+<script>
+  // Tab buttons. Wired here as well as in js/dialogue.js, so they work even if that file is out of date.
+  for (const [id, mode] of [['tabFlow', 'flow'], ['tabMap', 'map'], ['tabDialogue', 'dialogue']]) {
+    document.getElementById(id).addEventListener('click', () => setEditorView(mode));
+  }
+</script>
 </body>
 </html>
